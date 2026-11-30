@@ -1,8 +1,8 @@
 {
-  "$id": "cha.b-flow.v1",
+  "$id": "cha.flow.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Checkout App: Sales flow",
-  "description": "Split proposal B: by topic. Holds a sub-object per touchpoint: pos, sco, mpos, customerDisplay. Proposed IAM role: checkout-flow-editor.",
+  "description": "Sales flow: login and lock, transactions, prompts, PLU, customer orders, searches, keyboard shortcuts, bags, schedule and loyalty. With a section per touchpoint: POS, self-checkout, mobile POS and customer display.",
   "type": "object",
   "properties": {
     "pos": {

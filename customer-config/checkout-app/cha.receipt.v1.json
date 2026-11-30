@@ -1,8 +1,8 @@
 {
-  "$id": "cha.b-receipt.v1",
+  "$id": "cha.receipt.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Checkout App: Receipt",
-  "description": "Split proposal B: by topic. Holds a sub-object per touchpoint: pos, sco, mpos. Proposed IAM role: checkout-receipt-editor.",
+  "description": "Receipt layout and handling. With a section per touchpoint: POS, self-checkout and mobile POS.",
   "type": "object",
   "properties": {
     "pos": {

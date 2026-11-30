@@ -1,8 +1,8 @@
 {
-  "$id": "cha.b-infrastructure.v1",
+  "$id": "cha.infrastructure.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Checkout App: Infrastructure",
-  "description": "Split proposal B: by topic. Holds a sub-object per touchpoint: pos, sco, mpos. Proposed IAM role: checkout-infra-admin.",
+  "description": "Connections to back-end services (Checkout Engine server, Edge, payment providers), software updates and log upload. With a section per touchpoint: POS, self-checkout and mobile POS.",
   "type": "object",
   "properties": {
     "pos": {

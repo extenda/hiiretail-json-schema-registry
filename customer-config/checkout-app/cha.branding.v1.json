@@ -1,8 +1,8 @@
 {
-  "$id": "cha.b-branding.v1",
+  "$id": "cha.branding.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Checkout App: Branding",
-  "description": "Split proposal B: by topic. Holds a sub-object per touchpoint: pos, sco, mpos, customerDisplay. Proposed IAM role: checkout-branding-editor.",
+  "description": "Look and feel: theme colors and fonts, wallpaper and logo, item pictures, links and the customer display welcome message. With a section per touchpoint: POS, self-checkout, mobile POS and customer display.",
   "type": "object",
   "properties": {
     "pos": {
