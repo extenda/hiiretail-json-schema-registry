@@ -104,7 +104,18 @@
           "description": "Toggles visibility of the listed item attributes in the receipt.",
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "title": "Attribute",
+                "description": "The value. A store or workstation removes it by this value.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
           },
           "uniqueItems": true
         }

@@ -148,7 +148,18 @@
               "description": "By default camera scan button will be visible in main view and all prompts. One can whitelist specific prompt codes where camera should be enabled only.",
               "type": "array",
               "items": {
-                "type": "string"
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "title": "Prompt code",
+                    "description": "The value. A store or workstation removes it by this value.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
               },
               "uniqueItems": true,
               "default": []
@@ -372,8 +383,23 @@
           "description": "Override thank you message to show after finalization.",
           "type": "array",
           "items": {
-            "type": "string",
-            "title": "Line"
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "title": "Line number",
+                "description": "Position of the line on the display, e.g. 1 or 2.",
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "title": "Text",
+                "description": "Text shown on this line.",
+                "type": "string"
+              }
+            }
           }
         },
         "welcome": {
@@ -381,8 +407,23 @@
           "description": "Override welcome message to show when idle or after thank you.",
           "type": "array",
           "items": {
-            "type": "string",
-            "title": "Line"
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "title": "Line number",
+                "description": "Position of the line on the display, e.g. 1 or 2.",
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "title": "Text",
+                "description": "Text shown on this line.",
+                "type": "string"
+              }
+            }
           }
         }
       }

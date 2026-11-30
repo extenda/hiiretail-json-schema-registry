@@ -187,16 +187,26 @@
               "description": "Days of the week when maintenance updates can occur.",
               "type": "array",
               "items": {
-                "type": "string",
-                "enum": [
-                  "MO",
-                  "TU",
-                  "WE",
-                  "TH",
-                  "FR",
-                  "SA",
-                  "SU"
-                ]
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "title": "Day",
+                    "description": "One of the choices. Unticking it removes the entry.",
+                    "type": "string",
+                    "enum": [
+                      "MO",
+                      "TU",
+                      "WE",
+                      "TH",
+                      "FR",
+                      "SA",
+                      "SU"
+                    ]
+                  }
+                }
               },
               "uniqueItems": true,
               "minItems": 1
