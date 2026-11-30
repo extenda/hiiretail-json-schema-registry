@@ -18,6 +18,11 @@
       "description": "Cached token lifetime in ms format, e.g. \"2h\", \"45d\", \"1y\".",
       "examples": ["2h", "45d", "1y"],
       "pattern": "^\\d+(\\.\\d+)? *(ms|s|m|h|d|w|y)$"
+    },
+    "singleSessionPerOperator" {
+      "type": "boolean",
+      "description": "When on, invalidate the token of the replaced session on a fresh login",
+      "default": false
     }
   }
 }
