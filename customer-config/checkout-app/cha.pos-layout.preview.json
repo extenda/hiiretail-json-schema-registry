@@ -30,406 +30,412 @@
           "mode": "NONE",
           "content": [
             {
-              "id": "1",
-              "name": "Retrieve customer order",
-              "description": "Look up and retrieve a customer order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/assignment_returned/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "retrieveCustomerOrder"
-              }
-            },
-            {
-              "id": "2",
-              "name": "Suspend order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/pause/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "suspendOrder"
-              }
-            },
-            {
-              "id": "3",
-              "name": "Retrieve order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/unarchive/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "retrieveOrder"
-              }
-            },
-            {
-              "id": "4",
-              "name": "Void",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/delete/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "voidLine"
-              },
-              "color": "error"
-            },
-            {
-              "id": "5",
-              "name": "Quantity",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/plus_one/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "quantity"
-              }
-            },
-            {
-              "id": "6",
-              "name": "Markdown item",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/money_off/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "discountLineAmount"
-              }
-            },
-            {
-              "id": "7",
-              "name": "Markdown %",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/pie_chart/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "discountLinePercent"
-              }
-            },
-            {
-              "id": "8",
-              "name": "Paid-in",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/add_circle/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "paidIn"
-              }
-            },
-            {
-              "id": "9",
-              "name": "Paid-out",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/remove_circle/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "paidOut"
-              }
-            },
-            {
-              "id": "10",
-              "name": "Sale functions...",
-              "description": "Additional sale functions",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/apps/outline-4x.png",
+              "id": "default-root",
               "type": "GROUP",
               "content": [
                 {
-                  "id": "11",
-                  "name": "Verify item price",
-                  "description": "Check an item price without selling it",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/search/outline-4x.png",
+                  "id": "1",
+                  "name": "Retrieve customer order",
+                  "description": "Look up and retrieve a customer order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_returned.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "priceCheck"
+                    "type": "retrieveCustomerOrder"
                   }
                 },
                 {
-                  "id": "12",
-                  "name": "Markdown order",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/local_offer/outline-4x.png",
+                  "id": "2",
+                  "name": "Suspend order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pause.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "discountOrder"
+                    "type": "suspendOrder"
                   }
                 },
                 {
-                  "id": "13",
-                  "name": "Start package",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/widgets/outline-4x.png",
+                  "id": "3",
+                  "name": "Retrieve order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/unarchive.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "enterItemPackage"
+                    "type": "retrieveOrder"
                   }
                 },
                 {
-                  "id": "14",
-                  "name": "Overwrite price",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/edit/outline-4x.png",
+                  "id": "4",
+                  "name": "Void",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/delete.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "changePrice"
+                    "type": "voidLine"
+                  },
+                  "color": "error"
+                },
+                {
+                  "id": "5",
+                  "name": "Quantity",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/plus_one.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "quantity"
                   }
                 },
                 {
-                  "id": "15",
-                  "name": "e-Gift cards...",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/redeem/outline-4x.png",
+                  "id": "6",
+                  "name": "Markdown item",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "discountLineAmount"
+                  }
+                },
+                {
+                  "id": "7",
+                  "name": "Markdown %",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pie_chart.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "discountLinePercent"
+                  }
+                },
+                {
+                  "id": "8",
+                  "name": "Paid-in",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/add_circle.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "paidIn"
+                  }
+                },
+                {
+                  "id": "9",
+                  "name": "Paid-out",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/remove_circle.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "paidOut"
+                  }
+                },
+                {
+                  "id": "10",
+                  "name": "Sale functions...",
+                  "description": "Additional sale functions",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/apps.png",
                   "type": "GROUP",
-                  "color": "secondary",
                   "content": [
                     {
-                      "id": "16",
-                      "name": "Balance inquiry",
-                      "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/account_balance_wallet/outline-4x.png",
+                      "id": "11",
+                      "name": "Verify item price",
+                      "description": "Check an item price without selling it",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
-                        "type": "giftCardBalance"
+                        "type": "priceCheck"
                       }
                     },
                     {
-                      "id": "17",
-                      "name": "Issue gift card",
-                      "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/card_giftcard/outline-4x.png",
+                      "id": "12",
+                      "name": "Markdown order",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
-                        "type": "issueGiftCard"
+                        "type": "discountOrder"
                       }
                     },
                     {
-                      "id": "18",
-                      "name": "Reload gift card",
-                      "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/autorenew/outline-4x.png",
+                      "id": "13",
+                      "name": "Start package",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/widgets.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
-                        "type": "reloadGiftCard"
+                        "type": "enterItemPackage"
                       }
                     },
                     {
-                      "id": "19",
-                      "name": "Cash-out gift card",
-                      "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/payment/outline-4x.png",
+                      "id": "14",
+                      "name": "Overwrite price",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/edit.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
-                        "type": "giftCardCashOut"
+                        "type": "changePrice"
+                      }
+                    },
+                    {
+                      "id": "15",
+                      "name": "e-Gift cards...",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
+                      "type": "GROUP",
+                      "color": "secondary",
+                      "content": [
+                        {
+                          "id": "16",
+                          "name": "Balance inquiry",
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/account_balance_wallet.png",
+                          "type": "ITEM",
+                          "action": {
+                            "category": "saleFunctions",
+                            "type": "giftCardBalance"
+                          }
+                        },
+                        {
+                          "id": "17",
+                          "name": "Issue gift card",
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
+                          "type": "ITEM",
+                          "action": {
+                            "category": "saleFunctions",
+                            "type": "issueGiftCard"
+                          }
+                        },
+                        {
+                          "id": "18",
+                          "name": "Reload gift card",
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/autorenew.png",
+                          "type": "ITEM",
+                          "action": {
+                            "category": "saleFunctions",
+                            "type": "reloadGiftCard"
+                          }
+                        },
+                        {
+                          "id": "19",
+                          "name": "Cash-out gift card",
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
+                          "type": "ITEM",
+                          "action": {
+                            "category": "saleFunctions",
+                            "type": "giftCardCashOut"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "20",
+                      "name": "Remove discount from line item",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/remove.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "removeLineDiscount"
                       }
                     }
                   ]
                 },
                 {
-                  "id": "20",
-                  "name": "Remove discount from line item",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/remove/outline-4x.png",
+                  "id": "21",
+                  "name": "Order...",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_list.png",
+                  "type": "GROUP",
+                  "content": [
+                    {
+                      "id": "22",
+                      "name": "Enter refund mode",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/undo.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "toggleRefundOnly"
+                      }
+                    },
+                    {
+                      "id": "23",
+                      "name": "Enter complaint mode",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/report_problem.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "toggleComplaintOnly"
+                      }
+                    },
+                    {
+                      "id": "24",
+                      "name": "Refund item",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "returnWithoutReceipt"
+                      },
+                      "color": "warning"
+                    },
+                    {
+                      "id": "25",
+                      "name": "Complaint",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/report.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "complaint"
+                      },
+                      "color": "warning"
+                    },
+                    {
+                      "id": "26",
+                      "name": "Cancel order",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/cancel.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "cancelOrder"
+                      },
+                      "color": "error"
+                    },
+                    {
+                      "id": "27",
+                      "name": "Item receipt comment",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/comment.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "lineComment"
+                      }
+                    },
+                    {
+                      "id": "28",
+                      "name": "Receipt comment",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/speaker_notes.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "receiptComment"
+                      }
+                    },
+                    {
+                      "id": "29",
+                      "name": "Register external customer",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/person_add.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "externalCustomer"
+                      }
+                    },
+                    {
+                      "id": "30",
+                      "name": "Register loyalty ID",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/loyalty.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "customer"
+                      }
+                    },
+                    {
+                      "id": "31",
+                      "name": "Loyalty vouchers",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/star.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "loyaltyVoucher"
+                      }
+                    },
+                    {
+                      "id": "32",
+                      "name": "VAT invoice",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "vatInvoice"
+                      }
+                    },
+                    {
+                      "id": "33",
+                      "name": "Extended cust. info.",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "extendedReceipt"
+                      }
+                    },
+                    {
+                      "id": "34",
+                      "name": "Print gift receipt",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/print.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "printGiftReceipt"
+                      }
+                    },
+                    {
+                      "id": "35",
+                      "name": "Add discount code",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/vpn_key.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "discountCode"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "36",
+                  "name": "Register coupon",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "removeLineDiscount"
+                    "type": "redeemCoupon"
+                  }
+                },
+                {
+                  "id": "37",
+                  "name": "Open cashdrawer",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/inbox.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "openCashDrawer"
+                  }
+                },
+                {
+                  "id": "38",
+                  "name": "Controlled prompt",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/security.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "showControlledPrompt"
+                  }
+                },
+                {
+                  "id": "39",
+                  "name": "Increase petty cash",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/trending_down.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "tenderLoan"
+                  }
+                },
+                {
+                  "id": "40",
+                  "name": "Decrease petty cash",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/trending_up.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "tenderPickup"
                   }
                 }
               ]
-            },
-            {
-              "id": "21",
-              "name": "Order...",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/view_list/outline-4x.png",
-              "type": "GROUP",
-              "content": [
-                {
-                  "id": "22",
-                  "name": "Enter refund mode",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/undo/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "toggleRefundOnly"
-                  }
-                },
-                {
-                  "id": "23",
-                  "name": "Enter complaint mode",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/report_problem/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "toggleComplaintOnly"
-                  }
-                },
-                {
-                  "id": "24",
-                  "name": "Refund item",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/assignment_return/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "returnWithoutReceipt"
-                  },
-                  "color": "warning"
-                },
-                {
-                  "id": "25",
-                  "name": "Complaint",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/report/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "complaint"
-                  },
-                  "color": "warning"
-                },
-                {
-                  "id": "26",
-                  "name": "Cancel order",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/cancel/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "cancelOrder"
-                  },
-                  "color": "error"
-                },
-                {
-                  "id": "27",
-                  "name": "Item receipt comment",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/comment/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "lineComment"
-                  }
-                },
-                {
-                  "id": "28",
-                  "name": "Receipt comment",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/speaker_notes/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "receiptComment"
-                  }
-                },
-                {
-                  "id": "29",
-                  "name": "Register external customer",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/person_add/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "externalCustomer"
-                  }
-                },
-                {
-                  "id": "30",
-                  "name": "Register loyalty ID",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/loyalty/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "customer"
-                  }
-                },
-                {
-                  "id": "31",
-                  "name": "Loyalty vouchers",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/star/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "loyaltyVoucher"
-                  }
-                },
-                {
-                  "id": "32",
-                  "name": "VAT invoice",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/description/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "vatInvoice"
-                  }
-                },
-                {
-                  "id": "33",
-                  "name": "Extended cust. info.",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/assignment/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "extendedReceipt"
-                  }
-                },
-                {
-                  "id": "34",
-                  "name": "Print gift receipt",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/print/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "printGiftReceipt"
-                  }
-                },
-                {
-                  "id": "35",
-                  "name": "Add discount code",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/vpn_key/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "discountCode"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "36",
-              "name": "Register coupon",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/local_activity/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "redeemCoupon"
-              }
-            },
-            {
-              "id": "37",
-              "name": "Open cashdrawer",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/inbox/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "openCashDrawer"
-              }
-            },
-            {
-              "id": "38",
-              "name": "Controlled prompt",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/security/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "showControlledPrompt"
-              }
-            },
-            {
-              "id": "39",
-              "name": "Increase petty cash",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/trending_down/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "tenderLoan"
-              }
-            },
-            {
-              "id": "40",
-              "name": "Decrease petty cash",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/trending_up/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "tenderPickup"
-              }
             }
           ]
         },
@@ -445,187 +451,193 @@
           "mode": "NONE",
           "content": [
             {
-              "id": "1",
-              "name": "Cash",
-              "description": "Pay with cash",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/attach_money/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cash"
-              },
-              "color": "success"
-            },
-            {
-              "id": "0",
-              "name": "Other payment methods",
-              "description": "Additional payment methods",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/account_balance/outline-4x.png",
+              "id": "payment-root",
               "type": "GROUP",
-              "color": "primaryLight",
               "content": [
                 {
-                  "id": "3",
+                  "id": "1",
+                  "name": "Cash",
+                  "description": "Pay with cash",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cash"
+                  },
+                  "color": "success"
+                },
+                {
+                  "id": "0",
+                  "name": "Other payment methods",
+                  "description": "Additional payment methods",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/account_balance.png",
+                  "type": "GROUP",
+                  "color": "primaryLight",
+                  "content": [
+                    {
+                      "id": "3",
+                      "name": "Tender EFT",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phonelink.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "cardLocalTerminal"
+                      }
+                    },
+                    {
+                      "id": "4",
+                      "name": "Tender gift certificate",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/style.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "giftCertificate"
+                      }
+                    },
+                    {
+                      "id": "5",
+                      "name": "Organizational charge",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "organizationCharge"
+                      }
+                    },
+                    {
+                      "id": "6",
+                      "name": "Electronic gift card",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_membership.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "giftCard"
+                      }
+                    },
+                    {
+                      "id": "7",
+                      "name": "Tender cheque",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/monetization_on.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "check"
+                      }
+                    },
+                    {
+                      "id": "8",
+                      "name": "Redeem bottle deposit",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "bottleDeposit"
+                      }
+                    },
+                    {
+                      "id": "10",
+                      "name": "Tender coupon",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/label.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "coupon"
+                      }
+                    },
+                    {
+                      "id": "11",
+                      "name": "Voucher",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/bookmark.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "voucher"
+                      }
+                    },
+                    {
+                      "id": "12",
+                      "name": "Food stamp",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/restaurant.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "foodStamp"
+                      }
+                    },
+                    {
+                      "id": "13",
+                      "name": "Loyalty redemption",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "loyaltyRedemption"
+                      }
+                    },
+                    {
+                      "id": "14",
+                      "name": "Mobile",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "mobilePayment"
+                      }
+                    },
+                    {
+                      "id": "15",
+                      "name": "Mobile Vipps",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "mobileVipps"
+                      }
+                    },
+                    {
+                      "id": "16",
+                      "name": "Mobile Svea",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stay_current_portrait.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "mobileSvea"
+                      }
+                    },
+                    {
+                      "id": "17",
+                      "name": "Offline EFT",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/important_devices.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "cardExternalTerminal"
+                      }
+                    },
+                    {
+                      "id": "18",
+                      "name": "Damaged bill",
+                      "description": "Accept a damaged banknote",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/broken_image.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "damagedBill"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "2",
                   "name": "Tender EFT",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/phonelink/outline-4x.png",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
-                    "type": "cardLocalTerminal"
-                  }
-                },
-                {
-                  "id": "4",
-                  "name": "Tender gift certificate",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/style/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "giftCertificate"
-                  }
-                },
-                {
-                  "id": "5",
-                  "name": "Organizational charge",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/business/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "organizationCharge"
-                  }
-                },
-                {
-                  "id": "6",
-                  "name": "Electronic gift card",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/card_membership/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "giftCard"
-                  }
-                },
-                {
-                  "id": "7",
-                  "name": "Tender cheque",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/monetization_on/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "check"
-                  }
-                },
-                {
-                  "id": "8",
-                  "name": "Redeem bottle deposit",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/local_drink/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "bottleDeposit"
-                  }
-                },
-                {
-                  "id": "10",
-                  "name": "Tender coupon",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/label/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "coupon"
-                  }
-                },
-                {
-                  "id": "11",
-                  "name": "Voucher",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/bookmark/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "voucher"
-                  }
-                },
-                {
-                  "id": "12",
-                  "name": "Food stamp",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/restaurant/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "foodStamp"
-                  }
-                },
-                {
-                  "id": "13",
-                  "name": "Loyalty redemption",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/stars/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "loyaltyRedemption"
-                  }
-                },
-                {
-                  "id": "14",
-                  "name": "Mobile",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/smartphone/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "mobilePayment"
-                  }
-                },
-                {
-                  "id": "15",
-                  "name": "Mobile Vipps",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/phone_android/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "mobileVipps"
-                  }
-                },
-                {
-                  "id": "16",
-                  "name": "Mobile Svea",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/stay_current_portrait/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "mobileSvea"
-                  }
-                },
-                {
-                  "id": "17",
-                  "name": "Offline EFT",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/important_devices/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "cardExternalTerminal"
-                  }
-                },
-                {
-                  "id": "18",
-                  "name": "Damaged bill",
-                  "description": "Accept a damaged banknote",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/broken_image/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "damagedBill"
+                    "type": "card"
                   }
                 }
               ]
-            },
-            {
-              "id": "2",
-              "name": "Tender EFT",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/credit_card/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "card"
-              }
             }
           ]
         },
@@ -640,54 +652,60 @@
           "mode": "NONE",
           "content": [
             {
-              "id": "1",
-              "name": "Item receipt comment",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/comment/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "lineComment"
-              }
-            },
-            {
-              "id": "2",
-              "name": "Markdown item",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/money_off/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "discountLineAmount"
-              }
-            },
-            {
-              "id": "3",
-              "name": "Markdown %",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/pie_chart/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "discountLinePercent"
-              }
-            },
-            {
-              "id": "4",
-              "name": "Overwrite price",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/edit/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "changePrice"
-              }
-            },
-            {
-              "id": "5",
-              "name": "Quantity",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/plus_one/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "quantity"
-              }
+              "id": "mpos-context-root",
+              "type": "GROUP",
+              "content": [
+                {
+                  "id": "1",
+                  "name": "Item receipt comment",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/comment.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "lineComment"
+                  }
+                },
+                {
+                  "id": "2",
+                  "name": "Markdown item",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "discountLineAmount"
+                  }
+                },
+                {
+                  "id": "3",
+                  "name": "Markdown %",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pie_chart.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "discountLinePercent"
+                  }
+                },
+                {
+                  "id": "4",
+                  "name": "Overwrite price",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/edit.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "changePrice"
+                  }
+                },
+                {
+                  "id": "5",
+                  "name": "Quantity",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/plus_one.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "quantity"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -702,91 +720,97 @@
           "mode": "NONE",
           "content": [
             {
-              "id": "1",
-              "name": "Cancel order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/cancel/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "cancelOrder"
-              },
-              "color": "error"
-            },
-            {
-              "id": "2",
-              "name": "Suspend order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/pause/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "suspendOrder"
-              }
-            },
-            {
-              "id": "3",
-              "name": "Retrieve order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/unarchive/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "retrieveOrder"
-              }
-            },
-            {
-              "id": "4",
-              "name": "Markdown order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/local_offer/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "discountOrder"
-              }
-            },
-            {
-              "id": "5",
-              "name": "Register external customer",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/person_add/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "externalCustomer"
-              }
-            },
-            {
-              "id": "6",
-              "name": "Receipt comment",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/speaker_notes/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "receiptComment"
-              }
-            },
-            {
-              "id": "7",
-              "name": "Enter refund mode",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/undo/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "toggleRefundOnly"
-              }
-            },
-            {
-              "id": "8",
-              "name": "Add discount code",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/vpn_key/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "discountCode"
-              }
-            },
-            {
-              "id": "9",
-              "name": "Tender EFT",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/credit_card/outline-4x.png",
-              "type": "ITEM"
+              "id": "mpos-default-root",
+              "type": "GROUP",
+              "content": [
+                {
+                  "id": "1",
+                  "name": "Cancel order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/cancel.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "cancelOrder"
+                  },
+                  "color": "error"
+                },
+                {
+                  "id": "2",
+                  "name": "Suspend order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pause.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "suspendOrder"
+                  }
+                },
+                {
+                  "id": "3",
+                  "name": "Retrieve order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/unarchive.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "retrieveOrder"
+                  }
+                },
+                {
+                  "id": "4",
+                  "name": "Markdown order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "discountOrder"
+                  }
+                },
+                {
+                  "id": "5",
+                  "name": "Register external customer",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/person_add.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "externalCustomer"
+                  }
+                },
+                {
+                  "id": "6",
+                  "name": "Receipt comment",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/speaker_notes.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "receiptComment"
+                  }
+                },
+                {
+                  "id": "7",
+                  "name": "Enter refund mode",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/undo.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "toggleRefundOnly"
+                  }
+                },
+                {
+                  "id": "8",
+                  "name": "Add discount code",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/vpn_key.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "discountCode"
+                  }
+                },
+                {
+                  "id": "9",
+                  "name": "Tender EFT",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
+                  "type": "ITEM"
+                }
+              ]
             }
           ]
         },
@@ -804,24 +828,30 @@
           "mode": "ITEM_PACKAGE",
           "content": [
             {
-              "id": "1",
-              "name": "Add / remove item in Package",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/add_box/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "addItemToPackage"
-              }
-            },
-            {
-              "id": "2",
-              "name": "End package",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/done_all/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "exitItemPackage"
-              }
+              "id": "package-root",
+              "type": "GROUP",
+              "content": [
+                {
+                  "id": "1",
+                  "name": "Add / remove item in Package",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/add_box.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "addItemToPackage"
+                  }
+                },
+                {
+                  "id": "2",
+                  "name": "End package",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/done_all.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "exitItemPackage"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -836,95 +866,101 @@
           "mode": "NONE",
           "content": [
             {
-              "id": "1",
-              "name": "Tender gift certificate",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/style/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCertificate"
-              }
-            },
-            {
-              "id": "2",
-              "name": "Electronic gift card",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/card_membership/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCard"
-              }
-            },
-            {
-              "id": "3",
-              "name": "Organizational charge",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/domain/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "organizationChargeStd"
-              }
-            },
-            {
-              "id": "4",
-              "name": "Cash",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/attach_money/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cash"
-              },
-              "color": "success"
-            },
-            {
-              "id": "5",
-              "name": "Tender EFT",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/credit_card/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "card"
-              }
-            },
-            {
-              "id": "6",
-              "name": "Tender EFT",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/phonelink/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cardLocalTerminal"
-              }
-            },
-            {
-              "id": "7",
-              "name": "Mobile",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/smartphone/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobilePayment"
-              }
-            },
-            {
-              "id": "8",
-              "name": "Mobile Vipps",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/phone_android/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileVipps"
-              }
-            },
-            {
-              "id": "9",
-              "name": "Mobile Svea",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/stay_current_portrait/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileSvea"
-              }
+              "id": "mpos-payment-root",
+              "type": "GROUP",
+              "content": [
+                {
+                  "id": "1",
+                  "name": "Tender gift certificate",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/style.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "giftCertificate"
+                  }
+                },
+                {
+                  "id": "2",
+                  "name": "Electronic gift card",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_membership.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "giftCard"
+                  }
+                },
+                {
+                  "id": "3",
+                  "name": "Organizational charge",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/domain.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "organizationChargeStd"
+                  }
+                },
+                {
+                  "id": "4",
+                  "name": "Cash",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cash"
+                  },
+                  "color": "success"
+                },
+                {
+                  "id": "5",
+                  "name": "Tender EFT",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "card"
+                  }
+                },
+                {
+                  "id": "6",
+                  "name": "Tender EFT",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phonelink.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cardLocalTerminal"
+                  }
+                },
+                {
+                  "id": "7",
+                  "name": "Mobile",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobilePayment"
+                  }
+                },
+                {
+                  "id": "8",
+                  "name": "Mobile Vipps",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobileVipps"
+                  }
+                },
+                {
+                  "id": "9",
+                  "name": "Mobile Svea",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stay_current_portrait.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobileSvea"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -942,36 +978,42 @@
           "mode": "REFUND_PREVIOUS_ORDER",
           "content": [
             {
-              "id": "1",
-              "name": "Refund item online",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/replay/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "refundElement"
-              },
-              "color": "warning"
-            },
-            {
-              "id": "2",
-              "name": "Exit refund from previous order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/exit_to_app/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "exitRefundPreviousOrder"
-              }
-            },
-            {
-              "id": "3",
-              "name": "Cancel refund from previous order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/highlight_off/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "cancelRefundPreviousOrder"
-              },
-              "color": "error"
+              "id": "refund-prev-order-root",
+              "type": "GROUP",
+              "content": [
+                {
+                  "id": "1",
+                  "name": "Refund item online",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/replay.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "refundElement"
+                  },
+                  "color": "warning"
+                },
+                {
+                  "id": "2",
+                  "name": "Exit refund from previous order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/exit_to_app.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "exitRefundPreviousOrder"
+                  }
+                },
+                {
+                  "id": "3",
+                  "name": "Cancel refund from previous order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/highlight_off.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "cancelRefundPreviousOrder"
+                  },
+                  "color": "error"
+                }
+              ]
             }
           ]
         },
@@ -986,403 +1028,409 @@
           "mode": "NONE",
           "content": [
             {
-              "id": "1",
-              "name": "Retrieve customer order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/assignment_returned/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "retrieveCustomerOrder"
-              }
-            },
-            {
-              "id": "2",
-              "name": "Suspend order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/pause/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "suspendOrder"
-              }
-            },
-            {
-              "id": "3",
-              "name": "Retrieve order",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/unarchive/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "retrieveOrder"
-              }
-            },
-            {
-              "id": "4",
-              "name": "Void",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/delete/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "voidLine"
-              },
-              "color": "error"
-            },
-            {
-              "id": "5",
-              "name": "Quantity",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/plus_one/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "quantity"
-              }
-            },
-            {
-              "id": "6",
-              "name": "Markdown item",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/money_off/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "discountLineAmount"
-              }
-            },
-            {
-              "id": "7",
-              "name": "Markdown %",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/pie_chart/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "discountLinePercent"
-              }
-            },
-            {
-              "id": "8",
-              "name": "Paid-in",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/add_circle/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "paidIn"
-              }
-            },
-            {
-              "id": "9",
-              "name": "Paid-out",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/remove_circle/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "paidOut"
-              }
-            },
-            {
-              "id": "10",
-              "name": "Sale functions...",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/apps/outline-4x.png",
+              "id": "sco-default-attendant-root",
               "type": "GROUP",
               "content": [
                 {
-                  "id": "11",
-                  "name": "Verify item price",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/search/outline-4x.png",
+                  "id": "1",
+                  "name": "Retrieve customer order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_returned.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "priceCheck"
+                    "type": "retrieveCustomerOrder"
                   }
                 },
                 {
-                  "id": "12",
-                  "name": "Markdown order",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/local_offer/outline-4x.png",
+                  "id": "2",
+                  "name": "Suspend order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pause.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "discountOrder"
+                    "type": "suspendOrder"
                   }
                 },
                 {
-                  "id": "13",
-                  "name": "Start package",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/widgets/outline-4x.png",
+                  "id": "3",
+                  "name": "Retrieve order",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/unarchive.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "enterItemPackage"
+                    "type": "retrieveOrder"
                   }
                 },
                 {
-                  "id": "14",
-                  "name": "Overwrite price",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/edit/outline-4x.png",
+                  "id": "4",
+                  "name": "Void",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/delete.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "changePrice"
+                    "type": "voidLine"
+                  },
+                  "color": "error"
+                },
+                {
+                  "id": "5",
+                  "name": "Quantity",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/plus_one.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "quantity"
                   }
                 },
                 {
-                  "id": "15",
-                  "name": "e-Gift cards...",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/redeem/outline-4x.png",
+                  "id": "6",
+                  "name": "Markdown item",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "discountLineAmount"
+                  }
+                },
+                {
+                  "id": "7",
+                  "name": "Markdown %",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pie_chart.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "discountLinePercent"
+                  }
+                },
+                {
+                  "id": "8",
+                  "name": "Paid-in",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/add_circle.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "paidIn"
+                  }
+                },
+                {
+                  "id": "9",
+                  "name": "Paid-out",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/remove_circle.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "paidOut"
+                  }
+                },
+                {
+                  "id": "10",
+                  "name": "Sale functions...",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/apps.png",
                   "type": "GROUP",
-                  "color": "secondary",
                   "content": [
                     {
-                      "id": "16",
-                      "name": "Balance inquiry",
-                      "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/account_balance_wallet/outline-4x.png",
+                      "id": "11",
+                      "name": "Verify item price",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
-                        "type": "giftCardBalance"
+                        "type": "priceCheck"
                       }
                     },
                     {
-                      "id": "17",
-                      "name": "Issue gift card",
-                      "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/card_giftcard/outline-4x.png",
+                      "id": "12",
+                      "name": "Markdown order",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
-                        "type": "issueGiftCard"
+                        "type": "discountOrder"
                       }
                     },
                     {
-                      "id": "18",
-                      "name": "Reload gift card",
-                      "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/autorenew/outline-4x.png",
+                      "id": "13",
+                      "name": "Start package",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/widgets.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
-                        "type": "reloadGiftCard"
+                        "type": "enterItemPackage"
                       }
                     },
                     {
-                      "id": "19",
-                      "name": "Cash-out gift card",
-                      "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/payment/outline-4x.png",
+                      "id": "14",
+                      "name": "Overwrite price",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/edit.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
-                        "type": "giftCardCashOut"
+                        "type": "changePrice"
+                      }
+                    },
+                    {
+                      "id": "15",
+                      "name": "e-Gift cards...",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
+                      "type": "GROUP",
+                      "color": "secondary",
+                      "content": [
+                        {
+                          "id": "16",
+                          "name": "Balance inquiry",
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/account_balance_wallet.png",
+                          "type": "ITEM",
+                          "action": {
+                            "category": "saleFunctions",
+                            "type": "giftCardBalance"
+                          }
+                        },
+                        {
+                          "id": "17",
+                          "name": "Issue gift card",
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
+                          "type": "ITEM",
+                          "action": {
+                            "category": "saleFunctions",
+                            "type": "issueGiftCard"
+                          }
+                        },
+                        {
+                          "id": "18",
+                          "name": "Reload gift card",
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/autorenew.png",
+                          "type": "ITEM",
+                          "action": {
+                            "category": "saleFunctions",
+                            "type": "reloadGiftCard"
+                          }
+                        },
+                        {
+                          "id": "19",
+                          "name": "Cash-out gift card",
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
+                          "type": "ITEM",
+                          "action": {
+                            "category": "saleFunctions",
+                            "type": "giftCardCashOut"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "20",
+                      "name": "Remove discount from line item",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/remove.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "removeLineDiscount"
                       }
                     }
                   ]
                 },
                 {
-                  "id": "20",
-                  "name": "Remove discount from line item",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/remove/outline-4x.png",
+                  "id": "21",
+                  "name": "Order...",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_list.png",
+                  "type": "GROUP",
+                  "content": [
+                    {
+                      "id": "22",
+                      "name": "Enter refund mode",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/undo.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "toggleRefundOnly"
+                      }
+                    },
+                    {
+                      "id": "23",
+                      "name": "Enter complaint mode",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/report_problem.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "toggleComplaintOnly"
+                      }
+                    },
+                    {
+                      "id": "24",
+                      "name": "Refund item",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "returnWithoutReceipt"
+                      },
+                      "color": "warning"
+                    },
+                    {
+                      "id": "25",
+                      "name": "Complaint",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/report.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "complaint"
+                      },
+                      "color": "warning"
+                    },
+                    {
+                      "id": "26",
+                      "name": "Cancel order",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/cancel.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "cancelOrder"
+                      },
+                      "color": "error"
+                    },
+                    {
+                      "id": "27",
+                      "name": "Item receipt comment",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/comment.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "lineComment"
+                      }
+                    },
+                    {
+                      "id": "28",
+                      "name": "Receipt comment",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/speaker_notes.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "receiptComment"
+                      }
+                    },
+                    {
+                      "id": "29",
+                      "name": "Register external customer",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/person_add.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "externalCustomer"
+                      }
+                    },
+                    {
+                      "id": "30",
+                      "name": "Register loyalty ID",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/loyalty.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "customer"
+                      }
+                    },
+                    {
+                      "id": "31",
+                      "name": "Loyalty vouchers",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/star.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "loyaltyVoucher"
+                      }
+                    },
+                    {
+                      "id": "32",
+                      "name": "VAT invoice",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "vatInvoice"
+                      }
+                    },
+                    {
+                      "id": "33",
+                      "name": "Extended cust. info.",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "extendedReceipt"
+                      }
+                    },
+                    {
+                      "id": "34",
+                      "name": "Print gift receipt",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/print.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "printGiftReceipt"
+                      }
+                    },
+                    {
+                      "id": "35",
+                      "name": "Add discount code",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/vpn_key.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "saleFunctions",
+                        "type": "discountCode"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "36",
+                  "name": "Register coupon",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
-                    "type": "removeLineDiscount"
+                    "type": "redeemCoupon"
+                  }
+                },
+                {
+                  "id": "37",
+                  "name": "Open cashdrawer",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/inbox.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "openCashDrawer"
+                  }
+                },
+                {
+                  "id": "38",
+                  "name": "Controlled prompt",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/security.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "showControlledPrompt"
+                  }
+                },
+                {
+                  "id": "39",
+                  "name": "Increase petty cash",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/trending_down.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "tenderLoan"
+                  }
+                },
+                {
+                  "id": "40",
+                  "name": "Decrease petty cash",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/trending_up.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "saleFunctions",
+                    "type": "tenderPickup"
                   }
                 }
               ]
-            },
-            {
-              "id": "21",
-              "name": "Order...",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/view_list/outline-4x.png",
-              "type": "GROUP",
-              "content": [
-                {
-                  "id": "22",
-                  "name": "Enter refund mode",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/undo/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "toggleRefundOnly"
-                  }
-                },
-                {
-                  "id": "23",
-                  "name": "Enter complaint mode",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/report_problem/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "toggleComplaintOnly"
-                  }
-                },
-                {
-                  "id": "24",
-                  "name": "Refund item",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/assignment_return/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "returnWithoutReceipt"
-                  },
-                  "color": "warning"
-                },
-                {
-                  "id": "25",
-                  "name": "Complaint",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/report/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "complaint"
-                  },
-                  "color": "warning"
-                },
-                {
-                  "id": "26",
-                  "name": "Cancel order",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/cancel/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "cancelOrder"
-                  },
-                  "color": "error"
-                },
-                {
-                  "id": "27",
-                  "name": "Item receipt comment",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/comment/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "lineComment"
-                  }
-                },
-                {
-                  "id": "28",
-                  "name": "Receipt comment",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/speaker_notes/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "receiptComment"
-                  }
-                },
-                {
-                  "id": "29",
-                  "name": "Register external customer",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/person_add/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "externalCustomer"
-                  }
-                },
-                {
-                  "id": "30",
-                  "name": "Register loyalty ID",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/loyalty/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "customer"
-                  }
-                },
-                {
-                  "id": "31",
-                  "name": "Loyalty vouchers",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/star/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "loyaltyVoucher"
-                  }
-                },
-                {
-                  "id": "32",
-                  "name": "VAT invoice",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/description/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "vatInvoice"
-                  }
-                },
-                {
-                  "id": "33",
-                  "name": "Extended cust. info.",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/assignment/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "extendedReceipt"
-                  }
-                },
-                {
-                  "id": "34",
-                  "name": "Print gift receipt",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/print/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "printGiftReceipt"
-                  }
-                },
-                {
-                  "id": "35",
-                  "name": "Add discount code",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/vpn_key/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "saleFunctions",
-                    "type": "discountCode"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "36",
-              "name": "Register coupon",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/local_activity/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "redeemCoupon"
-              }
-            },
-            {
-              "id": "37",
-              "name": "Open cashdrawer",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/inbox/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "openCashDrawer"
-              }
-            },
-            {
-              "id": "38",
-              "name": "Controlled prompt",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/security/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "showControlledPrompt"
-              }
-            },
-            {
-              "id": "39",
-              "name": "Increase petty cash",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/trending_down/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "tenderLoan"
-              }
-            },
-            {
-              "id": "40",
-              "name": "Decrease petty cash",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/trending_up/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "saleFunctions",
-                "type": "tenderPickup"
-              }
             }
           ]
         },
@@ -1397,185 +1445,191 @@
           "mode": "NONE",
           "content": [
             {
-              "id": "1",
-              "name": "Cash",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/attach_money/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cash"
-              },
-              "color": "success"
-            },
-            {
-              "id": "0",
-              "name": "Other payment methods",
-              "description": "Additional payment methods",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/account_balance/outline-4x.png",
+              "id": "sco-payment-attendant-root",
               "type": "GROUP",
-              "color": "primaryLight",
               "content": [
                 {
-                  "id": "3",
+                  "id": "1",
+                  "name": "Cash",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cash"
+                  },
+                  "color": "success"
+                },
+                {
+                  "id": "0",
+                  "name": "Other payment methods",
+                  "description": "Additional payment methods",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/account_balance.png",
+                  "type": "GROUP",
+                  "color": "primaryLight",
+                  "content": [
+                    {
+                      "id": "3",
+                      "name": "Tender EFT",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phonelink.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "cardLocalTerminal"
+                      }
+                    },
+                    {
+                      "id": "4",
+                      "name": "Tender gift certificate",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/style.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "giftCertificate"
+                      }
+                    },
+                    {
+                      "id": "5",
+                      "name": "Organizational charge",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/domain.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "organizationChargeStd"
+                      }
+                    },
+                    {
+                      "id": "6",
+                      "name": "Electronic gift card",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_membership.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "giftCard"
+                      }
+                    },
+                    {
+                      "id": "7",
+                      "name": "Tender cheque",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/monetization_on.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "check"
+                      }
+                    },
+                    {
+                      "id": "8",
+                      "name": "Redeem bottle deposit",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "bottleDeposit"
+                      }
+                    },
+                    {
+                      "id": "9",
+                      "name": "Register coupon",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/receipt.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "pseudoTender"
+                      }
+                    },
+                    {
+                      "id": "10",
+                      "name": "Tender coupon",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/label.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "coupon"
+                      }
+                    },
+                    {
+                      "id": "11",
+                      "name": "Voucher",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/bookmark.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "voucher"
+                      }
+                    },
+                    {
+                      "id": "12",
+                      "name": "Food stamp",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/restaurant.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "foodStamp"
+                      }
+                    },
+                    {
+                      "id": "13",
+                      "name": "Loyalty redemption",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "loyaltyRedemption"
+                      }
+                    },
+                    {
+                      "id": "14",
+                      "name": "Offline EFT",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/important_devices.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "cardExternalTerminal"
+                      }
+                    },
+                    {
+                      "id": "15",
+                      "name": "Mobile",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "mobilePayment"
+                      }
+                    },
+                    {
+                      "id": "16",
+                      "name": "Mobile Vipps",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "mobileVipps"
+                      }
+                    },
+                    {
+                      "id": "17",
+                      "name": "Mobile Svea",
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stay_current_portrait.png",
+                      "type": "ITEM",
+                      "action": {
+                        "category": "tender",
+                        "type": "mobileSvea"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "2",
                   "name": "Tender EFT",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/phonelink/outline-4x.png",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
-                    "type": "cardLocalTerminal"
-                  }
-                },
-                {
-                  "id": "4",
-                  "name": "Tender gift certificate",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/style/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "giftCertificate"
-                  }
-                },
-                {
-                  "id": "5",
-                  "name": "Organizational charge",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/domain/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "organizationChargeStd"
-                  }
-                },
-                {
-                  "id": "6",
-                  "name": "Electronic gift card",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/card_membership/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "giftCard"
-                  }
-                },
-                {
-                  "id": "7",
-                  "name": "Tender cheque",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/monetization_on/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "check"
-                  }
-                },
-                {
-                  "id": "8",
-                  "name": "Redeem bottle deposit",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/local_drink/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "bottleDeposit"
-                  }
-                },
-                {
-                  "id": "9",
-                  "name": "Register coupon",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/receipt/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "pseudoTender"
-                  }
-                },
-                {
-                  "id": "10",
-                  "name": "Tender coupon",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/label/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "coupon"
-                  }
-                },
-                {
-                  "id": "11",
-                  "name": "Voucher",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/bookmark/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "voucher"
-                  }
-                },
-                {
-                  "id": "12",
-                  "name": "Food stamp",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/restaurant/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "foodStamp"
-                  }
-                },
-                {
-                  "id": "13",
-                  "name": "Loyalty redemption",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/stars/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "loyaltyRedemption"
-                  }
-                },
-                {
-                  "id": "14",
-                  "name": "Offline EFT",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/important_devices/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "cardExternalTerminal"
-                  }
-                },
-                {
-                  "id": "15",
-                  "name": "Mobile",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/smartphone/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "mobilePayment"
-                  }
-                },
-                {
-                  "id": "16",
-                  "name": "Mobile Vipps",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/phone_android/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "mobileVipps"
-                  }
-                },
-                {
-                  "id": "17",
-                  "name": "Mobile Svea",
-                  "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/stay_current_portrait/outline-4x.png",
-                  "type": "ITEM",
-                  "action": {
-                    "category": "tender",
-                    "type": "mobileSvea"
+                    "type": "card"
                   }
                 }
               ]
-            },
-            {
-              "id": "2",
-              "name": "Tender EFT",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/credit_card/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "card"
-              }
             }
           ]
         },
@@ -1590,75 +1644,81 @@
           "mode": "NONE",
           "content": [
             {
-              "id": "1",
-              "name": "Electronic gift card",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/card_membership/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCard"
-              }
-            },
-            {
-              "id": "2",
-              "name": "Cash",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/attach_money/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cash"
-              },
-              "color": "success"
-            },
-            {
-              "id": "3",
-              "name": "Tender EFT",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/credit_card/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "card"
-              }
-            },
-            {
-              "id": "4",
-              "name": "Tender EFT",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/phonelink/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cardLocalTerminal"
-              }
-            },
-            {
-              "id": "5",
-              "name": "Mobile",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/smartphone/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobilePayment"
-              }
-            },
-            {
-              "id": "6",
-              "name": "Mobile Vipps",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/phone_android/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileVipps"
-              }
-            },
-            {
-              "id": "7",
-              "name": "Mobile Svea",
-              "icon": "https://cdn.jsdelivr.net/gh/material-icons/material-icons-png@master/png/black/stay_current_portrait/outline-4x.png",
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileSvea"
-              }
+              "id": "sco-payment-root",
+              "type": "GROUP",
+              "content": [
+                {
+                  "id": "1",
+                  "name": "Electronic gift card",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_membership.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "giftCard"
+                  }
+                },
+                {
+                  "id": "2",
+                  "name": "Cash",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cash"
+                  },
+                  "color": "success"
+                },
+                {
+                  "id": "3",
+                  "name": "Tender EFT",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "card"
+                  }
+                },
+                {
+                  "id": "4",
+                  "name": "Tender EFT",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phonelink.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cardLocalTerminal"
+                  }
+                },
+                {
+                  "id": "5",
+                  "name": "Mobile",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobilePayment"
+                  }
+                },
+                {
+                  "id": "6",
+                  "name": "Mobile Vipps",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobileVipps"
+                  }
+                },
+                {
+                  "id": "7",
+                  "name": "Mobile Svea",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stay_current_portrait.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobileSvea"
+                  }
+                }
+              ]
             }
           ]
         }
