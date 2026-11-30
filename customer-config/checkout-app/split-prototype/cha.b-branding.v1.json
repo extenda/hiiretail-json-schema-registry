@@ -62,7 +62,7 @@
           "title": "Theme",
           "description": "Theme object for customization of the app.",
           "type": "object",
-          "$ref": "#/$defs/MposThemeType"
+          "$ref": "#/$defs/ThemeType"
         },
         "wallpaperUri": {
           "title": "Wallpaper Image URI",
@@ -218,46 +218,6 @@
               }
             }
           }
-        }
-      }
-    },
-    "MposThemeType": {
-      "description": "Theme of the MPOS app: colors and component roundness. MPOS does not support a font override.",
-      "type": "object",
-      "properties": {
-        "colors": {
-          "title": "Colors",
-          "description": "Theme settings",
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "primary": {
-              "title": "Primary",
-              "description": "HEX color code with 3, 4, 6 or 8 digits: #RGB or #RRGGBB, or with an alpha channel #ARGB or #AARRGGBB.",
-              "$ref": "#/$defs/ColorType"
-            },
-            "primaryDark": {
-              "title": "Primary dark",
-              "description": "HEX color code with 3, 4, 6 or 8 digits: #RGB or #RRGGBB, or with an alpha channel #ARGB or #AARRGGBB.",
-              "$ref": "#/$defs/ColorType"
-            },
-            "primaryLight": {
-              "title": "Primary light",
-              "description": "HEX color code with 3, 4, 6 or 8 digits: #RGB or #RRGGBB, or with an alpha channel #ARGB or #AARRGGBB.",
-              "$ref": "#/$defs/ColorType"
-            },
-            "secondary": {
-              "title": "Secondary",
-              "description": "HEX color code with 3, 4, 6 or 8 digits: #RGB or #RRGGBB, or with an alpha channel #ARGB or #AARRGGBB.",
-              "$ref": "#/$defs/ColorType"
-            }
-          }
-        },
-        "roundness": {
-          "title": "Roundness",
-          "description": "The roundness of the UI elements in the app theme.",
-          "type": "number",
-          "minimum": 0
         }
       }
     }
