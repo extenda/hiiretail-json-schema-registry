@@ -36,11 +36,11 @@
               "content": [
                 {
                   "id": "1",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/shopping_basket.png",
                   "name": "Retrieve customer order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.retrieve.customer.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/shopping_basket.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -49,11 +49,11 @@
                 },
                 {
                   "id": "2",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pause_circle_filled.png",
                   "name": "Suspend order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.suspend.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pause_circle_filled.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -62,11 +62,11 @@
                 },
                 {
                   "id": "3",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/play_arrow.png",
                   "name": "Retrieve order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.retrieve.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/play_arrow.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -75,11 +75,11 @@
                 },
                 {
                   "id": "4",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/remove_shopping_cart.png",
                   "name": "Void",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.void"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/remove_shopping_cart.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -88,11 +88,11 @@
                 },
                 {
                   "id": "5",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/dialpad.png",
                   "name": "Quantity",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.quantity"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/dialpad.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -101,11 +101,11 @@
                 },
                 {
                   "id": "6",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                   "name": "Markdown item",
                   "checkoutAppTranslationKey": {
                     "name": "palette.markdown.item"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -114,11 +114,11 @@
                 },
                 {
                   "id": "7",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pie_chart.png",
                   "name": "Markdown %",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.markdown.item.percent"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pie_chart.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -127,11 +127,11 @@
                 },
                 {
                   "id": "8",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/move_to_inbox.png",
                   "name": "Paid-in",
                   "checkoutAppTranslationKey": {
                     "name": "palette.paid.in"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/move_to_inbox.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -140,11 +140,11 @@
                 },
                 {
                   "id": "9",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/unarchive.png",
                   "name": "Paid-out",
                   "checkoutAppTranslationKey": {
                     "name": "palette.paid.out"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/unarchive.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -153,20 +153,20 @@
                 },
                 {
                   "id": "10",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/apps.png",
                   "name": "Sale functions...",
                   "checkoutAppTranslationKey": {
                     "name": "sale.key.sale.functions.palette.header"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/apps.png",
                   "type": "GROUP",
                   "content": [
                     {
                       "id": "11",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                       "name": "Verify item price",
                       "checkoutAppTranslationKey": {
                         "name": "palette.price.verfication"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -175,11 +175,11 @@
                     },
                     {
                       "id": "12",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                       "name": "Markdown order",
                       "checkoutAppTranslationKey": {
                         "name": "palette.markdown.order"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -188,11 +188,11 @@
                     },
                     {
                       "id": "13",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/layers.png",
                       "name": "Start package",
                       "checkoutAppTranslationKey": {
                         "name": "palette.itempackage.start"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/layers.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -201,11 +201,11 @@
                     },
                     {
                       "id": "14",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
                       "name": "Overwrite price",
                       "checkoutAppTranslationKey": {
                         "name": "palette.overwrite.price"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -214,20 +214,20 @@
                     },
                     {
                       "id": "15",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                       "name": "e-Gift cards...",
                       "checkoutAppTranslationKey": {
                         "name": "palette.giftcard.menu"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                       "type": "GROUP",
                       "content": [
                         {
                           "id": "16",
-                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                           "name": "Balance inquiry",
                           "checkoutAppTranslationKey": {
                             "name": "palette.giftcard.balance"
                           },
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                           "type": "ITEM",
                           "action": {
                             "category": "saleFunctions",
@@ -236,11 +236,11 @@
                         },
                         {
                           "id": "17",
-                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                           "name": "Issue gift card",
                           "checkoutAppTranslationKey": {
                             "name": "palette.giftcard.issue"
                           },
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                           "type": "ITEM",
                           "action": {
                             "category": "saleFunctions",
@@ -249,11 +249,11 @@
                         },
                         {
                           "id": "18",
-                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/monetization_on.png",
                           "name": "Reload gift card",
                           "checkoutAppTranslationKey": {
                             "name": "palette.giftcard.reload"
                           },
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/monetization_on.png",
                           "type": "ITEM",
                           "action": {
                             "category": "saleFunctions",
@@ -262,11 +262,11 @@
                         },
                         {
                           "id": "19",
-                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/account_balance_wallet.png",
                           "name": "Cash-out gift card",
                           "checkoutAppTranslationKey": {
                             "name": "palette.giftcard.cashout"
                           },
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/account_balance_wallet.png",
                           "type": "ITEM",
                           "action": {
                             "category": "saleFunctions",
@@ -277,11 +277,11 @@
                     },
                     {
                       "id": "20",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/delete.png",
                       "name": "Remove discount from line item",
                       "checkoutAppTranslationKey": {
                         "name": "action.remove.offer"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/delete.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -292,20 +292,20 @@
                 },
                 {
                   "id": "21",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/receipt.png",
                   "name": "Order...",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.order.main.menu"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/receipt.png",
                   "type": "GROUP",
                   "content": [
                     {
                       "id": "22",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/settings_backup_restore.png",
                       "name": "Enter refund mode",
                       "checkoutAppTranslationKey": {
                         "name": "palette.enter.refund.only.mode"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/settings_backup_restore.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -314,11 +314,11 @@
                     },
                     {
                       "id": "23",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/feedback.png",
                       "name": "Enter complaint mode",
                       "checkoutAppTranslationKey": {
                         "name": "palette.enter.complaint.only.mode"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/feedback.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -327,11 +327,11 @@
                     },
                     {
                       "id": "24",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                       "name": "Refund item",
                       "checkoutAppTranslationKey": {
                         "name": "palette.refund.Item"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -340,11 +340,11 @@
                     },
                     {
                       "id": "25",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/thumb_down.png",
                       "name": "Complaint",
                       "checkoutAppTranslationKey": {
                         "name": "palette.complaint"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/thumb_down.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -353,11 +353,11 @@
                     },
                     {
                       "id": "26",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/cancel.png",
                       "name": "Cancel order",
                       "checkoutAppTranslationKey": {
                         "name": "palette.cancel.order"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/cancel.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -366,11 +366,11 @@
                     },
                     {
                       "id": "27",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/chat_bubble_outline.png",
                       "name": "Item receipt comment",
                       "checkoutAppTranslationKey": {
                         "name": "palette.comment.receipt.line"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/chat_bubble_outline.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -379,11 +379,11 @@
                     },
                     {
                       "id": "28",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/notes.png",
                       "name": "Receipt comment",
                       "checkoutAppTranslationKey": {
                         "name": "palette.comment.receipt"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/notes.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -392,11 +392,11 @@
                     },
                     {
                       "id": "29",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/person_add.png",
                       "name": "Register external customer",
                       "checkoutAppTranslationKey": {
                         "name": "palette.external.customer"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/person_add.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -405,11 +405,11 @@
                     },
                     {
                       "id": "30",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_membership.png",
                       "name": "Register loyalty ID",
                       "checkoutAppTranslationKey": {
                         "name": "action.loyalty.registerLoyaltyId"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_membership.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -418,11 +418,11 @@
                     },
                     {
                       "id": "31",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/loyalty.png",
                       "name": "Loyalty vouchers",
                       "checkoutAppTranslationKey": {
                         "name": "palette.loyalty.voucher.select.command"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/loyalty.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -431,11 +431,11 @@
                     },
                     {
                       "id": "32",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/picture_as_pdf.png",
                       "name": "VAT invoice",
                       "checkoutAppTranslationKey": {
                         "name": "vatinvoice.palette.issue"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/picture_as_pdf.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -444,11 +444,11 @@
                     },
                     {
                       "id": "33",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_ind.png",
                       "name": "Extended cust. info.",
                       "checkoutAppTranslationKey": {
                         "name": "palette.extended.receipt"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_ind.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -457,11 +457,11 @@
                     },
                     {
                       "id": "34",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                       "name": "Print gift receipt",
                       "checkoutAppTranslationKey": {
                         "name": "action.print.giftreceipt"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -470,11 +470,11 @@
                     },
                     {
                       "id": "35",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                       "name": "Add discount code",
                       "checkoutAppTranslationKey": {
                         "name": "palette.add.discount.code"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -485,11 +485,11 @@
                 },
                 {
                   "id": "36",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
                   "name": "Register coupon",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.register.coupon"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -498,11 +498,11 @@
                 },
                 {
                   "id": "37",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/inbox.png",
                   "name": "Open cashdrawer",
                   "checkoutAppTranslationKey": {
                     "name": "palette.no.sale"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/inbox.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -511,11 +511,11 @@
                 },
                 {
                   "id": "38",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/hourglass_empty.png",
                   "name": "Controlled prompt",
                   "checkoutAppTranslationKey": {
                     "name": "Controlled prompt"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/hourglass_empty.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -524,11 +524,11 @@
                 },
                 {
                   "id": "39",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/arrow_upward.png",
                   "name": "Increase petty cash",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.loan"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/arrow_upward.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -537,11 +537,11 @@
                 },
                 {
                   "id": "40",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/arrow_downward.png",
                   "name": "Decrease petty cash",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.pickup"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/arrow_downward.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -550,11 +550,11 @@
                 },
                 {
                   "id": "41",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                   "name": "Return from a receipt",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.return_from_receipt"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -563,11 +563,11 @@
                 },
                 {
                   "id": "42",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                   "name": "Transactions Search",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.transactions_search"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -576,11 +576,11 @@
                 },
                 {
                   "id": "43",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
                   "name": "B2B",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.b2b_shortcut"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -589,11 +589,11 @@
                 },
                 {
                   "id": "44",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
                   "name": "Customer orders",
                   "checkoutAppTranslationKey": {
                     "name": "customer.order.search.shortcut.label"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -602,11 +602,11 @@
                 },
                 {
                   "id": "45",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                   "name": "Item search",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.variant_search"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -615,11 +615,11 @@
                 },
                 {
                   "id": "46",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_module.png",
                   "name": "PLU",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.plu"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_module.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -628,11 +628,11 @@
                 },
                 {
                   "id": "47",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
                   "name": "Open browser",
                   "checkoutAppTranslationKey": {
                     "name": "pos.external_links.open_links"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -641,11 +641,11 @@
                 },
                 {
                   "id": "48",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/scanner.png",
                   "name": "Rescans",
                   "checkoutAppTranslationKey": {
                     "name": "pos.rescan.shortcut.label"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/scanner.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -673,11 +673,11 @@
               "content": [
                 {
                   "id": "1",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/shopping_basket.png",
                   "name": "Retrieve customer order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.retrieve.customer.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/shopping_basket.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -686,11 +686,11 @@
                 },
                 {
                   "id": "2",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pause_circle_filled.png",
                   "name": "Suspend order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.suspend.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pause_circle_filled.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -699,11 +699,11 @@
                 },
                 {
                   "id": "3",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/play_arrow.png",
                   "name": "Retrieve order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.retrieve.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/play_arrow.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -712,11 +712,11 @@
                 },
                 {
                   "id": "4",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/remove_shopping_cart.png",
                   "name": "Void",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.void"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/remove_shopping_cart.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -725,11 +725,11 @@
                 },
                 {
                   "id": "5",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/dialpad.png",
                   "name": "Quantity",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.quantity"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/dialpad.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -738,11 +738,11 @@
                 },
                 {
                   "id": "6",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                   "name": "Markdown item",
                   "checkoutAppTranslationKey": {
                     "name": "palette.markdown.item"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -751,11 +751,11 @@
                 },
                 {
                   "id": "7",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pie_chart.png",
                   "name": "Markdown %",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.markdown.item.percent"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pie_chart.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -764,11 +764,11 @@
                 },
                 {
                   "id": "8",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/move_to_inbox.png",
                   "name": "Paid-in",
                   "checkoutAppTranslationKey": {
                     "name": "palette.paid.in"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/move_to_inbox.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -777,11 +777,11 @@
                 },
                 {
                   "id": "9",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/unarchive.png",
                   "name": "Paid-out",
                   "checkoutAppTranslationKey": {
                     "name": "palette.paid.out"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/unarchive.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -790,20 +790,20 @@
                 },
                 {
                   "id": "10",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/apps.png",
                   "name": "Sale functions...",
                   "checkoutAppTranslationKey": {
                     "name": "sale.key.sale.functions.palette.header"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/apps.png",
                   "type": "GROUP",
                   "content": [
                     {
                       "id": "11",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                       "name": "Verify item price",
                       "checkoutAppTranslationKey": {
                         "name": "palette.price.verfication"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -812,11 +812,11 @@
                     },
                     {
                       "id": "12",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                       "name": "Markdown order",
                       "checkoutAppTranslationKey": {
                         "name": "palette.markdown.order"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -825,11 +825,11 @@
                     },
                     {
                       "id": "13",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/layers.png",
                       "name": "Start package",
                       "checkoutAppTranslationKey": {
                         "name": "palette.itempackage.start"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/layers.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -838,11 +838,11 @@
                     },
                     {
                       "id": "14",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
                       "name": "Overwrite price",
                       "checkoutAppTranslationKey": {
                         "name": "palette.overwrite.price"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -851,20 +851,20 @@
                     },
                     {
                       "id": "15",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                       "name": "e-Gift cards...",
                       "checkoutAppTranslationKey": {
                         "name": "palette.giftcard.menu"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                       "type": "GROUP",
                       "content": [
                         {
                           "id": "16",
-                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                           "name": "Balance inquiry",
                           "checkoutAppTranslationKey": {
                             "name": "palette.giftcard.balance"
                           },
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                           "type": "ITEM",
                           "action": {
                             "category": "saleFunctions",
@@ -873,11 +873,11 @@
                         },
                         {
                           "id": "17",
-                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                           "name": "Issue gift card",
                           "checkoutAppTranslationKey": {
                             "name": "palette.giftcard.issue"
                           },
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                           "type": "ITEM",
                           "action": {
                             "category": "saleFunctions",
@@ -886,11 +886,11 @@
                         },
                         {
                           "id": "18",
-                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/monetization_on.png",
                           "name": "Reload gift card",
                           "checkoutAppTranslationKey": {
                             "name": "palette.giftcard.reload"
                           },
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/monetization_on.png",
                           "type": "ITEM",
                           "action": {
                             "category": "saleFunctions",
@@ -899,11 +899,11 @@
                         },
                         {
                           "id": "19",
-                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/account_balance_wallet.png",
                           "name": "Cash-out gift card",
                           "checkoutAppTranslationKey": {
                             "name": "palette.giftcard.cashout"
                           },
+                          "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/account_balance_wallet.png",
                           "type": "ITEM",
                           "action": {
                             "category": "saleFunctions",
@@ -914,11 +914,11 @@
                     },
                     {
                       "id": "20",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/delete.png",
                       "name": "Remove discount from line item",
                       "checkoutAppTranslationKey": {
                         "name": "action.remove.offer"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/delete.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -929,20 +929,20 @@
                 },
                 {
                   "id": "21",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/receipt.png",
                   "name": "Order...",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.order.main.menu"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/receipt.png",
                   "type": "GROUP",
                   "content": [
                     {
                       "id": "22",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/settings_backup_restore.png",
                       "name": "Enter refund mode",
                       "checkoutAppTranslationKey": {
                         "name": "palette.enter.refund.only.mode"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/settings_backup_restore.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -951,11 +951,11 @@
                     },
                     {
                       "id": "23",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/feedback.png",
                       "name": "Enter complaint mode",
                       "checkoutAppTranslationKey": {
                         "name": "palette.enter.complaint.only.mode"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/feedback.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -964,11 +964,11 @@
                     },
                     {
                       "id": "24",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                       "name": "Refund item",
                       "checkoutAppTranslationKey": {
                         "name": "palette.refund.Item"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -977,11 +977,11 @@
                     },
                     {
                       "id": "25",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/thumb_down.png",
                       "name": "Complaint",
                       "checkoutAppTranslationKey": {
                         "name": "palette.complaint"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/thumb_down.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -990,11 +990,11 @@
                     },
                     {
                       "id": "26",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/cancel.png",
                       "name": "Cancel order",
                       "checkoutAppTranslationKey": {
                         "name": "palette.cancel.order"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/cancel.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1003,11 +1003,11 @@
                     },
                     {
                       "id": "27",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/chat_bubble_outline.png",
                       "name": "Item receipt comment",
                       "checkoutAppTranslationKey": {
                         "name": "palette.comment.receipt.line"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/chat_bubble_outline.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1016,11 +1016,11 @@
                     },
                     {
                       "id": "28",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/notes.png",
                       "name": "Receipt comment",
                       "checkoutAppTranslationKey": {
                         "name": "palette.comment.receipt"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/notes.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1029,11 +1029,11 @@
                     },
                     {
                       "id": "29",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/person_add.png",
                       "name": "Register external customer",
                       "checkoutAppTranslationKey": {
                         "name": "palette.external.customer"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/person_add.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1042,11 +1042,11 @@
                     },
                     {
                       "id": "30",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_membership.png",
                       "name": "Register loyalty ID",
                       "checkoutAppTranslationKey": {
                         "name": "action.loyalty.registerLoyaltyId"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_membership.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1055,11 +1055,11 @@
                     },
                     {
                       "id": "31",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/loyalty.png",
                       "name": "Loyalty vouchers",
                       "checkoutAppTranslationKey": {
                         "name": "palette.loyalty.voucher.select.command"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/loyalty.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1068,11 +1068,11 @@
                     },
                     {
                       "id": "32",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/picture_as_pdf.png",
                       "name": "VAT invoice",
                       "checkoutAppTranslationKey": {
                         "name": "vatinvoice.palette.issue"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/picture_as_pdf.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1081,11 +1081,11 @@
                     },
                     {
                       "id": "33",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_ind.png",
                       "name": "Extended cust. info.",
                       "checkoutAppTranslationKey": {
                         "name": "palette.extended.receipt"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_ind.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1094,11 +1094,11 @@
                     },
                     {
                       "id": "34",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                       "name": "Print gift receipt",
                       "checkoutAppTranslationKey": {
                         "name": "action.print.giftreceipt"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1107,11 +1107,11 @@
                     },
                     {
                       "id": "35",
-                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                       "name": "Add discount code",
                       "checkoutAppTranslationKey": {
                         "name": "palette.add.discount.code"
                       },
+                      "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                       "type": "ITEM",
                       "action": {
                         "category": "saleFunctions",
@@ -1122,11 +1122,11 @@
                 },
                 {
                   "id": "36",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
                   "name": "Register coupon",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.register.coupon"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1135,11 +1135,11 @@
                 },
                 {
                   "id": "37",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/inbox.png",
                   "name": "Open cashdrawer",
                   "checkoutAppTranslationKey": {
                     "name": "palette.no.sale"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/inbox.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1148,11 +1148,11 @@
                 },
                 {
                   "id": "38",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/hourglass_empty.png",
                   "name": "Controlled prompt",
                   "checkoutAppTranslationKey": {
                     "name": "Controlled prompt"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/hourglass_empty.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1161,11 +1161,11 @@
                 },
                 {
                   "id": "39",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/arrow_upward.png",
                   "name": "Increase petty cash",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.loan"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/arrow_upward.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1174,11 +1174,11 @@
                 },
                 {
                   "id": "40",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/arrow_downward.png",
                   "name": "Decrease petty cash",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.pickup"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/arrow_downward.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1187,11 +1187,11 @@
                 },
                 {
                   "id": "41",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                   "name": "Return from a receipt",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.return_from_receipt"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1200,11 +1200,11 @@
                 },
                 {
                   "id": "42",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                   "name": "Transaction search",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.transaction_search"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1213,11 +1213,11 @@
                 },
                 {
                   "id": "43",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
                   "name": "B2B",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.b2b_shortcut"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1226,11 +1226,11 @@
                 },
                 {
                   "id": "44",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
                   "name": "Customer orders",
                   "checkoutAppTranslationKey": {
                     "name": "customer.order.search.shortcut.label"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1239,11 +1239,11 @@
                 },
                 {
                   "id": "45",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                   "name": "Item search",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.variant_search"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1252,11 +1252,11 @@
                 },
                 {
                   "id": "46",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_module.png",
                   "name": "PLU",
                   "checkoutAppTranslationKey": {
                     "name": "plu.shortcut.title"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_module.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1265,11 +1265,11 @@
                 },
                 {
                   "id": "47",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
                   "name": "Open browser",
                   "checkoutAppTranslationKey": {
                     "name": "embedded.browser.open.title"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1278,11 +1278,11 @@
                 },
                 {
                   "id": "48",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/photo_camera.png",
                   "name": "Camera scan",
                   "checkoutAppTranslationKey": {
                     "name": "main.navigation.camera_scan.title"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/photo_camera.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1310,11 +1310,11 @@
               "content": [
                 {
                   "id": "1",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/cancel.png",
                   "name": "Cancel order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.cancel.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/cancel.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1323,11 +1323,11 @@
                 },
                 {
                   "id": "2",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pause_circle_filled.png",
                   "name": "Suspend order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.suspend.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pause_circle_filled.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1336,11 +1336,11 @@
                 },
                 {
                   "id": "3",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/play_arrow.png",
                   "name": "Retrieve order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.retrieve.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/play_arrow.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1349,11 +1349,11 @@
                 },
                 {
                   "id": "4",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                   "name": "Markdown order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.markdown.order"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1362,11 +1362,11 @@
                 },
                 {
                   "id": "5",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/person_add.png",
                   "name": "Register external customer",
                   "checkoutAppTranslationKey": {
                     "name": "palette.external.customer"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/person_add.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1375,11 +1375,11 @@
                 },
                 {
                   "id": "6",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/notes.png",
                   "name": "Receipt comment",
                   "checkoutAppTranslationKey": {
                     "name": "palette.comment.receipt"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/notes.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1388,11 +1388,11 @@
                 },
                 {
                   "id": "7",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/settings_backup_restore.png",
                   "name": "Enter refund mode",
                   "checkoutAppTranslationKey": {
                     "name": "palette.enter.refund.only.mode"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/settings_backup_restore.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1401,11 +1401,11 @@
                 },
                 {
                   "id": "8",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                   "name": "Add discount code",
                   "checkoutAppTranslationKey": {
                     "name": "palette.add.discount.code"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -1414,11 +1414,11 @@
                 },
                 {
                   "id": "9",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                   "name": "Return from a receipt",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.return_from_receipt"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1427,11 +1427,11 @@
                 },
                 {
                   "id": "10",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                   "name": "Transaction search",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.transaction_search"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/find_in_page.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1440,11 +1440,11 @@
                 },
                 {
                   "id": "11",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
                   "name": "B2B",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.b2b_shortcut"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1453,11 +1453,11 @@
                 },
                 {
                   "id": "12",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
                   "name": "Customer orders",
                   "checkoutAppTranslationKey": {
                     "name": "customer.order.search.shortcut.label"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1466,11 +1466,11 @@
                 },
                 {
                   "id": "13",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_module.png",
                   "name": "PLU",
                   "checkoutAppTranslationKey": {
                     "name": "plu.shortcut.title"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_module.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1479,11 +1479,11 @@
                 },
                 {
                   "id": "14",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
                   "name": "Open browser",
                   "checkoutAppTranslationKey": {
                     "name": "embedded.browser.open.title"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -1506,11 +1506,11 @@
           "content": [
             {
               "id": "1",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/chat_bubble_outline.png",
               "name": "Item receipt comment",
               "checkoutAppTranslationKey": {
                 "name": "palette.comment.receipt.line"
               },
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/chat_bubble_outline.png",
               "type": "ITEM",
               "action": {
                 "category": "saleFunctions",
@@ -1519,11 +1519,11 @@
             },
             {
               "id": "2",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
               "name": "Markdown item",
               "checkoutAppTranslationKey": {
                 "name": "palette.markdown.item"
               },
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/money_off.png",
               "type": "ITEM",
               "action": {
                 "category": "saleFunctions",
@@ -1532,11 +1532,11 @@
             },
             {
               "id": "3",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pie_chart.png",
               "name": "Markdown %",
               "checkoutAppTranslationKey": {
                 "name": "palette.display.markdown.item.percent"
               },
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/pie_chart.png",
               "type": "ITEM",
               "action": {
                 "category": "saleFunctions",
@@ -1545,11 +1545,11 @@
             },
             {
               "id": "4",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
               "name": "Overwrite price",
               "checkoutAppTranslationKey": {
                 "name": "palette.overwrite.price"
               },
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/attach_money.png",
               "type": "ITEM",
               "action": {
                 "category": "saleFunctions",
@@ -1558,11 +1558,11 @@
             },
             {
               "id": "5",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/dialpad.png",
               "name": "Quantity",
               "checkoutAppTranslationKey": {
                 "name": "palette.display.quantity"
               },
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/dialpad.png",
               "type": "ITEM",
               "action": {
                 "category": "saleFunctions",
@@ -1583,33 +1583,27 @@
           "mode": "NONE",
           "content": [
             {
+              "action": {
+                "category": "tender",
+                "type": "cash"
+              },
               "id": "1",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_atm.png",
               "name": "Cash",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.cash"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cash"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_atm.png",
+              "type": "ITEM"
             },
             {
-              "id": "legacy-single-group-payment-menu-structure",
-              "name": "Other",
-              "type": "GROUP",
-              "checkoutAppTranslationKey": {
-                "name": "receipt.payment"
-              },
               "content": [
                 {
                   "id": "3",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
                   "name": "Tender EFT",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.eft.us"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1618,11 +1612,11 @@
                 },
                 {
                   "id": "4",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                   "name": "Tender gift certificate",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.gift.certificate"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1631,11 +1625,11 @@
                 },
                 {
                   "id": "5",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/people.png",
                   "name": "Organizational charge",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.organization"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/people.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1644,11 +1638,11 @@
                 },
                 {
                   "id": "6",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
                   "name": "Electronic gift card",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.electronic.gift.card"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1657,11 +1651,11 @@
                 },
                 {
                   "id": "7",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
                   "name": "Tender cheque",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.check"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1670,11 +1664,11 @@
                 },
                 {
                   "id": "8",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
                   "name": "Redeem bottle deposit",
                   "checkoutAppTranslationKey": {
                     "name": "palette.redeem.bottle.deposit"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1683,11 +1677,11 @@
                 },
                 {
                   "id": "10",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                   "name": "Tender coupon",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.coupon"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1696,11 +1690,11 @@
                 },
                 {
                   "id": "11",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/confirmation_number.png",
                   "name": "Voucher",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.voucher"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/confirmation_number.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1709,11 +1703,11 @@
                 },
                 {
                   "id": "12",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_dining.png",
                   "name": "Food stamp",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.food.stamp"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_dining.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1722,11 +1716,11 @@
                 },
                 {
                   "id": "13",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
                   "name": "Loyalty redemption",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.loyalty.redemption"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1735,11 +1729,11 @@
                 },
                 {
                   "id": "14",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
                   "name": "Mobile",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.mobile.payment"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1748,11 +1742,11 @@
                 },
                 {
                   "id": "15",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
                   "name": "Mobile Vipps",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.mobile.mov.payment"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1761,11 +1755,11 @@
                 },
                 {
                   "id": "16",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
                   "name": "Mobile Svea",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.mobile.moa.payment"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1774,11 +1768,11 @@
                 },
                 {
                   "id": "17",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/signal_wifi_off.png",
                   "name": "Offline EFT",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.eft.standalone"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/signal_wifi_off.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -1787,31 +1781,37 @@
                 },
                 {
                   "id": "18",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/report_problem.png",
                   "name": "Damaged bill",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.damaged.bill"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/report_problem.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
                     "type": "damagedBill"
                   }
                 }
-              ]
+              ],
+              "id": "legacy-single-group-payment-menu-structure",
+              "name": "Other",
+              "checkoutAppTranslationKey": {
+                "name": "receipt.payment"
+              },
+              "type": "GROUP"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "card"
+              },
               "id": "2",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
               "name": "Tender EFT",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.eft.us"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "card"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
+              "type": "ITEM"
             }
           ]
         },
@@ -1826,121 +1826,121 @@
           "mode": "NONE",
           "content": [
             {
+              "action": {
+                "category": "tender",
+                "type": "giftCertificate"
+              },
               "id": "1",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
               "name": "Tender gift certificate",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.gift.certificate"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCertificate"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "giftCard"
+              },
               "id": "2",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
               "name": "Electronic gift card",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.electronic.gift.card"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCard"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "organizationChargeStd"
+              },
               "id": "3",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
               "name": "Organizational charge",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.organization"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "organizationChargeStd"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "cash"
+              },
               "id": "4",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_atm.png",
               "name": "Cash",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.cash"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cash"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_atm.png",
+              "type": "ITEM"
             },
             {
-              "id": "5",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
-              "name": "Tender EFT",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.eft.us"
-              },
-              "type": "ITEM",
               "action": {
                 "category": "tender",
                 "type": "card"
-              }
-            },
-            {
-              "id": "6",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
+              },
+              "id": "5",
               "name": "Tender EFT",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.eft.us"
               },
-              "type": "ITEM",
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
+              "type": "ITEM"
+            },
+            {
               "action": {
                 "category": "tender",
                 "type": "cardLocalTerminal"
-              }
+              },
+              "id": "6",
+              "name": "Tender EFT",
+              "checkoutAppTranslationKey": {
+                "name": "palette.tender.eft.us"
+              },
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "mobilePayment"
+              },
               "id": "7",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
               "name": "Mobile",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.mobile.payment"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobilePayment"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "mobileVipps"
+              },
               "id": "8",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
               "name": "Mobile Vipps",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.mobile.mov.payment"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileVipps"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "mobileSvea"
+              },
               "id": "9",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
               "name": "Mobile Svea",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.mobile.moa.payment"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileSvea"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
+              "type": "ITEM"
             }
           ]
         },
@@ -1955,95 +1955,95 @@
           "mode": "NONE",
           "content": [
             {
+              "action": {
+                "category": "tender",
+                "type": "giftCard"
+              },
               "id": "1",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
               "name": "Electronic gift card",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.electronic.gift.card"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCard"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "cash"
+              },
               "id": "2",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_atm.png",
               "name": "Cash",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.cash"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cash"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_atm.png",
+              "type": "ITEM"
             },
             {
-              "id": "3",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
-              "name": "Tender EFT",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.eft.us"
-              },
-              "type": "ITEM",
               "action": {
                 "category": "tender",
                 "type": "card"
-              }
-            },
-            {
-              "id": "4",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
+              },
+              "id": "3",
               "name": "Tender EFT",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.eft.us"
               },
-              "type": "ITEM",
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
+              "type": "ITEM"
+            },
+            {
               "action": {
                 "category": "tender",
                 "type": "cardLocalTerminal"
-              }
+              },
+              "id": "4",
+              "name": "Tender EFT",
+              "checkoutAppTranslationKey": {
+                "name": "palette.tender.eft.us"
+              },
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "mobilePayment"
+              },
               "id": "5",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
               "name": "Mobile",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.mobile.payment"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobilePayment"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "mobileVipps"
+              },
               "id": "6",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
               "name": "Mobile Vipps",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.mobile.mov.payment"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileVipps"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
+              "type": "ITEM"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "mobileSvea"
+              },
               "id": "7",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
               "name": "Mobile Svea",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.mobile.moa.payment"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileSvea"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
+              "type": "ITEM"
             }
           ]
         },
@@ -2058,33 +2058,27 @@
           "mode": "NONE",
           "content": [
             {
+              "action": {
+                "category": "tender",
+                "type": "cash"
+              },
               "id": "1",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_atm.png",
               "name": "Cash",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.cash"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cash"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_atm.png",
+              "type": "ITEM"
             },
             {
-              "id": "legacy-single-group-payment-menu-structure",
-              "name": "Other",
-              "type": "GROUP",
-              "checkoutAppTranslationKey": {
-                "name": "receipt.payment"
-              },
               "content": [
                 {
                   "id": "3",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
                   "name": "Tender EFT",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.eft.us"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2093,11 +2087,11 @@
                 },
                 {
                   "id": "4",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                   "name": "Tender gift certificate",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.gift.certificate"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2106,11 +2100,11 @@
                 },
                 {
                   "id": "5",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
                   "name": "Organizational charge",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.organization"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2119,11 +2113,11 @@
                 },
                 {
                   "id": "6",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
                   "name": "Electronic gift card",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.electronic.gift.card"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2132,11 +2126,11 @@
                 },
                 {
                   "id": "7",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
                   "name": "Tender cheque",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.check"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2145,11 +2139,11 @@
                 },
                 {
                   "id": "8",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
                   "name": "Redeem bottle deposit",
                   "checkoutAppTranslationKey": {
                     "name": "palette.redeem.bottle.deposit"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2158,11 +2152,11 @@
                 },
                 {
                   "id": "9",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
                   "name": "Register coupon",
                   "checkoutAppTranslationKey": {
                     "name": "palette.display.register.coupon"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2171,11 +2165,11 @@
                 },
                 {
                   "id": "10",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                   "name": "Tender coupon",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.coupon"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2184,11 +2178,11 @@
                 },
                 {
                   "id": "11",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/confirmation_number.png",
                   "name": "Voucher",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.voucher"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/confirmation_number.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2197,11 +2191,11 @@
                 },
                 {
                   "id": "12",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_dining.png",
                   "name": "Food stamp",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.food.stamp"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_dining.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2210,11 +2204,11 @@
                 },
                 {
                   "id": "13",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
                   "name": "Loyalty redemption",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.loyalty.redemption"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2223,11 +2217,11 @@
                 },
                 {
                   "id": "14",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/signal_wifi_off.png",
                   "name": "Offline EFT",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.eft.standalone"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/signal_wifi_off.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2236,11 +2230,11 @@
                 },
                 {
                   "id": "15",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
                   "name": "Mobile",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.mobile.payment"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2249,11 +2243,11 @@
                 },
                 {
                   "id": "16",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
                   "name": "Mobile Vipps",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.mobile.mov.payment"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
@@ -2262,31 +2256,37 @@
                 },
                 {
                   "id": "17",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
                   "name": "Mobile Svea",
                   "checkoutAppTranslationKey": {
                     "name": "palette.tender.mobile.moa.payment"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
                   "type": "ITEM",
                   "action": {
                     "category": "tender",
                     "type": "mobileSvea"
                   }
                 }
-              ]
+              ],
+              "id": "legacy-single-group-payment-menu-structure",
+              "name": "Other",
+              "checkoutAppTranslationKey": {
+                "name": "receipt.payment"
+              },
+              "type": "GROUP"
             },
             {
+              "action": {
+                "category": "tender",
+                "type": "card"
+              },
               "id": "2",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
               "name": "Tender EFT",
               "checkoutAppTranslationKey": {
                 "name": "palette.tender.eft.us"
               },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "card"
-              }
+              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
+              "type": "ITEM"
             }
           ]
         },
@@ -2310,11 +2310,11 @@
               "content": [
                 {
                   "id": "1",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                   "name": "Refund item online",
                   "checkoutAppTranslationKey": {
                     "name": "palette.refund.element"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -2323,11 +2323,11 @@
                 },
                 {
                   "id": "2",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/exit_to_app.png",
                   "name": "Exit refund from previous order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.exit.refund.previous"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/exit_to_app.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -2336,11 +2336,11 @@
                 },
                 {
                   "id": "3",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/undo.png",
                   "name": "Cancel refund from previous order",
                   "checkoutAppTranslationKey": {
                     "name": "palette.cancel.refund.previous"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/undo.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -2349,11 +2349,11 @@
                 },
                 {
                   "id": "4",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                   "name": "Item search",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.variant_search"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -2362,11 +2362,11 @@
                 },
                 {
                   "id": "5",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_module.png",
                   "name": "PLU",
                   "checkoutAppTranslationKey": {
                     "name": "application.navigation.plu"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/view_module.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -2375,11 +2375,11 @@
                 },
                 {
                   "id": "6",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
                   "name": "Open browser",
                   "checkoutAppTranslationKey": {
                     "name": "pos.external_links.open_links"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -2388,11 +2388,11 @@
                 },
                 {
                   "id": "7",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/photo_camera.png",
                   "name": "Camera scan",
                   "checkoutAppTranslationKey": {
                     "name": "main.navigation.camera_scan.title"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/photo_camera.png",
                   "type": "ITEM",
                   "action": {
                     "category": "screen",
@@ -2423,11 +2423,11 @@
               "content": [
                 {
                   "id": "1",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/playlist_add.png",
                   "name": "Add / remove item in Package",
                   "checkoutAppTranslationKey": {
                     "name": "palette.itempackage.add"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/playlist_add.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
@@ -2436,11 +2436,11 @@
                 },
                 {
                   "id": "2",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/done.png",
                   "name": "End package",
                   "checkoutAppTranslationKey": {
                     "name": "palette.itempackage.end"
                   },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/done.png",
                   "type": "ITEM",
                   "action": {
                     "category": "saleFunctions",
