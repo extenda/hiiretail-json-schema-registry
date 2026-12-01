@@ -1596,6 +1596,211 @@
               }
             },
             {
+              "id": "legacy-single-group-payment-menu-structure",
+              "name": "Other",
+              "type": "GROUP",
+              "checkoutAppTranslationKey": {
+                "name": "receipt.payment"
+              },
+              "content": [
+                {
+                  "id": "3",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
+                  "name": "Tender EFT",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.eft.us"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cardLocalTerminal"
+                  }
+                },
+                {
+                  "id": "4",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
+                  "name": "Tender gift certificate",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.gift.certificate"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "giftCertificate"
+                  }
+                },
+                {
+                  "id": "5",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/people.png",
+                  "name": "Organizational charge",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.organization"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "organizationCharge"
+                  }
+                },
+                {
+                  "id": "6",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
+                  "name": "Electronic gift card",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.electronic.gift.card"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "giftCard"
+                  }
+                },
+                {
+                  "id": "7",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
+                  "name": "Tender cheque",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.check"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "check"
+                  }
+                },
+                {
+                  "id": "8",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
+                  "name": "Redeem bottle deposit",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.redeem.bottle.deposit"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "bottleDeposit"
+                  }
+                },
+                {
+                  "id": "10",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
+                  "name": "Tender coupon",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.coupon"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "coupon"
+                  }
+                },
+                {
+                  "id": "11",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/confirmation_number.png",
+                  "name": "Voucher",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.voucher"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "voucher"
+                  }
+                },
+                {
+                  "id": "12",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_dining.png",
+                  "name": "Food stamp",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.food.stamp"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "foodStamp"
+                  }
+                },
+                {
+                  "id": "13",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
+                  "name": "Loyalty redemption",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.loyalty.redemption"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "loyaltyRedemption"
+                  }
+                },
+                {
+                  "id": "14",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
+                  "name": "Mobile",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.mobile.payment"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobilePayment"
+                  }
+                },
+                {
+                  "id": "15",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
+                  "name": "Mobile Vipps",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.mobile.mov.payment"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobileVipps"
+                  }
+                },
+                {
+                  "id": "16",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
+                  "name": "Mobile Svea",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.mobile.moa.payment"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobileSvea"
+                  }
+                },
+                {
+                  "id": "17",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/signal_wifi_off.png",
+                  "name": "Offline EFT",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.eft.standalone"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cardExternalTerminal"
+                  }
+                },
+                {
+                  "id": "18",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/report_problem.png",
+                  "name": "Damaged bill",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.damaged.bill"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "damagedBill"
+                  }
+                }
+              ]
+            },
+            {
               "id": "2",
               "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
               "name": "Tender EFT",
@@ -1606,201 +1811,6 @@
               "action": {
                 "category": "tender",
                 "type": "card"
-              }
-            },
-            {
-              "id": "3",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
-              "name": "Tender EFT",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.eft.us"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cardLocalTerminal"
-              }
-            },
-            {
-              "id": "4",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
-              "name": "Tender gift certificate",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.gift.certificate"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCertificate"
-              }
-            },
-            {
-              "id": "5",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/people.png",
-              "name": "Organizational charge",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.organization"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "organizationCharge"
-              }
-            },
-            {
-              "id": "6",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
-              "name": "Electronic gift card",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.electronic.gift.card"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCard"
-              }
-            },
-            {
-              "id": "7",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
-              "name": "Tender cheque",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.check"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "check"
-              }
-            },
-            {
-              "id": "8",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
-              "name": "Redeem bottle deposit",
-              "checkoutAppTranslationKey": {
-                "name": "palette.redeem.bottle.deposit"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "bottleDeposit"
-              }
-            },
-            {
-              "id": "10",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
-              "name": "Tender coupon",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.coupon"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "coupon"
-              }
-            },
-            {
-              "id": "11",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/confirmation_number.png",
-              "name": "Voucher",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.voucher"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "voucher"
-              }
-            },
-            {
-              "id": "12",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_dining.png",
-              "name": "Food stamp",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.food.stamp"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "foodStamp"
-              }
-            },
-            {
-              "id": "13",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
-              "name": "Loyalty redemption",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.loyalty.redemption"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "loyaltyRedemption"
-              }
-            },
-            {
-              "id": "14",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
-              "name": "Mobile",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.mobile.payment"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobilePayment"
-              }
-            },
-            {
-              "id": "15",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
-              "name": "Mobile Vipps",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.mobile.mov.payment"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileVipps"
-              }
-            },
-            {
-              "id": "16",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
-              "name": "Mobile Svea",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.mobile.moa.payment"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileSvea"
-              }
-            },
-            {
-              "id": "17",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/signal_wifi_off.png",
-              "name": "Offline EFT",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.eft.standalone"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cardExternalTerminal"
-              }
-            },
-            {
-              "id": "18",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/report_problem.png",
-              "name": "Damaged bill",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.damaged.bill"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "damagedBill"
               }
             }
           ]
@@ -2061,6 +2071,211 @@
               }
             },
             {
+              "id": "legacy-single-group-payment-menu-structure",
+              "name": "Other",
+              "type": "GROUP",
+              "checkoutAppTranslationKey": {
+                "name": "receipt.payment"
+              },
+              "content": [
+                {
+                  "id": "3",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
+                  "name": "Tender EFT",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.eft.us"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cardLocalTerminal"
+                  }
+                },
+                {
+                  "id": "4",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
+                  "name": "Tender gift certificate",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.gift.certificate"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "giftCertificate"
+                  }
+                },
+                {
+                  "id": "5",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
+                  "name": "Organizational charge",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.organization"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "organizationChargeStd"
+                  }
+                },
+                {
+                  "id": "6",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
+                  "name": "Electronic gift card",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.electronic.gift.card"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "giftCard"
+                  }
+                },
+                {
+                  "id": "7",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
+                  "name": "Tender cheque",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.check"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "check"
+                  }
+                },
+                {
+                  "id": "8",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
+                  "name": "Redeem bottle deposit",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.redeem.bottle.deposit"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "bottleDeposit"
+                  }
+                },
+                {
+                  "id": "9",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
+                  "name": "Register coupon",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.display.register.coupon"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "pseudoTender"
+                  }
+                },
+                {
+                  "id": "10",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
+                  "name": "Tender coupon",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.coupon"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "coupon"
+                  }
+                },
+                {
+                  "id": "11",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/confirmation_number.png",
+                  "name": "Voucher",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.voucher"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "voucher"
+                  }
+                },
+                {
+                  "id": "12",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_dining.png",
+                  "name": "Food stamp",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.food.stamp"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "foodStamp"
+                  }
+                },
+                {
+                  "id": "13",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
+                  "name": "Loyalty redemption",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.loyalty.redemption"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "loyaltyRedemption"
+                  }
+                },
+                {
+                  "id": "14",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/signal_wifi_off.png",
+                  "name": "Offline EFT",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.eft.standalone"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "cardExternalTerminal"
+                  }
+                },
+                {
+                  "id": "15",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
+                  "name": "Mobile",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.mobile.payment"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobilePayment"
+                  }
+                },
+                {
+                  "id": "16",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
+                  "name": "Mobile Vipps",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.mobile.mov.payment"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobileVipps"
+                  }
+                },
+                {
+                  "id": "17",
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
+                  "name": "Mobile Svea",
+                  "checkoutAppTranslationKey": {
+                    "name": "palette.tender.mobile.moa.payment"
+                  },
+                  "type": "ITEM",
+                  "action": {
+                    "category": "tender",
+                    "type": "mobileSvea"
+                  }
+                }
+              ]
+            },
+            {
               "id": "2",
               "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
               "name": "Tender EFT",
@@ -2071,201 +2286,6 @@
               "action": {
                 "category": "tender",
                 "type": "card"
-              }
-            },
-            {
-              "id": "3",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/payment.png",
-              "name": "Tender EFT",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.eft.us"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cardLocalTerminal"
-              }
-            },
-            {
-              "id": "4",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/card_giftcard.png",
-              "name": "Tender gift certificate",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.gift.certificate"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCertificate"
-              }
-            },
-            {
-              "id": "5",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
-              "name": "Organizational charge",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.organization"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "organizationChargeStd"
-              }
-            },
-            {
-              "id": "6",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/redeem.png",
-              "name": "Electronic gift card",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.electronic.gift.card"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "giftCard"
-              }
-            },
-            {
-              "id": "7",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/description.png",
-              "name": "Tender cheque",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.check"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "check"
-              }
-            },
-            {
-              "id": "8",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_drink.png",
-              "name": "Redeem bottle deposit",
-              "checkoutAppTranslationKey": {
-                "name": "palette.redeem.bottle.deposit"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "bottleDeposit"
-              }
-            },
-            {
-              "id": "9",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_activity.png",
-              "name": "Register coupon",
-              "checkoutAppTranslationKey": {
-                "name": "palette.display.register.coupon"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "pseudoTender"
-              }
-            },
-            {
-              "id": "10",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_offer.png",
-              "name": "Tender coupon",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.coupon"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "coupon"
-              }
-            },
-            {
-              "id": "11",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/confirmation_number.png",
-              "name": "Voucher",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.voucher"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "voucher"
-              }
-            },
-            {
-              "id": "12",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/local_dining.png",
-              "name": "Food stamp",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.food.stamp"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "foodStamp"
-              }
-            },
-            {
-              "id": "13",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/stars.png",
-              "name": "Loyalty redemption",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.loyalty.redemption"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "loyaltyRedemption"
-              }
-            },
-            {
-              "id": "14",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/signal_wifi_off.png",
-              "name": "Offline EFT",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.eft.standalone"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "cardExternalTerminal"
-              }
-            },
-            {
-              "id": "15",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_iphone.png",
-              "name": "Mobile",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.mobile.payment"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobilePayment"
-              }
-            },
-            {
-              "id": "16",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/phone_android.png",
-              "name": "Mobile Vipps",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.mobile.mov.payment"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileVipps"
-              }
-            },
-            {
-              "id": "17",
-              "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/smartphone.png",
-              "name": "Mobile Svea",
-              "checkoutAppTranslationKey": {
-                "name": "palette.tender.mobile.moa.payment"
-              },
-              "type": "ITEM",
-              "action": {
-                "category": "tender",
-                "type": "mobileSvea"
               }
             }
           ]
