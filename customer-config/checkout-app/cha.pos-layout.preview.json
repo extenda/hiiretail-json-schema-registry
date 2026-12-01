@@ -434,6 +434,141 @@
                     "category": "saleFunctions",
                     "type": "tenderPickup"
                   }
+                },
+                {
+                  "id": "screen-b2b",
+                  "name": "B2B",
+                  "description": "Attach a business customer to the sale",
+                  "checkoutAppTranslationKey": {
+                    "name": "B2B",
+                    "description": "Attach a business customer to the sale"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "b2bCustomer"
+                  }
+                },
+                {
+                  "id": "screen-plu",
+                  "name": "PLU",
+                  "description": "Open the PLU menu",
+                  "checkoutAppTranslationKey": {
+                    "name": "PLU",
+                    "description": "Open the PLU menu"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/apps.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "pluMenu"
+                  }
+                },
+                {
+                  "id": "screen-find-receipt",
+                  "name": "Transactions Search",
+                  "description": "Look up a past sale",
+                  "checkoutAppTranslationKey": {
+                    "name": "Transactions Search",
+                    "description": "Look up a past sale"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/receipt.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "findReceipt"
+                  }
+                },
+                {
+                  "id": "screen-return-receipt",
+                  "name": "Return from a receipt",
+                  "description": "Find a past sale and start a return",
+                  "checkoutAppTranslationKey": {
+                    "name": "Return from a receipt",
+                    "description": "Find a past sale and start a return"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "returnFromReceipt"
+                  }
+                },
+                {
+                  "id": "screen-browser",
+                  "name": "Open browser",
+                  "description": "Open the store web links",
+                  "checkoutAppTranslationKey": {
+                    "name": "Open browser",
+                    "description": "Open the store web links"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "externalLinks"
+                  }
+                },
+                {
+                  "id": "screen-find-item",
+                  "name": "Item search",
+                  "description": "Search for an item to sell",
+                  "checkoutAppTranslationKey": {
+                    "name": "Item search",
+                    "description": "Search for an item to sell"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "findItem"
+                  }
+                },
+                {
+                  "id": "screen-rescan",
+                  "name": "Rescans",
+                  "description": "Continue an existing rescan",
+                  "checkoutAppTranslationKey": {
+                    "name": "Rescans",
+                    "description": "Continue an existing rescan"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/scanner.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "rescanRetrieve"
+                  }
+                },
+                {
+                  "id": "screen-customer-orders",
+                  "name": "Customer orders",
+                  "description": "Find and retrieve a customer order",
+                  "checkoutAppTranslationKey": {
+                    "name": "Customer orders",
+                    "description": "Find and retrieve a customer order"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "customerOrderSearch"
+                  }
+                },
+                {
+                  "id": "screen-scanner",
+                  "name": "Camera scan",
+                  "description": "Open the camera scanner",
+                  "checkoutAppTranslationKey": {
+                    "name": "Camera scan",
+                    "description": "Open the camera scanner"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/photo_camera.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "openScanner"
+                  }
                 }
               ]
             }
@@ -805,10 +940,94 @@
                   }
                 },
                 {
-                  "id": "9",
-                  "name": "Tender EFT",
-                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/credit_card.png",
-                  "type": "ITEM"
+                  "id": "screen-b2b",
+                  "name": "B2B",
+                  "description": "Attach a business customer to the sale",
+                  "checkoutAppTranslationKey": {
+                    "name": "B2B",
+                    "description": "Attach a business customer to the sale"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "b2bCustomer"
+                  }
+                },
+                {
+                  "id": "screen-plu",
+                  "name": "PLU",
+                  "description": "Open the PLU menu",
+                  "checkoutAppTranslationKey": {
+                    "name": "PLU",
+                    "description": "Open the PLU menu"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/apps.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "pluMenu"
+                  }
+                },
+                {
+                  "id": "screen-find-receipt",
+                  "name": "Transactions Search",
+                  "description": "Look up a past sale",
+                  "checkoutAppTranslationKey": {
+                    "name": "Transactions Search",
+                    "description": "Look up a past sale"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/receipt.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "findReceipt"
+                  }
+                },
+                {
+                  "id": "screen-return-receipt",
+                  "name": "Return from a receipt",
+                  "description": "Find a past sale and start a return",
+                  "checkoutAppTranslationKey": {
+                    "name": "Return from a receipt",
+                    "description": "Find a past sale and start a return"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "returnFromReceipt"
+                  }
+                },
+                {
+                  "id": "screen-browser",
+                  "name": "Open browser",
+                  "description": "Open the store web links",
+                  "checkoutAppTranslationKey": {
+                    "name": "Open browser",
+                    "description": "Open the store web links"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "externalLinks"
+                  }
+                },
+                {
+                  "id": "screen-customer-orders",
+                  "name": "Customer orders",
+                  "description": "Find and retrieve a customer order",
+                  "checkoutAppTranslationKey": {
+                    "name": "Customer orders",
+                    "description": "Find and retrieve a customer order"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "customerOrderSearch"
+                  }
                 }
               ]
             }
@@ -1428,6 +1647,126 @@
                   "action": {
                     "category": "saleFunctions",
                     "type": "tenderPickup"
+                  }
+                },
+                {
+                  "id": "screen-b2b",
+                  "name": "B2B",
+                  "description": "Attach a business customer to the sale",
+                  "checkoutAppTranslationKey": {
+                    "name": "B2B",
+                    "description": "Attach a business customer to the sale"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/business.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "b2bCustomer"
+                  }
+                },
+                {
+                  "id": "screen-plu",
+                  "name": "PLU",
+                  "description": "Open the PLU menu",
+                  "checkoutAppTranslationKey": {
+                    "name": "PLU",
+                    "description": "Open the PLU menu"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/apps.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "pluMenu"
+                  }
+                },
+                {
+                  "id": "screen-find-receipt",
+                  "name": "Transactions Search",
+                  "description": "Look up a past sale",
+                  "checkoutAppTranslationKey": {
+                    "name": "Transactions Search",
+                    "description": "Look up a past sale"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/receipt.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "findReceipt"
+                  }
+                },
+                {
+                  "id": "screen-return-receipt",
+                  "name": "Return from a receipt",
+                  "description": "Find a past sale and start a return",
+                  "checkoutAppTranslationKey": {
+                    "name": "Return from a receipt",
+                    "description": "Find a past sale and start a return"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment_return.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "returnFromReceipt"
+                  }
+                },
+                {
+                  "id": "screen-browser",
+                  "name": "Open browser",
+                  "description": "Open the store web links",
+                  "checkoutAppTranslationKey": {
+                    "name": "Open browser",
+                    "description": "Open the store web links"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/open_in_browser.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "externalLinks"
+                  }
+                },
+                {
+                  "id": "screen-find-item",
+                  "name": "Item search",
+                  "description": "Search for an item to sell",
+                  "checkoutAppTranslationKey": {
+                    "name": "Item search",
+                    "description": "Search for an item to sell"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/search.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "findItem"
+                  }
+                },
+                {
+                  "id": "screen-rescan",
+                  "name": "Rescans",
+                  "description": "Continue an existing rescan",
+                  "checkoutAppTranslationKey": {
+                    "name": "Rescans",
+                    "description": "Continue an existing rescan"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/scanner.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "rescanRetrieve"
+                  }
+                },
+                {
+                  "id": "screen-customer-orders",
+                  "name": "Customer orders",
+                  "description": "Find and retrieve a customer order",
+                  "checkoutAppTranslationKey": {
+                    "name": "Customer orders",
+                    "description": "Find and retrieve a customer order"
+                  },
+                  "icon": "https://storage.googleapis.com/checkout-app-item-images/material-icons/assignment.png",
+                  "type": "ITEM",
+                  "action": {
+                    "category": "screen",
+                    "type": "customerOrderSearch"
                   }
                 }
               ]
@@ -2892,27 +3231,27 @@
             {
               "const": "returnFromReceipt",
               "title": "Return from a receipt",
-              "description": "Opens receipt search so the cashier can find a past sale and start a return. Opens the transactionSearch screen."
+              "description": "Opens receipt search so the cashier can find a past sale and start a return. Not available on unattended self-checkout. Opens the transactionSearch screen."
             },
             {
               "const": "findReceipt",
               "title": "Find a receipt",
-              "description": "Opens receipt search so the cashier can look up a past sale. Opens the transactionSearch screen."
+              "description": "Opens receipt search so the cashier can look up a past sale. Not available on unattended self-checkout. Opens the transactionSearch screen."
             },
             {
               "const": "b2bCustomer",
               "title": "Business customer",
-              "description": "Opens business customer search to attach a B2B customer, project and agent to the sale. Opens the b2bCustomer screen."
+              "description": "Opens business customer search to attach a B2B customer, project and agent to the sale. Not available on unattended self-checkout. Opens the b2bCustomer screen."
             },
             {
               "const": "customerOrderSearch",
               "title": "Find a customer order",
-              "description": "Opens customer order search so the cashier can find and retrieve an order. Opens the customerOrderSearch screen."
+              "description": "Opens customer order search so the cashier can find and retrieve an order. Not available on unattended self-checkout. Opens the customerOrderSearch screen."
             },
             {
               "const": "findItem",
               "title": "Find an item",
-              "description": "Opens item search. Choosing a result adds it to the receipt. Opens the itemSearch screen."
+              "description": "Opens advanced item search. Choosing a result adds it to the receipt. Not available on Mobile POS or unattended self-checkout. Opens the itemSearch screen."
             },
             {
               "const": "pluMenu",
@@ -2922,7 +3261,17 @@
             {
               "const": "externalLinks",
               "title": "Web links",
-              "description": "Opens the store's configured web links. Opens the externalLinks screen."
+              "description": "Opens the store's configured web links. Not available on unattended self-checkout. Opens the externalLinks screen."
+            },
+            {
+              "const": "rescanRetrieve",
+              "title": "Rescans",
+              "description": "Opens the list of rescans so the cashier can continue one. Desktop POS and attended self-checkout only. Opens the rescanRetrieve screen."
+            },
+            {
+              "const": "openScanner",
+              "title": "Camera scan",
+              "description": "Opens the camera scanner. Tablet only. Opens the scanner screen."
             }
           ]
         }
@@ -3431,6 +3780,26 @@
         }
       ]
     },
+    "CheckoutAppTranslationKey": {
+      "title": "Checkout app translation key",
+      "description": "Optional Checkout App translation keys for the name and description. Provide to override the default labels.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name translation key",
+          "description": "Translation key for the name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "title": "Description translation key",
+          "description": "Translation key for the description.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "MenuItem": {
       "title": "Menu item",
       "type": "object",
@@ -3462,6 +3831,9 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 100
+        },
+        "checkoutAppTranslationKey": {
+          "$ref": "#/$defs/CheckoutAppTranslationKey"
         },
         "sequenceNumber": {
           "title": "Menu item sequence number",
@@ -3557,6 +3929,9 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 100
+        },
+        "checkoutAppTranslationKey": {
+          "$ref": "#/$defs/CheckoutAppTranslationKey"
         },
         "sequenceNumber": {
           "title": "Menu group sequence number",
