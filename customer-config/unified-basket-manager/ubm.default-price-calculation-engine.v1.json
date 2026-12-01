@@ -1,0 +1,20 @@
+{
+  "$id": "ubm.default-price-calculation-engine.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Price calculation",
+  "description": "Chooses which engine prices the items in a basket and applies promotions.",
+  "type": "object",
+  "required": ["priceCalculationEngine"],
+  "properties": {
+    "priceCalculationEngine": {
+      "title": "Price calculation engine",
+      "type": "string",
+      "default": "CHECKOUT",
+      "oneOf": [
+        { "const": "CHECKOUT", "title": "Checkout engine" },
+        { "const": "PROMOTION", "title": "Promotion engine" }
+      ],
+      "description": "Checkout engine calculates item prices and promotions in the Checkout Engine, and is used when nothing is set. Promotion engine sends the basket to the Promotion Engine for item prices and promotions instead."
+    }
+  }
+}

@@ -9,13 +9,13 @@
       "title": "Reason code when receiving more than expected",
       "type": ["null", "string"],
       "maxLength": 20,
-      "description": "The reason code recorded when staff receive more of an item than expected. Use the ID of an active Goods Received reason code. If this is not set, staff cannot receive more than the expected quantity."
+      "description": "The reason code recorded when staff receive more of an item than expected. Use the ID of an active Goods Received reason code. If this is not set, staff cannot go above the expected quantity from the delivery list; on the item's page they choose the reason code themselves, unless the store has only one that fits."
     },
     "defaultReasonCodeIdNegativeCorrections": {
       "title": "Reason code when receiving less than expected",
       "type": ["null", "string"],
       "maxLength": 20,
-      "description": "The reason code recorded when staff receive less of an item than expected. Use the ID of an active Goods Received reason code. If this is not set, staff cannot receive less than the expected quantity."
+      "description": "The reason code recorded when staff receive less of an item than expected. Use the ID of an active Goods Received reason code. If this is not set, staff cannot go below the expected quantity from the delivery list; on the item's page they choose the reason code themselves, unless the store has only one that fits."
     }
   }
 }
