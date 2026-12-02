@@ -2845,6 +2845,32 @@
         },
         "size": {
           "$ref": "#/$defs/Size"
+        },
+        "connectionModes": {
+          "title": "Connection modes",
+          "description": "The connection modes in which the Menu item is enabled. In any other mode the item is shown disabled. If not set, the item is enabled online only.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cloud": {
+              "title": "Online",
+              "description": "Connected to the cloud Checkout Engine. Enabled unless set to false.",
+              "type": "boolean",
+              "default": true
+            },
+            "edge": {
+              "title": "Edge",
+              "description": "Connected to the Edge host instead of the cloud (pos.edge.host in Checkout App settings).",
+              "type": "boolean",
+              "default": false
+            },
+            "localhost": {
+              "title": "Offline",
+              "description": "Running on the local offline solution after losing connection to the Edge host (pos.edge.offline.enabled in Checkout App settings). Not supported on mobile devices.",
+              "type": "boolean",
+              "default": false
+            }
+          }
         }
       }
     },
