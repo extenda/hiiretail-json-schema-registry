@@ -221,7 +221,7 @@
         }
       }
     },
-    "customerDisplay": {
+    "cfd": {
       "title": "Customer display",
       "description": "Customer-facing display attached to a POS workstation.",
       "type": "object",
@@ -751,6 +751,12 @@
         "enabled": {
           "title": "Enable Bag Selection Screen",
           "description": "Enables the bags screen in SCO mode.",
+          "type": "boolean",
+          "default": false
+        },
+        "decreaseEnabled": {
+          "title": "Decrease enabled",
+          "description": "Enables the decrease button for bag quantity in SCO mode.",
           "type": "boolean",
           "default": false
         },

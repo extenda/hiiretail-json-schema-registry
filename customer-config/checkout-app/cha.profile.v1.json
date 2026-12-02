@@ -2,7 +2,7 @@
   "$id": "cha.profile.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Checkout App: Hardware & profile",
-  "description": "Hardware and workstation profile: peripherals, app window and zoom, operating mode, language and training mode. With a section per touchpoint: POS, self-checkout, mobile POS and customer display.",
+  "description": "Hardware and workstation profile: peripherals, app window and zoom, language and training mode. With a section per touchpoint: POS, self-checkout, mobile POS and customer display.",
   "type": "object",
   "properties": {
     "pos": {
@@ -46,29 +46,11 @@
       "description": "The desktop Checkout App in self-checkout (SCO) or hybrid mode.",
       "type": "object",
       "properties": {
-        "enabled": {
-          "title": "Enable SCO Mode",
-          "description": "Enables the self-checkout (SCO) mode.",
-          "type": "boolean",
-          "default": false
-        },
-        "hybrid": {
-          "title": "Enable Hybrid Mode",
-          "description": "Enables the hybrid mode. Automatically forced to off when SCO mode is disabled.",
-          "type": "boolean",
-          "default": false
-        },
         "language": {
           "title": "Language",
           "description": "Language settings in SCO mode.",
           "type": "object",
           "$ref": "#/$defs/ScoLanguageType"
-        },
-        "attendant": {
-          "title": "Attendant",
-          "description": "Attendant settings in SCO mode.",
-          "type": "object",
-          "$ref": "#/$defs/ScoAttendantType"
         },
         "sslp": {
           "title": "SSLP",
@@ -103,7 +85,7 @@
         }
       }
     },
-    "customerDisplay": {
+    "cfd": {
       "title": "Customer display",
       "description": "Customer-facing display attached to a POS workstation.",
       "type": "object",
@@ -583,18 +565,6 @@
           "title": "Enable Printing",
           "description": "Enables the printing.",
           "type": "boolean"
-        }
-      }
-    },
-    "ScoAttendantType": {
-      "description": "This is a definition of the attendant settings in SCO mode.",
-      "type": "object",
-      "properties": {
-        "enabled": {
-          "title": "Enable Attendant Feature",
-          "description": "Enables the attendant feature in SCO mode.",
-          "type": "boolean",
-          "default": false
         }
       }
     },

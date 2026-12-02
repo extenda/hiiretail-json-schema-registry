@@ -2,7 +2,7 @@
   "$id": "cha.infrastructure.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Checkout App: Infrastructure",
-  "description": "Connections to back-end services (Checkout Engine server, Edge, payment providers), software updates and log upload. With a section per touchpoint: POS, self-checkout and mobile POS.",
+  "description": "Connections to back-end services (Checkout Engine server, Edge, payment providers), software updates, log upload and the self-checkout mode (SCO, hybrid, attendant). With a section per touchpoint: POS, self-checkout and mobile POS.",
   "type": "object",
   "properties": {
     "pos": {
@@ -47,6 +47,18 @@
       "description": "The desktop Checkout App in self-checkout (SCO) or hybrid mode.",
       "type": "object",
       "properties": {
+        "enabled": {
+          "title": "Enable SCO Mode",
+          "description": "Enables the self-checkout (SCO) mode.",
+          "type": "boolean",
+          "default": false
+        },
+        "hybrid": {
+          "title": "Enable Hybrid Mode",
+          "description": "Enables the hybrid mode. Automatically forced to off when SCO mode is disabled.",
+          "type": "boolean",
+          "default": false
+        },
         "sessionKeepAliveInterval": {
           "title": "Session Keep-Alive Interval (ms)",
           "description": "Defines the session keep-alive interval in SCO mode, in milliseconds.",
@@ -58,6 +70,12 @@
           "description": "Lock settings in SCO mode.",
           "type": "object",
           "$ref": "#/$defs/ScoLockType"
+        },
+        "attendant": {
+          "title": "Attendant",
+          "description": "Attendant settings in SCO mode.",
+          "type": "object",
+          "$ref": "#/$defs/ScoAttendantType"
         }
       }
     },
@@ -289,6 +307,18 @@
           "title": "Enable Log Upload",
           "description": "Indicates if the logs should be uploaded to the server. This also enables the logs button in the settings drawer.",
           "type": "boolean"
+        }
+      }
+    },
+    "ScoAttendantType": {
+      "description": "This is a definition of the attendant settings in SCO mode.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "title": "Enable Attendant Feature",
+          "description": "Enables the attendant feature in SCO mode.",
+          "type": "boolean",
+          "default": false
         }
       }
     },
