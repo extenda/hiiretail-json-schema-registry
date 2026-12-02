@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/extenda/hiiretail-json-schema-registry/master/customer-config/checkout-app/cha.pos-layout.preview.json",
+  "$id": "https://raw.githubusercontent.com/extenda/hiiretail-json-schema-registry/master/customer-config/checkout-app/cha.pos-layout.v1.json",
   "title": "POS buttons and layout (preview)",
   "description": "Checkout App POS menu layout. Defines menu trees per application type, mode and function",
   "type": "object",
@@ -2794,6 +2794,7 @@
         "id",
         "name",
         "action",
+        "connectionModes",
         "type"
       ],
       "properties": {
@@ -2848,8 +2849,11 @@
         },
         "connectionModes": {
           "title": "Connection modes",
-          "description": "The connection modes in which the Menu item is enabled. In any other mode the item is shown disabled. If not set, the item is enabled online only.",
+          "description": "The connection modes in which the Menu item is enabled. By default, the item is enabled online only.",
           "type": "object",
+          "required": [
+            "cloud"
+          ],
           "additionalProperties": false,
           "properties": {
             "cloud": {
