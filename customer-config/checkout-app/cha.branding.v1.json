@@ -83,7 +83,7 @@
         }
       }
     },
-    "customerDisplay": {
+    "cfd": {
       "title": "Customer display",
       "description": "Customer-facing display attached to a POS workstation.",
       "type": "object",
