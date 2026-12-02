@@ -10,6 +10,18 @@
       "description": "Staffed till: the desktop Checkout App in POS mode.",
       "type": "object",
       "properties": {
+        "auth": {
+          "title": "Authentication",
+          "description": "Auth settings",
+          "type": "object",
+          "$ref": "#/$defs/AuthType"
+        },
+        "connect": {
+          "title": "Payment Connect",
+          "description": "POS payment providers settings definitions.",
+          "type": "object",
+          "$ref": "#/$defs/ConnectType"
+        },
         "server": {
           "title": "Server",
           "description": "Server settings.",
@@ -22,23 +34,23 @@
           "type": "object",
           "$ref": "#/$defs/EdgeType"
         },
-        "connect": {
-          "title": "Payment Connect",
-          "description": "POS payment providers settings definitions.",
+        "lock": {
+          "title": "Lock",
+          "description": "Lock settings.",
           "type": "object",
-          "$ref": "#/$defs/ConnectType"
-        },
-        "autoUpdate": {
-          "title": "Auto update",
-          "description": "Auto-update settings.",
-          "type": "object",
-          "$ref": "#/$defs/AutoUpdateType"
+          "$ref": "#/$defs/LockType"
         },
         "logs": {
           "title": "Log Upload",
           "description": "Logs settings.",
           "type": "object",
           "$ref": "#/$defs/LogsType"
+        },
+        "autoUpdate": {
+          "title": "Auto update",
+          "description": "Auto-update settings.",
+          "type": "object",
+          "$ref": "#/$defs/AutoUpdateType"
         }
       }
     },
@@ -96,17 +108,23 @@
           "type": "object",
           "$ref": "#/$defs/MposConnectType"
         },
-        "autoUpdate": {
-          "title": "Auto Update",
-          "description": "Auto-update settings.",
+        "lock": {
+          "title": "Lock",
+          "description": "Lock settings.",
           "type": "object",
-          "$ref": "#/$defs/MposAutoUpdateType"
+          "$ref": "#/$defs/LockType"
         },
         "logs": {
           "title": "Log Upload",
           "description": "Logs settings.",
           "type": "object",
           "$ref": "#/$defs/LogsType"
+        },
+        "autoUpdate": {
+          "title": "Auto Update",
+          "description": "Auto-update settings.",
+          "type": "object",
+          "$ref": "#/$defs/MposAutoUpdateType"
         }
       }
     }
@@ -152,6 +170,29 @@
           "title": "Edge Host URL",
           "description": "Edge host URL. Allows the application to switch to the Edge solution offline.",
           "type": "string"
+        }
+      }
+    },
+    "AuthType": {
+      "description": "This is a definition of the auth settings.",
+      "type": "object",
+      "properties": {
+        "operatorIdCard": {
+          "title": "Operator ID card",
+          "description": "Allows login by scanning a card Id. Set a configurable pattern to distinguish between standard product barcode.",
+          "type": "object",
+          "properties": {
+            "prefix": {
+              "title": "Operator Card ID Prefix",
+              "description": "Unique starting pattern for the employee card ID. Can be a regex pattern or a fixed string.",
+              "type": "string"
+            },
+            "suffix": {
+              "title": "Operator Card ID Suffix",
+              "description": "Unique ending pattern for the employee card ID. Can be a regex pattern or a fixed string.",
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -296,6 +337,18 @@
             "cloud"
           ],
           "default": "cloud"
+        }
+      }
+    },
+    "LockType": {
+      "description": "This is a definition of the lock settings.",
+      "type": "object",
+      "properties": {
+        "timeout": {
+          "title": "Auto-Lock Timeout (seconds)",
+          "description": "The number of seconds the register is idle before it is auto-locked.",
+          "type": "number",
+          "default": 0
         }
       }
     },

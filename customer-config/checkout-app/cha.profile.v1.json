@@ -573,16 +573,50 @@
       "type": "object",
       "properties": {
         "availableLanguages": {
-          "title": "Available Languages (comma-separated)",
-          "description": "Defines the available languages in SCO mode, comma-separated, e.g. en-GB,sv-SE.",
-          "type": "string",
-          "default": "en-GB,sv-SE,de-DE,fr-FR,es-ES,da-DK,fi-FI,nb-NO"
+          "title": "Available Languages",
+          "description": "Languages the customer can choose from in self-checkout mode.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "title": "Language",
+                "description": "One of the choices. Unticking it removes the entry.",
+                "type": "string",
+                "enum": [
+                  "en-GB",
+                  "sv-SE",
+                  "no-NO",
+                  "pt-PT",
+                  "de-DE",
+                  "nl-NL",
+                  "da-DK",
+                  "pl-PL"
+                ]
+              }
+            }
+          },
+          "uniqueItems": true,
+          "minItems": 1
         },
         "defaultLanguage": {
           "title": "Default Language",
           "description": "Defines the default language in SCO mode.",
           "type": "string",
-          "default": "en-GB"
+          "default": "en-GB",
+          "enum": [
+            "en-GB",
+            "sv-SE",
+            "no-NO",
+            "pt-PT",
+            "de-DE",
+            "nl-NL",
+            "da-DK",
+            "pl-PL"
+          ]
         }
       }
     },
