@@ -4,5 +4,12 @@
   "title": "Publishes Attendant Workstation deleted events",
   "description": "This schema describes the structure of the Attendant Workstation deleted events published by the Attendant service when a workstation is deleted.",
   "type": "object",
-  "properties": {}
+  "properties": {
+    "id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id"
+  ]
 }
