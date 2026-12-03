@@ -131,12 +131,6 @@
           "type": "object",
           "$ref": "#/$defs/ScoLoyaltyType"
         },
-        "manualSearchEnabled": {
-          "title": "Enable Manual Barcode Search",
-          "description": "Enables the manual search (by barcode) shortcut in SCO mode.",
-          "type": "boolean",
-          "default": true
-        },
         "callAssistantEnabled": {
           "title": "Enable Call Assistant",
           "description": "Enables the call assistant button in SCO mode.",
@@ -154,12 +148,6 @@
           "description": "Enables the spot check message on the SCO welcome screen.",
           "type": "boolean",
           "default": true
-        },
-        "paymentMenuSettings": {
-          "title": "Payment menu settings",
-          "description": "Payment menu settings in SCO mode.",
-          "type": "array",
-          "$ref": "#/$defs/ScoPaymentMenuSettingsType"
         }
       }
     },
@@ -268,57 +256,9 @@
               "type": "object",
               "$ref": "#/$defs/KeyBindingType"
             },
-            "secondaryPaymentMethod": {
-              "title": "Secondary Payment Method",
-              "description": "Used to set the secondary payment method keybinding.",
-              "type": "object",
-              "$ref": "#/$defs/KeyBindingType"
-            },
-            "primaryPaymentMethod": {
-              "title": "Primary Payment Method",
-              "description": "Used to set the primary payment method keybinding. In the POS application, the primary payment method is assigned to the highlighted button in the payment menu.",
-              "type": "object",
-              "$ref": "#/$defs/KeyBindingType"
-            },
-            "openPLU": {
-              "title": "Open PLU",
-              "description": "Used to set the open PLU keybinding.",
-              "type": "object",
-              "$ref": "#/$defs/KeyBindingType"
-            },
-            "openTransactionsSearch": {
-              "title": "Open Transaction Search",
-              "description": "Used to set the open transactions search keybinding.",
-              "type": "object",
-              "$ref": "#/$defs/KeyBindingType"
-            },
-            "openWebBrowser": {
-              "title": "Open Embedded Web Browser",
-              "description": "Used to set the open embedded web browser keybinding. Requires the corresponding feature flag to be enabled.",
-              "type": "object",
-              "$ref": "#/$defs/KeyBindingType"
-            },
-            "openVariantSearch": {
-              "title": "Open Variant Search",
-              "description": "Used to set the open variant search keybinding. Requires the corresponding feature flag to be enabled.",
-              "type": "object",
-              "$ref": "#/$defs/KeyBindingType"
-            },
-            "openRescans": {
-              "title": "Open Rescan",
-              "description": "Used to set the open rescan keybinding. Requires the corresponding feature flag to be enabled.",
-              "type": "object",
-              "$ref": "#/$defs/KeyBindingType"
-            },
             "openItemSearch": {
               "title": "Open Item Search",
               "description": "Used to set the open item search keybinding.",
-              "type": "object",
-              "$ref": "#/$defs/KeyBindingType"
-            },
-            "openB2BCustomerSearch": {
-              "title": "Open B2B Customer Search",
-              "description": "Used to set the open B2B customer search keybinding.",
               "type": "object",
               "$ref": "#/$defs/KeyBindingType"
             },
@@ -329,21 +269,6 @@
               "items": {
                 "description": "Key binding for the barcode number.",
                 "$ref": "#/$defs/AddItemKeyBindingType"
-              }
-            },
-            "openCustomerOrderSearch": {
-              "title": "Open Customer Order Search",
-              "description": "Used to set the open customer order search keybinding.",
-              "type": "object",
-              "$ref": "#/$defs/KeyBindingType"
-            },
-            "menuCommand": {
-              "title": "Menu command",
-              "description": "Used to set keybinding for menu commands.",
-              "type": "array",
-              "items": {
-                "description": "Key binding dictionary for menu commands. Note: if you want to trigger a payment command, you might find it more convenient to use the primaryPaymentMethod or secondaryPaymentMethod property instead.",
-                "$ref": "#/$defs/MenuCommandKeyBindingType"
               }
             }
           }
@@ -659,11 +584,6 @@
       "description": "This is a definition of the PLU settings in SCO mode.",
       "type": "object",
       "properties": {
-        "enabled": {
-          "title": "Enable PLU",
-          "description": "Enables the PLU in SCO mode.",
-          "type": "boolean"
-        },
         "shortcutsEnabled": {
           "title": "Enable PLU Shortcuts",
           "description": "Allows PLU shortcut items to be set in the main view of SCO mode.",
@@ -1040,34 +960,6 @@
         }
       }
     },
-    "ScoPaymentMenuSettingsType": {
-      "description": "Payment menu settings in SCO mode. Each key references a payment menu command and is used to define the settings for that command.",
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/ScoPaymentMenuItemSettingsType"
-      }
-    },
-    "ScoPaymentMenuItemSettingsType": {
-      "description": "Settings for a payment menu command in SCO mode.",
-      "type": "object",
-      "properties": {
-        "id": {
-          "title": "Payment command",
-          "type": "string",
-          "pattern": "^(?:[a-zA-Z0-9]+)$"
-        },
-        "imageUrl": {
-          "title": "Image URL",
-          "description": "URL of the image to be displayed in the payment menu.",
-          "type": "string",
-          "format": "uri",
-          "pattern": "^https?://[^\\s]+\\.(jpg|jpeg|png|JPG|JPEG|PNG)$"
-        }
-      },
-      "required": [
-        "id"
-      ]
-    },
     "QuickSearchType": {
       "description": "Quick search settings.",
       "type": "object",
@@ -1127,49 +1019,6 @@
           "type": "string",
           "title": "Barcode",
           "pattern": "^[0-9]+$"
-        },
-        "keyCode": {
-          "title": "Key code",
-          "description": "Key or code property value of the KeyboardEvent that will be used to trigger the action. \n\nNote: this is the Chromium code value for the KeyboardEvent or the key property. Available codes can be found here: https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_code_values \nUtilize the key property for non-standard keyboard layouts.",
-          "type": "string"
-        },
-        "altKey": {
-          "title": "Alt key",
-          "description": "Defines whether the Alt key should be pressed",
-          "type": "boolean",
-          "default": false
-        },
-        "ctrlKey": {
-          "title": "Ctrl key",
-          "description": "Defines whether the Control key should be pressed",
-          "type": "boolean",
-          "default": false
-        },
-        "shiftKey": {
-          "title": "Shift key",
-          "description": "Defines whether the Shift key should be pressed",
-          "type": "boolean",
-          "default": false
-        },
-        "metaKey": {
-          "title": "Meta key",
-          "description": "Defines whether the Meta/Command key should be pressed",
-          "type": "boolean",
-          "default": false
-        }
-      },
-      "required": [
-        "id"
-      ]
-    },
-    "MenuCommandKeyBindingType": {
-      "description": "This is a definition of the POS keybindings.",
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "title": "Menu command",
-          "pattern": "^[A-Z][a-zA-Z]+Command[a-zA-Z]*$"
         },
         "keyCode": {
           "title": "Key code",
