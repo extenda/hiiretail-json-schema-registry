@@ -187,6 +187,44 @@
         "quantity": {
           "type": "number",
           "description": "Quantity/deviation for the related reason code"
+        },
+        "comment": {
+          "type": ["string", "null"],
+          "maxLength": 1000,
+          "description": "Free-text note on the deviation for this reason code; null when none"
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AdjustmentPhotoDto"
+          },
+          "description": "Photos of the goods for this reason code; download each through GET /business-units/{businessUnitId}/deliveries/{deliveryId}/lines/{lineId}/reason-codes/{reasonCode}/photos/{photoId}"
+        }
+      }
+    },
+    "AdjustmentPhotoDto": {
+      "description": "A photo attached to a reason code of a delivery line adjustment",
+      "type": "object",
+      "required": [
+        "photoId",
+        "contentType"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "photoId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Id of the photo"
+        },
+        "contentType": {
+          "type": "string",
+          "enum": [
+            "image/jpeg",
+            "image/png",
+            "image/heic",
+            "image/heif"
+          ],
+          "description": "Media type of the photo"
         }
       }
     },
