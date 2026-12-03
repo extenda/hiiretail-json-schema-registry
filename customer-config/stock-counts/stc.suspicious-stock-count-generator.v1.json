@@ -1,44 +1,51 @@
 {
   "$id": "stc.suspicious-stock-count-generator.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "SuspiciousStockCountGenerator",
-  "description": "Configuration for generating stock count for suspicious items.",
+  "title": "Suspicious item counts",
+  "description": "Creates a stock count on a regular schedule for items that sell much less than usual or have negative stock, which can mean that the stock figure is wrong.",
   "type": "object",
   "properties": {
     "doGenerateStockCountForSuspiciousItems": {
+      "title": "Create suspicious item counts",
       "type": "boolean",
       "default": false,
-      "description": "Indicates if stock count should be generated for suspicious items."
+      "description": "Turns the scheduled stock count for suspicious items on or off. While it is off, the other settings are kept but not used."
     },
     "intervalInWeeks": {
+      "title": "Weeks between counts",
       "type": "integer",
       "default": 2,
       "minimum": 1,
-      "description": "Indicates stock count should be generated every x weeks."
+      "description": "The minimum number of weeks between two counts."
     },
     "weekdayToBeGenerated": {
+      "title": "Day to create the count",
       "type": "string",
       "default": "Monday",
-      "description": "Indicates the weekday the stock count should be generated.",
+      "description": "The weekday the count is created on.",
       "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
     },
     "minNumberOfWeeksSinceLastCount": {
+      "title": "Minimum weeks since last count",
       "type": "integer",
       "default": 6,
       "minimum": 1,
-      "description": "Minimum number of weeks since last count."
+      "description": "An item is included only if it has not been counted for at least this many weeks."
     },
     "slowSalesFactorThreshold": {
+      "title": "Slow sales threshold",
       "type": "number",
       "default": 0.1,
       "exclusiveMinimum": 0,
       "exclusiveMaximum": 1,
-      "description": "Slow sales factor threshold. Example: factor of 0.1 means that items for the last 3 days sold less than 10% of normal sales are included in the stock count for suspicious items."
+      "description": "An item is suspicious when its recent sales are at or below this share of its normal sales. 0.1 means at or below 10 %. Must be greater than 0 and less than 1."
     },
     "nameOfStockCountGenerated": {
+      "title": "Stock count name",
       "type": "string",
       "default": "Suspicious",
-      "description": "Name of the stock count generated."
+      "minLength": 1,
+      "description": "Not used yet: the created stock count is always named \"suspiciousItems\", whatever is set here."
     }
   },
   "additionalProperties": false

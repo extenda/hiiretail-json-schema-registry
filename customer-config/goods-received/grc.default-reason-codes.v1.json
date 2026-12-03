@@ -1,20 +1,21 @@
 {
   "$id": "grc.default-reason-codes.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "DefaultReasonCodes",
-  "description": "Indicates the default reason code to be used for goods received operations.",
+  "title": "Default reason codes",
+  "description": "The reason codes Goods Received records when a store receives a different quantity than the delivery note says.",
   "type": "object",
   "properties": {
     "defaultReasonCodeIdPositiveCorrections": {
+      "title": "Reason code when receiving more than expected",
       "type": ["null", "string"],
-      "description": "Indicates the reason code to be used if receiving more than expected.",
-      "maxLength": 20
+      "maxLength": 20,
+      "description": "The reason code recorded when staff receive more of an item than expected. Use the ID of an active Goods Received reason code. If this is not set, staff cannot go above the expected quantity from the delivery list; on the item's page they choose the reason code themselves, unless the store has only one that fits."
     },
     "defaultReasonCodeIdNegativeCorrections": {
+      "title": "Reason code when receiving less than expected",
       "type": ["null", "string"],
-      "description": "Indicates the reason code to be used if receiving less than expected.",
-      "maxLength": 20
+      "maxLength": 20,
+      "description": "The reason code recorded when staff receive less of an item than expected. Use the ID of an active Goods Received reason code. If this is not set, staff cannot go below the expected quantity from the delivery list; on the item's page they choose the reason code themselves, unless the store has only one that fits."
     }
   }
 }
-
