@@ -2870,7 +2870,7 @@
           "title": "Menu item icon",
           "description": "The icon URI.",
           "type": "string",
-          "pattern": "^(https://\\S+|data:image/(png|jpeg|jpg|svg\\+xml|webp);base64,\\S+)$"
+          "pattern": "^https://\\S+$"
         },
         "type": {
           "title": "Menu item type",
@@ -2983,7 +2983,7 @@
           "title": "Menu group icon",
           "description": "The icon URI. Inapplicable to root groups.",
           "type": "string",
-          "pattern": "^(https://\\S+|data:image/(png|jpeg|jpg|svg\\+xml|webp);base64,\\S+)$"
+          "pattern": "^https://\\S+$"
         },
         "type": {
           "title": "Menu group type",
@@ -3231,6 +3231,39 @@
                       "const": "REFUND"
                     }
                   ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Self checkout main view menu: flat list of items, no groups.",
+          "if": {
+            "required": [
+              "applicationTypes",
+              "type"
+            ],
+            "properties": {
+              "applicationTypes": {
+                "required": [
+                  "SELF_CHECKOUT"
+                ],
+                "properties": {
+                  "SELF_CHECKOUT": {
+                    "const": true
+                  }
+                }
+              },
+              "type": {
+                "const": "default"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "items": {
+                  "$ref": "#/$defs/MenuItem"
                 }
               }
             }
