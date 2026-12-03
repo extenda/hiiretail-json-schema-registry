@@ -843,37 +843,6 @@
         }
       }
     },
-    "TxActionsType": {
-      "description": "Controls which actions are available on the transaction search details view.",
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "refundPreviousOrder": {
-          "title": "Refund previous order",
-          "description": "Show refund previous order action.",
-          "type": "boolean",
-          "default": true
-        },
-        "complaintPreviousOrder": {
-          "title": "Complaint previous order",
-          "description": "Show complaint previous order action.",
-          "type": "boolean",
-          "default": true
-        },
-        "printCopy": {
-          "title": "Print copy",
-          "description": "Show print receipt copy action.",
-          "type": "boolean",
-          "default": true
-        },
-        "printGiftReceipt": {
-          "title": "Print gift receipt",
-          "description": "Show print gift receipt action.",
-          "type": "boolean",
-          "default": true
-        }
-      }
-    },
     "TxType": {
       "description": "The configuration point to determine whether a customer's specific order numbers are handled by an external or internal repository.",
       "type": "object",
@@ -928,12 +897,6 @@
             }
           },
           "additionalProperties": false
-        },
-        "actions": {
-          "title": "Transaction Search Actions",
-          "description": "Controls which actions are available on the transaction search details view (refund, complaint, print copy, print gift receipt). Choose \"None\" to use the defaults.",
-          "type": "object",
-          "$ref": "#/$defs/TxActionsType"
         }
       },
       "additionalProperties": false
