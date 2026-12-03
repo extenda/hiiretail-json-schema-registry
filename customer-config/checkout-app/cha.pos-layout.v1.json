@@ -2763,6 +2763,45 @@
         }
       ]
     },
+    "KeyBinding": {
+      "title": "Key binding",
+      "description": "Keyboard shortcut that triggers the action of the Menu item. Same model as the key bindings in Checkout App settings.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keyCode": {
+          "title": "Key",
+          "description": "Key or code property value of the KeyboardEvent that triggers the action. This is the Chromium code value of the KeyboardEvent or its key property. Available codes: https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_code_values. Use the key property for non-standard keyboard layouts.",
+          "type": "string",
+          "minLength": 1,
+          "example": "F5"
+        },
+        "altKey": {
+          "title": "Alt",
+          "description": "The Alt key must be pressed.",
+          "type": "boolean",
+          "default": false
+        },
+        "ctrlKey": {
+          "title": "Ctrl",
+          "description": "The Control key must be pressed.",
+          "type": "boolean",
+          "default": false
+        },
+        "shiftKey": {
+          "title": "Shift",
+          "description": "The Shift key must be pressed.",
+          "type": "boolean",
+          "default": false
+        },
+        "metaKey": {
+          "title": "Meta",
+          "description": "The Meta/Command key must be pressed.",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
     "CheckoutAppTranslationKey": {
       "title": "Checkout App translation key",
       "description": "Optional Checkout App translation keys for the name and description. Custom keys passed to checkout app internationalization function.",
@@ -2846,6 +2885,9 @@
         },
         "size": {
           "$ref": "#/$defs/Size"
+        },
+        "keyBinding": {
+          "$ref": "#/$defs/KeyBinding"
         },
         "connectionModes": {
           "title": "Connection modes",
@@ -3067,6 +3109,11 @@
                   "const": "shortcuts",
                   "title": "Shortcuts",
                   "description": "Shortcuts menu with quick access actions."
+                },
+                {
+                  "const": "transaction",
+                  "title": "Transaction",
+                  "description": "Actions on a past receipt selected in receipt search: refund, complaint, print copy and print gift receipt. Not available on unattended self-checkout."
                 }
               ]
             },
@@ -3282,6 +3329,49 @@
               "content": {
                 "items": {
                   "$ref": "#/$defs/PaymentMenuContentItem"
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Transaction menu: flat list of the actions receipt search can run on the selected receipt.",
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "transaction"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "items": {
+                  "$ref": "#/$defs/MenuItem",
+                  "properties": {
+                    "action": {
+                      "required": [
+                        "category",
+                        "type"
+                      ],
+                      "properties": {
+                        "category": {
+                          "const": "saleFunctions"
+                        },
+                        "type": {
+                          "enum": [
+                            "refundPreviousOrder",
+                            "complaintPreviousOrder",
+                            "printCopy",
+                            "printGiftReceipt"
+                          ]
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
