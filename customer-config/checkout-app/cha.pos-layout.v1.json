@@ -3062,6 +3062,11 @@
                   "const": "item",
                   "title": "Item",
                   "description": "Item context menu when an item is manually selected. Available for smaller devices only (Mobile POS)."
+                },
+                {
+                  "const": "shortcuts",
+                  "title": "Shortcuts",
+                  "description": "Shortcuts menu with quick access actions."
                 }
               ]
             },
