@@ -2,7 +2,7 @@
   "$id": "stc.suspicious-stock-count-generator.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Suspicious item counts",
-  "description": "Creates a stock count on a regular schedule for items that sell much less than usual, which can mean that the stock figure is wrong.",
+  "description": "Creates a stock count on a regular schedule for items that sell much less than usual or have negative stock, which can mean that the stock figure is wrong.",
   "type": "object",
   "properties": {
     "doGenerateStockCountForSuspiciousItems": {
@@ -16,7 +16,7 @@
       "type": "integer",
       "default": 2,
       "minimum": 1,
-      "description": "How often the count is created, in weeks. 1 means every week."
+      "description": "The minimum number of weeks between two counts."
     },
     "weekdayToBeGenerated": {
       "title": "Day to create the count",
@@ -38,14 +38,14 @@
       "default": 0.1,
       "exclusiveMinimum": 0,
       "exclusiveMaximum": 1,
-      "description": "An item is suspicious when its sales over the last 3 days fall below this share of its normal sales. 0.1 means below 10 %. Must be greater than 0 and less than 1."
+      "description": "An item is suspicious when its recent sales are at or below this share of its normal sales. 0.1 means at or below 10 %. Must be greater than 0 and less than 1."
     },
     "nameOfStockCountGenerated": {
       "title": "Stock count name",
       "type": "string",
       "default": "Suspicious",
       "minLength": 1,
-      "description": "The name the created stock count gets, so staff can recognise it in the stock count list."
+      "description": "Not used yet: the created stock count is always named \"suspiciousItems\", whatever is set here."
     }
   },
   "additionalProperties": false
