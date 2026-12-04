@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/extenda/hiiretail-json-schema-registry/master/customer-config/checkout-app/cha.pos-layout.v1.json",
+  "$id": "https://raw.githubusercontent.com/extenda/hiiretail-json-schema-registry/master/customer-config/checkout-app/cha.menu.v1.json",
   "title": "POS buttons and layout (preview)",
   "description": "Checkout App POS menu layout. Defines menu trees per application type, mode and function",
   "type": "object",
@@ -50,12 +50,12 @@
           "type": "array",
           "uniqueItems": true,
           "items": {
-            "$ref": "#/$defs/Condition"
+            "$ref": "#/$defs/CheckoutEngineCondition"
           }
         }
       }
     },
-    "Condition": {
+    "CheckoutEngineCondition": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -63,7 +63,7 @@
       ],
       "properties": {
         "id": {
-          "title": "Condition id",
+          "title": "Checkout Engine condition id",
           "description": "Undocumented values can be ignored by the client. There is no expectation on clients to handle conditions until they are described in the API.",
           "oneOf": [
             {
@@ -105,7 +105,7 @@
         }
       }
     },
-    "ScreenAction": {
+    "AppAction": {
       "title": "Screen",
       "description": "Opens a Checkout App screen.",
       "type": "object",
@@ -117,53 +117,53 @@
       "properties": {
         "category": {
           "title": "Screen category",
-          "const": "screen"
+          "const": "Screen"
         },
         "type": {
           "title": "Screen action",
           "oneOf": [
             {
-              "const": "returnFromReceipt",
+              "const": "ReturnFromReceipt",
               "title": "Return from a receipt",
               "description": "Opens receipt search so the cashier can find a past sale and start a return. Not available on unattended self-checkout. Opens the transactionSearch screen."
             },
             {
-              "const": "findReceipt",
+              "const": "FindReceipt",
               "title": "Find a receipt",
               "description": "Opens receipt search so the cashier can look up a past sale. Not available on unattended self-checkout. Opens the transactionSearch screen."
             },
             {
-              "const": "b2bCustomer",
+              "const": "B2bCustomer",
               "title": "Business customer",
               "description": "Opens business customer search to attach a B2B customer, project and agent to the sale. Not available on unattended self-checkout. Opens the b2bCustomer screen."
             },
             {
-              "const": "customerOrderSearch",
+              "const": "CustomerOrderSearch",
               "title": "Find a customer order",
               "description": "Opens customer order search so the cashier can find and retrieve an order. Not available on unattended self-checkout. Opens the customerOrderSearch screen."
             },
             {
-              "const": "findItem",
+              "const": "FindItem",
               "title": "Find an item",
               "description": "Opens advanced item search. Choosing a result adds it to the receipt. Not available on Mobile POS or unattended self-checkout. Opens the itemSearch screen."
             },
             {
-              "const": "pluMenu",
+              "const": "PluMenu",
               "title": "PLU menu",
               "description": "Opens the PLU button menu. Choosing a PLU adds it to the receipt. Opens the plu screen."
             },
             {
-              "const": "externalLinks",
+              "const": "ExternalLinks",
               "title": "Web links",
               "description": "Opens the store's configured web links. Not available on unattended self-checkout. Opens the externalLinks screen."
             },
             {
-              "const": "rescanRetrieve",
+              "const": "RescanRetrieve",
               "title": "Rescans",
               "description": "Opens the list of rescans so the cashier can continue one. Desktop POS and attended self-checkout only. Opens the rescanRetrieve screen."
             },
             {
-              "const": "openScanner",
+              "const": "OpenScanner",
               "title": "Camera scan",
               "description": "Opens the camera scanner. Tablet only. Opens the scanner screen."
             }
@@ -181,7 +181,7 @@
       "properties": {
         "category": {
           "title": "Tender category",
-          "const": "tender"
+          "const": "Tender"
         }
       },
       "oneOf": [
@@ -197,10 +197,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "cash"
+              "const": "Cash"
             },
             "command": {
               "readOnly": true,
@@ -232,10 +232,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "card"
+              "const": "Card"
             },
             "command": {
               "readOnly": true,
@@ -267,10 +267,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "cardExternalTerminal"
+              "const": "CardExternalTerminal"
             },
             "command": {
               "readOnly": true,
@@ -302,10 +302,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "cardLocalTerminal"
+              "const": "CardLocalTerminal"
             },
             "command": {
               "readOnly": true,
@@ -337,10 +337,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "mobilePayment"
+              "const": "MobilePayment"
             },
             "command": {
               "readOnly": true,
@@ -372,10 +372,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "mobileVipps"
+              "const": "MobileVipps"
             },
             "command": {
               "readOnly": true,
@@ -407,10 +407,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "mobileSvea"
+              "const": "MobileSvea"
             },
             "command": {
               "readOnly": true,
@@ -442,10 +442,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "giftCard"
+              "const": "GiftCard"
             },
             "command": {
               "readOnly": true,
@@ -477,10 +477,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "giftCertificate"
+              "const": "GiftCertificate"
             },
             "command": {
               "readOnly": true,
@@ -512,10 +512,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "voucher"
+              "const": "Voucher"
             },
             "command": {
               "readOnly": true,
@@ -547,10 +547,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "coupon"
+              "const": "Coupon"
             },
             "command": {
               "readOnly": true,
@@ -582,10 +582,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "organizationCharge"
+              "const": "OrganizationCharge"
             },
             "command": {
               "readOnly": true,
@@ -617,10 +617,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "organizationChargeStd"
+              "const": "OrganizationChargeStd"
             },
             "command": {
               "readOnly": true,
@@ -652,10 +652,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "organizationChargeExtCust"
+              "const": "OrganizationChargeExtCust"
             },
             "command": {
               "readOnly": true,
@@ -682,10 +682,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "organizationChargeB2b"
+              "const": "OrganizationChargeB2b"
             },
             "command": {
               "readOnly": true,
@@ -712,10 +712,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "loyaltyRedemption"
+              "const": "LoyaltyRedemption"
             },
             "command": {
               "readOnly": true,
@@ -747,10 +747,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "check"
+              "const": "Check"
             },
             "command": {
               "readOnly": true,
@@ -782,10 +782,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "houseAccount"
+              "const": "HouseAccount"
             },
             "command": {
               "readOnly": true,
@@ -812,10 +812,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "eft"
+              "const": "Eft"
             },
             "command": {
               "readOnly": true,
@@ -842,10 +842,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "eftSelect"
+              "const": "EftSelect"
             },
             "command": {
               "readOnly": true,
@@ -872,10 +872,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "electronicGiftCardUgcp"
+              "const": "ElectronicGiftCardUgcp"
             },
             "command": {
               "readOnly": true,
@@ -907,10 +907,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "electronicGiftCardUgcv"
+              "const": "ElectronicGiftCardUgcv"
             },
             "command": {
               "readOnly": true,
@@ -937,10 +937,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "pseudoTender"
+              "const": "PseudoTender"
             },
             "command": {
               "readOnly": true,
@@ -972,10 +972,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "bottleDeposit"
+              "const": "BottleDeposit"
             },
             "command": {
               "readOnly": true,
@@ -1007,10 +1007,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "foodStamp"
+              "const": "FoodStamp"
             },
             "command": {
               "readOnly": true,
@@ -1042,10 +1042,10 @@
           ],
           "properties": {
             "category": {
-              "const": "tender"
+              "const": "Tender"
             },
             "type": {
-              "const": "damagedBill"
+              "const": "DamagedBill"
             },
             "command": {
               "readOnly": true,
@@ -1078,7 +1078,7 @@
       "properties": {
         "category": {
           "title": "Command category",
-          "const": "command"
+          "const": "Command"
         },
         "command": {
           "allOf": [
@@ -1099,7 +1099,7 @@
       "properties": {
         "category": {
           "title": "Sale functions category",
-          "const": "saleFunctions"
+          "const": "SaleFunctions"
         }
       },
       "oneOf": [
@@ -1115,10 +1115,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "suspendOrder"
+              "const": "SuspendOrder"
             },
             "command": {
               "readOnly": true,
@@ -1153,10 +1153,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "retrieveOrder"
+              "const": "RetrieveOrder"
             },
             "command": {
               "readOnly": true,
@@ -1188,10 +1188,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "cancelOrder"
+              "const": "CancelOrder"
             },
             "command": {
               "readOnly": true,
@@ -1226,10 +1226,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "voidLine"
+              "const": "VoidLine"
             },
             "command": {
               "readOnly": true,
@@ -1261,10 +1261,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "quantity"
+              "const": "Quantity"
             },
             "command": {
               "readOnly": true,
@@ -1296,10 +1296,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "receiptComment"
+              "const": "ReceiptComment"
             },
             "command": {
               "readOnly": true,
@@ -1331,10 +1331,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "lineComment"
+              "const": "LineComment"
             },
             "command": {
               "readOnly": true,
@@ -1366,10 +1366,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "returnWithoutReceipt"
+              "const": "ReturnWithoutReceipt"
             },
             "command": {
               "readOnly": true,
@@ -1396,10 +1396,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "complaint"
+              "const": "Complaint"
             },
             "command": {
               "readOnly": true,
@@ -1426,10 +1426,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "refundPreviousOrder"
+              "const": "RefundPreviousOrder"
             },
             "command": {
               "readOnly": true,
@@ -1456,10 +1456,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "complaintPreviousOrder"
+              "const": "ComplaintPreviousOrder"
             },
             "command": {
               "readOnly": true,
@@ -1486,10 +1486,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "exitRefundPreviousOrder"
+              "const": "ExitRefundPreviousOrder"
             },
             "command": {
               "readOnly": true,
@@ -1521,10 +1521,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "cancelRefundPreviousOrder"
+              "const": "CancelRefundPreviousOrder"
             },
             "command": {
               "readOnly": true,
@@ -1551,10 +1551,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "refundElement"
+              "const": "RefundElement"
             },
             "command": {
               "readOnly": true,
@@ -1586,10 +1586,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "printCopy"
+              "const": "PrintCopy"
             },
             "command": {
               "readOnly": true,
@@ -1616,10 +1616,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "printGiftReceipt"
+              "const": "PrintGiftReceipt"
             },
             "command": {
               "readOnly": true,
@@ -1651,10 +1651,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "vatInvoice"
+              "const": "VatInvoice"
             },
             "command": {
               "readOnly": true,
@@ -1686,10 +1686,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "extendedReceipt"
+              "const": "ExtendedReceipt"
             },
             "command": {
               "readOnly": true,
@@ -1721,10 +1721,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "toggleRefundOnly"
+              "const": "ToggleRefundOnly"
             },
             "command": {
               "readOnly": true,
@@ -1751,10 +1751,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "toggleComplaintOnly"
+              "const": "ToggleComplaintOnly"
             },
             "command": {
               "readOnly": true,
@@ -1781,10 +1781,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "discountLinePercent"
+              "const": "DiscountLinePercent"
             },
             "command": {
               "readOnly": true,
@@ -1816,10 +1816,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "discountLineAmount"
+              "const": "DiscountLineAmount"
             },
             "command": {
               "readOnly": true,
@@ -1851,10 +1851,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "discountOrder"
+              "const": "DiscountOrder"
             },
             "command": {
               "readOnly": true,
@@ -1886,10 +1886,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "removeLineDiscount"
+              "const": "RemoveLineDiscount"
             },
             "command": {
               "readOnly": true,
@@ -1921,10 +1921,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "changePrice"
+              "const": "ChangePrice"
             },
             "command": {
               "readOnly": true,
@@ -1956,10 +1956,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "priceCheck"
+              "const": "PriceCheck"
             },
             "command": {
               "readOnly": true,
@@ -1986,10 +1986,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "enterItemPackage"
+              "const": "EnterItemPackage"
             },
             "command": {
               "readOnly": true,
@@ -2021,10 +2021,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "exitItemPackage"
+              "const": "ExitItemPackage"
             },
             "command": {
               "readOnly": true,
@@ -2056,10 +2056,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "addItemToPackage"
+              "const": "AddItemToPackage"
             },
             "command": {
               "readOnly": true,
@@ -2091,10 +2091,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "redeemCoupon"
+              "const": "RedeemCoupon"
             },
             "command": {
               "readOnly": true,
@@ -2121,10 +2121,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "discountCode"
+              "const": "DiscountCode"
             },
             "command": {
               "readOnly": true,
@@ -2156,10 +2156,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "retrieveCustomerOrder"
+              "const": "RetrieveCustomerOrder"
             },
             "command": {
               "readOnly": true,
@@ -2186,10 +2186,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "customer"
+              "const": "Customer"
             },
             "command": {
               "readOnly": true,
@@ -2221,10 +2221,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "loyaltyVoucher"
+              "const": "LoyaltyVoucher"
             },
             "command": {
               "readOnly": true,
@@ -2256,10 +2256,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "externalCustomer"
+              "const": "ExternalCustomer"
             },
             "command": {
               "readOnly": true,
@@ -2291,10 +2291,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "redeemLoyaltyPoints"
+              "const": "RedeemLoyaltyPoints"
             },
             "command": {
               "readOnly": true,
@@ -2321,10 +2321,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "openCashDrawer"
+              "const": "OpenCashDrawer"
             },
             "command": {
               "readOnly": true,
@@ -2351,10 +2351,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "paidIn"
+              "const": "PaidIn"
             },
             "command": {
               "readOnly": true,
@@ -2381,10 +2381,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "paidOut"
+              "const": "PaidOut"
             },
             "command": {
               "readOnly": true,
@@ -2411,10 +2411,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "tenderPickup"
+              "const": "TenderPickup"
             },
             "command": {
               "readOnly": true,
@@ -2441,10 +2441,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "tenderLoan"
+              "const": "TenderLoan"
             },
             "command": {
               "readOnly": true,
@@ -2471,10 +2471,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "epsFinalizeSalesPeriod"
+              "const": "EpsFinalizeSalesPeriod"
             },
             "command": {
               "readOnly": true,
@@ -2501,10 +2501,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "giftCardBalance"
+              "const": "GiftCardBalance"
             },
             "command": {
               "readOnly": true,
@@ -2531,10 +2531,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "issueGiftCard"
+              "const": "IssueGiftCard"
             },
             "command": {
               "readOnly": true,
@@ -2561,10 +2561,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "reloadGiftCard"
+              "const": "ReloadGiftCard"
             },
             "command": {
               "readOnly": true,
@@ -2591,10 +2591,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "giftCardCashOut"
+              "const": "GiftCardCashOut"
             },
             "command": {
               "readOnly": true,
@@ -2621,10 +2621,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "sessionActivation"
+              "const": "SessionActivation"
             },
             "command": {
               "readOnly": true,
@@ -2651,10 +2651,10 @@
           ],
           "properties": {
             "category": {
-              "const": "saleFunctions"
+              "const": "SaleFunctions"
             },
             "type": {
-              "const": "showControlledPrompt"
+              "const": "ShowControlledPrompt"
             },
             "command": {
               "readOnly": true,
@@ -2679,7 +2679,7 @@
           "$ref": "#/$defs/SaleFunctionsAction"
         },
         {
-          "$ref": "#/$defs/ScreenAction"
+          "$ref": "#/$defs/AppAction"
         },
         {
           "$ref": "#/$defs/TenderAction"
@@ -2723,10 +2723,6 @@
         {
           "const": "primaryLight",
           "title": "Primary light"
-        },
-        {
-          "const": "primaryDark",
-          "title": "Primary dark"
         },
         {
           "const": "secondary",
@@ -2802,18 +2798,18 @@
         }
       }
     },
-    "CheckoutAppTranslationKey": {
-      "title": "Checkout App translation key",
-      "description": "Optional Checkout App translation keys for the name and description. Custom keys passed to checkout app internationalization function.",
+    "TranslationKeys": {
+      "title": "Checkout App translation keys",
+      "description": "Optional Checkout App translation keys for the label and description. Custom keys passed to checkout app internationalization function.",
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "name"
+        "label"
       ],
       "properties": {
-        "name": {
-          "title": "Name",
-          "description": "Translation key for the name.",
+        "label": {
+          "title": "Label",
+          "description": "Translation key for the label.",
           "type": "string",
           "minLength": 1
         },
@@ -2831,7 +2827,7 @@
       "additionalProperties": false,
       "required": [
         "id",
-        "name",
+        "label",
         "action",
         "connectionModes",
         "type"
@@ -2844,8 +2840,8 @@
           "minLength": 1,
           "example": "suspend-order"
         },
-        "name": {
-          "title": "Menu item name",
+        "label": {
+          "title": "Menu item label",
           "description": "The Menu item title",
           "type": "string",
           "minLength": 1,
@@ -2858,8 +2854,8 @@
           "minLength": 1,
           "maxLength": 100
         },
-        "checkoutAppTranslationKey": {
-          "$ref": "#/$defs/CheckoutAppTranslationKey"
+        "translationKeys": {
+          "$ref": "#/$defs/TranslationKeys"
         },
         "sequenceNumber": {
           "title": "Menu item sequence number",
@@ -2942,7 +2938,7 @@
       "additionalProperties": false,
       "required": [
         "id",
-        "name",
+        "label",
         "type",
         "content"
       ],
@@ -2954,8 +2950,8 @@
           "minLength": 1,
           "example": "sale-functions"
         },
-        "name": {
-          "title": "Menu group name",
+        "label": {
+          "title": "Menu group label",
           "description": "The Menu group title",
           "type": "string",
           "minLength": 1,
@@ -2968,8 +2964,8 @@
           "minLength": 1,
           "maxLength": 100
         },
-        "checkoutAppTranslationKey": {
-          "$ref": "#/$defs/CheckoutAppTranslationKey"
+        "translationKeys": {
+          "$ref": "#/$defs/TranslationKeys"
         },
         "sequenceNumber": {
           "title": "Menu group sequence number",
@@ -3091,27 +3087,27 @@
               "description": "Where in the app the given list is displayed.",
               "oneOf": [
                 {
-                  "const": "default",
+                  "const": "Default",
                   "title": "Main",
                   "description": "Rendered in the main view component alongside the receipt."
                 },
                 {
-                  "const": "payment",
+                  "const": "Payment",
                   "title": "Payment",
                   "description": "Payment options menu. Rendered in dedicated payment menu component."
                 },
                 {
-                  "const": "item",
+                  "const": "Item",
                   "title": "Item",
                   "description": "Item context menu when an item is manually selected. Available for smaller devices only (Mobile POS)."
                 },
                 {
-                  "const": "shortcuts",
+                  "const": "Shortcuts",
                   "title": "Shortcuts",
                   "description": "Shortcuts menu with quick access actions."
                 },
                 {
-                  "const": "transaction",
+                  "const": "Transaction",
                   "title": "Transaction",
                   "description": "Actions on a past receipt selected in receipt search: refund, complaint, print copy and print gift receipt. Not available on unattended self-checkout."
                 }
@@ -3204,7 +3200,7 @@
                 }
               },
               "type": {
-                "const": "payment"
+                "const": "Payment"
               }
             }
           },
@@ -3255,7 +3251,7 @@
                 }
               },
               "type": {
-                "const": "default"
+                "const": "Default"
               }
             }
           },
@@ -3312,7 +3308,7 @@
                 ]
               },
               "type": {
-                "const": "payment"
+                "const": "Payment"
               }
             }
           },
@@ -3353,7 +3349,7 @@
             ],
             "properties": {
               "type": {
-                "const": "payment"
+                "const": "Payment"
               }
             }
           },
@@ -3375,7 +3371,7 @@
             ],
             "properties": {
               "type": {
-                "const": "transaction"
+                "const": "Transaction"
               }
             }
           },
@@ -3392,14 +3388,14 @@
                       ],
                       "properties": {
                         "category": {
-                          "const": "saleFunctions"
+                          "const": "SaleFunctions"
                         },
                         "type": {
                           "enum": [
-                            "refundPreviousOrder",
-                            "complaintPreviousOrder",
-                            "printCopy",
-                            "printGiftReceipt"
+                            "RefundPreviousOrder",
+                            "ComplaintPreviousOrder",
+                            "PrintCopy",
+                            "PrintGiftReceipt"
                           ]
                         }
                       }
