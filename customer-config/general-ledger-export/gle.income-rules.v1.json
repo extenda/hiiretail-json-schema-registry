@@ -1,47 +1,124 @@
 {
   "$id": "gle.income-rules.v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Income Accounting Rules",
-  "description": "List of Income rules for general ledger accounting and export",
+  "title": "Income rules",
+  "description": "Chooses the general ledger account each income is posted to, based on its reason code. The default rule covers every income no other rule matches.",
   "type": "array",
+  "x-primary-key": "id",
+  "enforceArrayItemUniquenessById": true,
   "items": {
     "type": "object",
-    "properties": {
-      "id": {
-        "type": "string"
-      },
-      "config": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "REASON_CODE_ID",
-              "DEFAULT"
-            ]
-          },
-          "accountId": {
-            "type": "string"
-          },
-          "value": {
-            "type": ["string", "null"]
-          },
-          "taxAccountId": {
-            "type": "string"
-          },
-          "taxRate": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "type",
-          "accountId"
-        ]
-      }
-    },
     "required": [
       "id",
       "config"
-    ]
-  }
+    ],
+    "properties": {
+      "id": {
+        "title": "Rule id",
+        "type": "string",
+        "minLength": 1,
+        "description": "A unique name for this rule in the list. It does not affect which transactions the rule applies to."
+      },
+      "config": {
+        "title": "Rule",
+        "type": "object",
+        "required": [
+          "type",
+          "accountId"
+        ],
+        "properties": {
+          "type": {
+            "title": "Applies to",
+            "type": "string",
+            "oneOf": [
+              {
+                "const": "REASON_CODE_ID",
+                "title": "Reason code"
+              },
+              {
+                "const": "DEFAULT",
+                "title": "Default (all other transactions)"
+              }
+            ],
+            "description": "Which income the rule applies to. Default covers every income no other rule matches."
+          },
+          "accountId": {
+            "title": "Account",
+            "type": "string",
+            "minLength": 1,
+            "description": "The general ledger account the income is posted to."
+          },
+          "value": {
+            "title": "Reason code id",
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For Reason code: the id of the reason code an income must have for this rule to apply. It must match exactly, including upper and lower case. Not used for Default."
+          },
+          "taxAccountId": {
+            "title": "Tax account",
+            "type": "string",
+            "minLength": 1,
+            "description": "The account the tax part of the amount is posted to. Set it whenever Tax rate is above 0: without it the tax part is not posted at all."
+          },
+          "taxRate": {
+            "title": "Tax rate (%)",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "The tax included in the amount, as a percentage: 25 means 25 %. The tax part is split out to Tax account. Empty counts as 0."
+          }
+        },
+        "if": {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "DEFAULT"
+              ]
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "contains": {
+        "type": "object",
+        "required": [
+          "config"
+        ],
+        "properties": {
+          "config": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "DEFAULT"
+              }
+            }
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 1
+    }
+  ]
 }
