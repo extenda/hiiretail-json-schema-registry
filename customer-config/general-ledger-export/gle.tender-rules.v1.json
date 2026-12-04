@@ -2,7 +2,7 @@
   "$id": "gle.tender-rules.v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Tender rules",
-  "description": "Chooses the general ledger account each payment and each rounding amount is posted to. A rule that matches the payment's method name wins over one that matches its provider, which wins over one that matches its tender. The default rule covers every other payment.",
+  "description": "Chooses the general ledger account each payment and each rounding amount is posted to. A rule that matches the payment's method name wins over one that matches its provider, which wins over one that matches its tender. The default rule covers every other payment. For paid-in and paid-out (expense and income transactions) only the Tender and Default rules are used to find the cash account.",
   "type": "array",
   "x-primary-key": "id",
   "enforceArrayItemUniquenessById": true,
@@ -99,11 +99,13 @@
   "allOf": [
     {
       "contains": {
+        "type": "object",
         "required": [
           "config"
         ],
         "properties": {
           "config": {
+            "type": "object",
             "required": [
               "type"
             ],
@@ -120,11 +122,13 @@
     },
     {
       "contains": {
+        "type": "object",
         "required": [
           "config"
         ],
         "properties": {
           "config": {
+            "type": "object",
             "required": [
               "type"
             ],

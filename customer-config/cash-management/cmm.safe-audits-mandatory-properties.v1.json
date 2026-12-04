@@ -18,7 +18,7 @@
         "title": "Property id",
         "type": "string",
         "minLength": 1,
-        "description": "Which safe audit field this row controls. Use bankDrop for the bank drop amount or bagReference for the bag reference. Other ids have no effect."
+        "description": "Which safe audit field this row controls. Use cashInSafe for cash in safe, bankDrop for the bank drop amount or bagReference for the bag reference. Other ids have no effect."
       },
       "name": {
         "title": "Name",
@@ -29,7 +29,7 @@
       "isMandatory": {
         "title": "Mandatory",
         "type": "boolean",
-        "description": "When on, staff cannot submit the safe audit without filling in this field."
+        "description": "When on, staff must fill in this field before they can submit a safe audit. Applies where safe audit validation is turned on."
       }
     }
   }

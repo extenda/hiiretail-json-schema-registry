@@ -99,11 +99,13 @@
   "allOf": [
     {
       "contains": {
+        "type": "object",
         "required": [
           "config"
         ],
         "properties": {
           "config": {
+            "type": "object",
             "required": [
               "type"
             ],

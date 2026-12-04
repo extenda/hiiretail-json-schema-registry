@@ -2,7 +2,7 @@
   "$id": "gle.gift-card-rules.v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Gift card rules",
-  "description": "Chooses the general ledger account gift card payments are posted to, based on the payment provider. The default rule covers every other gift card payment.",
+  "description": "Chooses the general ledger account gift cards sold or topped up are posted to, based on the gift card's provider. The default rule covers every other gift card sold or topped up. Payments made with a gift card are set up under Tender rules.",
   "type": "array",
   "x-primary-key": "id",
   "enforceArrayItemUniquenessById": true,
@@ -40,13 +40,13 @@
                 "title": "Default (all other transactions)"
               }
             ],
-            "description": "Which gift card payments the rule applies to. Default covers every gift card payment no other rule matches."
+            "description": "Which gift cards sold or topped up the rule applies to. Default covers every gift card sold or topped up that no other rule matches."
           },
           "accountId": {
             "title": "Account",
             "type": "string",
             "minLength": 1,
-            "description": "The general ledger account the gift card payment is posted to."
+            "description": "The general ledger account the amount loaded on the gift card is posted to."
           },
           "value": {
             "title": "Payment provider id",
@@ -54,7 +54,7 @@
               "string",
               "null"
             ],
-            "description": "For Payment provider: the id of the payment provider a gift card payment must have for this rule to apply. It must match exactly, including upper and lower case. Not used for Default."
+            "description": "For Payment provider: the provider id of the gift card sold or topped up that this rule applies to. It must match exactly, including upper and lower case. Not used for Default."
           }
         },
         "if": {
@@ -86,11 +86,13 @@
   "allOf": [
     {
       "contains": {
+        "type": "object",
         "required": [
           "config"
         ],
         "properties": {
           "config": {
+            "type": "object",
             "required": [
               "type"
             ],
