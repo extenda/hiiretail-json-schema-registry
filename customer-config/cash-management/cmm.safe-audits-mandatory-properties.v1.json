@@ -1,24 +1,35 @@
 {
   "$id": "cmm.safe-audits-mandatory-properties.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "SafeAuditsMandatoryPropertiesList",
-  "description": "An array of mandatory property definitions for safe audits",
+  "title": "Safe audit properties",
+  "description": "Chooses which built-in fields staff must fill in when they submit a safe audit.",
   "type": "array",
+  "x-primary-key": "id",
+  "enforceArrayItemUniquenessById": true,
   "items": {
     "type": "object",
-    "required": ["id", "name", "isMandatory"],
+    "required": [
+      "id",
+      "name",
+      "isMandatory"
+    ],
     "properties": {
       "id": {
+        "title": "Property id",
         "type": "string",
-        "description": "The unique identifier for the property"
+        "minLength": 1,
+        "description": "Which safe audit field this row controls. Use bankDrop for the bank drop amount or bagReference for the bag reference. Other ids have no effect."
       },
       "name": {
+        "title": "Name",
         "type": "string",
-        "description": "The display name of the property"
+        "minLength": 1,
+        "description": "A name for the property, so you can recognise the row in this list."
       },
       "isMandatory": {
+        "title": "Mandatory",
         "type": "boolean",
-        "description": "Indicates if the property is required for the audit"
+        "description": "When on, staff cannot submit the safe audit without filling in this field."
       }
     }
   }

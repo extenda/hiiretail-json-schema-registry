@@ -1,43 +1,117 @@
 {
   "$id": "gle.sales-and-returns-rules.v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Sales and Returns Rules",
-  "description": "List of Sales and Returns rules for general ledger accounting and export",
+  "title": "Sales and returns rules",
+  "description": "Chooses the general ledger account sales and returns are posted to. A rule that matches the item wins over one that matches its item category, which wins over one that matches its tax group. The default rule covers every other sale or return.",
   "type": "array",
+  "x-primary-key": "id",
+  "enforceArrayItemUniquenessById": true,
   "items": {
     "type": "object",
-    "properties": {
-      "id": {
-        "type": "string"
-      },
-      "config": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "ITEM_ID",
-              "CATEGORY_ID",
-              "TAX_GROUP_ID",
-              "DEFAULT"
-            ]
-          },
-          "accountId": {
-            "type": "string"
-          },
-          "value": {
-            "type": ["string", "null"]
-          }
-        },
-        "required": [
-          "type",
-          "accountId"
-        ]
-      }
-    },
     "required": [
       "id",
       "config"
-    ]
-  }
+    ],
+    "properties": {
+      "id": {
+        "title": "Rule id",
+        "type": "string",
+        "minLength": 1,
+        "description": "A unique name for this rule in the list. It does not affect which transactions the rule applies to."
+      },
+      "config": {
+        "title": "Rule",
+        "type": "object",
+        "required": [
+          "type",
+          "accountId"
+        ],
+        "properties": {
+          "type": {
+            "title": "Applies to",
+            "type": "string",
+            "oneOf": [
+              {
+                "const": "ITEM_ID",
+                "title": "Item"
+              },
+              {
+                "const": "CATEGORY_ID",
+                "title": "Item category"
+              },
+              {
+                "const": "TAX_GROUP_ID",
+                "title": "Tax group"
+              },
+              {
+                "const": "DEFAULT",
+                "title": "Default (all other transactions)"
+              }
+            ],
+            "description": "Which sales and returns the rule applies to. Default covers every sale or return no other rule matches."
+          },
+          "accountId": {
+            "title": "Account",
+            "type": "string",
+            "minLength": 1,
+            "description": "The general ledger account the sale or return is posted to."
+          },
+          "value": {
+            "title": "Match value",
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For Item, Item category and Tax group: the item id, item category id or tax group id a sale or return must have for this rule to apply. It must match exactly, including upper and lower case. Not used for Default."
+          }
+        },
+        "if": {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "DEFAULT"
+              ]
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "contains": {
+        "required": [
+          "config"
+        ],
+        "properties": {
+          "config": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "DEFAULT"
+              }
+            }
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 1
+    }
+  ]
 }

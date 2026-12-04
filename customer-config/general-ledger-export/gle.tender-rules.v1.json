@@ -1,44 +1,143 @@
 {
   "$id": "gle.tender-rules.v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Tender Accounting Rules",
-  "description": "List of Tender rules for general ledger accounting and export",
+  "title": "Tender rules",
+  "description": "Chooses the general ledger account each payment and each rounding amount is posted to. A rule that matches the payment's method name wins over one that matches its provider, which wins over one that matches its tender. The default rule covers every other payment.",
   "type": "array",
+  "x-primary-key": "id",
+  "enforceArrayItemUniquenessById": true,
   "items": {
     "type": "object",
-    "properties": {
-      "id": {
-        "type": "string"
-      },
-      "config": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "PROVIDER_ID",
-              "INTERNAL_TENDER_ID",
-              "ROUNDING",
-              "PAYMENT_METHOD_NAME",
-              "DEFAULT"
-            ]
-          },
-          "accountId": {
-            "type": "string"
-          },
-          "value": {
-            "type": ["string", "null"]
-          }
-        },
-        "required": [
-          "type",
-          "accountId"
-        ]
-      }
-    },
     "required": [
       "id",
       "config"
-    ]
-  }
+    ],
+    "properties": {
+      "id": {
+        "title": "Rule id",
+        "type": "string",
+        "minLength": 1,
+        "description": "A unique name for this rule in the list. It does not affect which payments the rule applies to."
+      },
+      "config": {
+        "title": "Rule",
+        "type": "object",
+        "required": [
+          "type",
+          "accountId"
+        ],
+        "properties": {
+          "type": {
+            "title": "Applies to",
+            "type": "string",
+            "oneOf": [
+              {
+                "const": "PAYMENT_METHOD_NAME",
+                "title": "Payment method name"
+              },
+              {
+                "const": "PROVIDER_ID",
+                "title": "Payment provider"
+              },
+              {
+                "const": "INTERNAL_TENDER_ID",
+                "title": "Tender"
+              },
+              {
+                "const": "ROUNDING",
+                "title": "Rounding"
+              },
+              {
+                "const": "DEFAULT",
+                "title": "Default (all other transactions)"
+              }
+            ],
+            "description": "Which payments the rule applies to. Rounding covers the rounding amount of a transaction. Default covers every payment no other rule matches."
+          },
+          "accountId": {
+            "title": "Account",
+            "type": "string",
+            "minLength": 1,
+            "description": "The general ledger account the amount is posted to."
+          },
+          "value": {
+            "title": "Match value",
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For Payment method name, Payment provider and Tender: the method name, provider id or tender id a payment must have for this rule to apply. It must match exactly, including upper and lower case. For Rounding: optional, the reference shown on every rounding line in the export. Not used for Default."
+          }
+        },
+        "if": {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "DEFAULT",
+                "ROUNDING"
+              ]
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "contains": {
+        "required": [
+          "config"
+        ],
+        "properties": {
+          "config": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "DEFAULT"
+              }
+            }
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 1
+    },
+    {
+      "contains": {
+        "required": [
+          "config"
+        ],
+        "properties": {
+          "config": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "ROUNDING"
+              }
+            }
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 1
+    }
+  ]
 }

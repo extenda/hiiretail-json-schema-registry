@@ -1,41 +1,109 @@
 {
   "$id": "gle.gift-card-rules.v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Gift Card Accounting Rules",
-  "description": "List of gift card rules for general ledger accounting and export",
+  "title": "Gift card rules",
+  "description": "Chooses the general ledger account gift card payments are posted to, based on the payment provider. The default rule covers every other gift card payment.",
   "type": "array",
+  "x-primary-key": "id",
+  "enforceArrayItemUniquenessById": true,
   "items": {
     "type": "object",
-    "properties": {
-      "id": {
-        "type": "string"
-      },
-      "config": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "PROVIDER_ID",
-              "DEFAULT"
-            ]
-          },
-          "accountId": {
-            "type": "string"
-          },
-          "value": {
-            "type": ["string", "null"]
-          }
-        },
-        "required": [
-          "type",
-          "accountId"
-        ]
-      }
-    },
     "required": [
       "id",
       "config"
-    ]
-  }
+    ],
+    "properties": {
+      "id": {
+        "title": "Rule id",
+        "type": "string",
+        "minLength": 1,
+        "description": "A unique name for this rule in the list. It does not affect which transactions the rule applies to."
+      },
+      "config": {
+        "title": "Rule",
+        "type": "object",
+        "required": [
+          "type",
+          "accountId"
+        ],
+        "properties": {
+          "type": {
+            "title": "Applies to",
+            "type": "string",
+            "oneOf": [
+              {
+                "const": "PROVIDER_ID",
+                "title": "Payment provider"
+              },
+              {
+                "const": "DEFAULT",
+                "title": "Default (all other transactions)"
+              }
+            ],
+            "description": "Which gift card payments the rule applies to. Default covers every gift card payment no other rule matches."
+          },
+          "accountId": {
+            "title": "Account",
+            "type": "string",
+            "minLength": 1,
+            "description": "The general ledger account the gift card payment is posted to."
+          },
+          "value": {
+            "title": "Payment provider id",
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For Payment provider: the id of the payment provider a gift card payment must have for this rule to apply. It must match exactly, including upper and lower case. Not used for Default."
+          }
+        },
+        "if": {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "DEFAULT"
+              ]
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "contains": {
+        "required": [
+          "config"
+        ],
+        "properties": {
+          "config": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "DEFAULT"
+              }
+            }
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 1
+    }
+  ]
 }
