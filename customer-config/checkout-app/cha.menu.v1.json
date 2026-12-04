@@ -2714,50 +2714,10 @@
     },
     "Color": {
       "title": "Color",
-      "description": "Background color of the button. Default is the store theme. The till picks black or white text to stay readable. Inapplicable to root groups.",
-      "oneOf": [
-        {
-          "const": "primary",
-          "title": "Primary"
-        },
-        {
-          "const": "primaryLight",
-          "title": "Primary light"
-        },
-        {
-          "const": "secondary",
-          "title": "Secondary"
-        },
-        {
-          "const": "error",
-          "title": "Error"
-        },
-        {
-          "const": "errorLight",
-          "title": "Error light"
-        },
-        {
-          "const": "success",
-          "title": "Success"
-        },
-        {
-          "const": "successLight",
-          "title": "Success light"
-        },
-        {
-          "const": "warning",
-          "title": "Warning"
-        },
-        {
-          "const": "warningLight",
-          "title": "Warning light"
-        },
-        {
-          "const": null,
-          "type": "null",
-          "title": "Default (theme)"
-        }
-      ]
+      "description": "Background color of the button as a HEX code: #RRGGBB, or #RRGGBBAA with an alpha channel. Default is the store theme. The till picks black or white text to stay readable. Inapplicable to root groups.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "example": "#1E88E5"
     },
     "KeyBinding": {
       "title": "Key binding",
