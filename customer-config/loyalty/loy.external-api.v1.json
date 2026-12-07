@@ -18,6 +18,13 @@
         "/v2/customers/{memberId}/balanceAccounts/{balanceAccountId}/redemptions",
         "/v2/customers/{memberId}/balanceAccounts/{balanceAccountId}/redemptions/{referenceNumber}/reversal"
       ]
+    },
+    "timeout": {
+      "title": "Timeout (ms)",
+      "description": "Not used. Kept so values saved before it was removed stay valid.",
+      "type": "number",
+      "minimum": 0,
+      "deprecated": true
     }
   },
   "required": [

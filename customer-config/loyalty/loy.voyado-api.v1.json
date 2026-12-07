@@ -12,6 +12,13 @@
       "format": "uri",
       "pattern": "^https://\\S*[^\\s/]$"
     },
+    "timeout": {
+      "title": "Timeout (ms)",
+      "description": "Not used. Kept so values saved before it was removed stay valid.",
+      "type": "number",
+      "minimum": 0,
+      "deprecated": true
+    },
     "authenticationType": {
       "const": "apiKey",
       "x-hidden": true
