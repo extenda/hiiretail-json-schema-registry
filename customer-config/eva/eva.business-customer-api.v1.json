@@ -1,5 +1,5 @@
 {
-  "$id": "eva.b2b-customer-api.v1",
+  "$id": "eva.business-customer-api.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "B2B customer API",
   "description": "How Hii Retail connects to your B2B customer API. Set at tenant level. Changes apply within 5 minutes.",
