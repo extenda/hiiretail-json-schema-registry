@@ -1,41 +1,111 @@
 {
   "$id": "gle.gift-card-rules.v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Gift Card Accounting Rules",
-  "description": "List of gift card rules for general ledger accounting and export",
+  "title": "Gift card rules",
+  "description": "Chooses the general ledger account gift cards sold or topped up are posted to, based on the gift card's provider. The default rule covers every other gift card sold or topped up. Payments made with a gift card are set up under Tender rules.",
   "type": "array",
+  "x-primary-key": "id",
+  "enforceArrayItemUniquenessById": true,
   "items": {
     "type": "object",
-    "properties": {
-      "id": {
-        "type": "string"
-      },
-      "config": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "PROVIDER_ID",
-              "DEFAULT"
-            ]
-          },
-          "accountId": {
-            "type": "string"
-          },
-          "value": {
-            "type": ["string", "null"]
-          }
-        },
-        "required": [
-          "type",
-          "accountId"
-        ]
-      }
-    },
     "required": [
       "id",
       "config"
-    ]
-  }
+    ],
+    "properties": {
+      "id": {
+        "title": "Rule id",
+        "type": "string",
+        "minLength": 1,
+        "description": "A unique name for this rule in the list. It does not affect which transactions the rule applies to."
+      },
+      "config": {
+        "title": "Rule",
+        "type": "object",
+        "required": [
+          "type",
+          "accountId"
+        ],
+        "properties": {
+          "type": {
+            "title": "Applies to",
+            "type": "string",
+            "oneOf": [
+              {
+                "const": "PROVIDER_ID",
+                "title": "Payment provider"
+              },
+              {
+                "const": "DEFAULT",
+                "title": "Default (all other transactions)"
+              }
+            ],
+            "description": "Which gift cards sold or topped up the rule applies to. Default covers every gift card sold or topped up that no other rule matches."
+          },
+          "accountId": {
+            "title": "Account",
+            "type": "string",
+            "minLength": 1,
+            "description": "The general ledger account the amount loaded on the gift card is posted to."
+          },
+          "value": {
+            "title": "Payment provider id",
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For Payment provider: the provider id of the gift card sold or topped up that this rule applies to. It must match exactly, including upper and lower case. Not used for Default."
+          }
+        },
+        "if": {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "DEFAULT"
+              ]
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "contains": {
+        "type": "object",
+        "required": [
+          "config"
+        ],
+        "properties": {
+          "config": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "DEFAULT"
+              }
+            }
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 1
+    }
+  ]
 }
