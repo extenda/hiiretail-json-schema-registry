@@ -2,12 +2,12 @@
   "$id": "loy.routing-api.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Loyalty connector",
-  "description": "Configuration for routing loyalty requests to different loyalty integrations.",
+  "description": "Select the Connector that should handle loyalty requests for this target.",
   "oneOf": [
     {
       "type": "object",
-      "title": "Voyado",
-      "description": "Configuration for routing loyalty requests to Voyado.",
+      "title": "Voyado connector",
+      "description": "Configuration for routing loyalty requests to the Voyado connector.",
       "properties": {
         "connector": { "const": "VOYADO" }
       },
@@ -16,8 +16,8 @@
     },
     {
       "type": "object",
-      "title": "Unified SPI",
-      "description": "Configuration for routing loyalty requests to Unified SPI.",
+      "title": "Loyalty SPI",
+      "description": "Configuration for routing loyalty requests to the Loyalty SPI.",
       "properties": {
         "connector": { "const": "UNIFIED_SPI" }
       },

@@ -1,0 +1,266 @@
+{
+  "$id": "eva.tomra-api.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tomra",
+  "description": "Which deposit barcodes Tomra handles and, optionally, your own Tomra account. Used when deposit routing is set to Tomra. Changes apply within 5 minutes.",
+  "type": "object",
+  "properties": {
+    "refundValues": {
+      "$ref": "#/$defs/DepositRefundValues",
+      "title": "Deposit refund items"
+    },
+    "depositValidation": {
+      "$ref": "#/$defs/DepositValidation"
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/BasicConnection",
+      "title": "Your own Tomra account",
+      "description": "Hii Retail calls Tomra with the username and password of your own Tomra account."
+    },
+    {
+      "$ref": "#/$defs/NoAuthConnection",
+      "title": "Extenda's Tomra account",
+      "description": "Deposits use Extenda's Tomra account."
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "NoAuthConnection": {
+      "title": "No authentication",
+      "description": "Hii Retail calls your API without credentials.",
+      "type": "object",
+      "properties": {
+        "authenticationType": {
+          "const": "none",
+          "x-hidden": true
+        }
+      },
+      "required": [
+        "authenticationType"
+      ]
+    },
+    "BasicConnection": {
+      "title": "Basic authentication",
+      "description": "Hii Retail calls your API with a username and password.",
+      "type": "object",
+      "properties": {
+        "authenticationType": {
+          "const": "basic",
+          "x-hidden": true
+        },
+        "authenticationConfig": {
+          "title": "Authentication",
+          "type": "object",
+          "properties": {
+            "username": {
+              "title": "Username",
+              "description": "Username Hii Retail uses with your API.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[^\\s\\x00-\\x1F\\x7F](?:[^\\x00-\\x1F\\x7F]*[^\\s\\x00-\\x1F\\x7F])?$"
+            },
+            "password": {
+              "title": "Password",
+              "description": "Password Hii Retail uses with your API.",
+              "type": "string",
+              "format": "password",
+              "minLength": 12,
+              "maxLength": 256,
+              "pattern": "^[^\\s\\x00-\\x1F\\x7F](?:[^\\x00-\\x1F\\x7F]*[^\\s\\x00-\\x1F\\x7F])?$"
+            }
+          },
+          "required": [
+            "username",
+            "password"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "authenticationType",
+        "authenticationConfig"
+      ]
+    },
+    "DepositRefundValues": {
+      "title": "Offline refund values",
+      "description": "Used only when the deposit system is offline or cannot be reached: the connector then fills in these item IDs for the refund amounts itself.",
+      "type": "object",
+      "properties": {
+        "regularVat": {
+          "title": "Regular VAT (1 item ID)",
+          "description": "One refund amount, booked on one item.",
+          "oneOf": [
+            {
+              "title": "Regular VAT (1 item ID)",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "const": false
+                }
+              },
+              "required": [
+                "enabled"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "title": "Regular VAT (1 item ID)",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "const": true
+                },
+                "itemId": {
+                  "title": "Item ID (regular VAT)",
+                  "description": "Item the refund amount is booked on.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "enabled",
+                "itemId"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "lowAndHighVat": {
+          "title": "Low and high VAT (2 item IDs)",
+          "description": "Two refund amounts, one at low and one at high VAT, each booked on its own item.",
+          "oneOf": [
+            {
+              "title": "Low and high VAT (2 item IDs)",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "const": false
+                }
+              },
+              "required": [
+                "enabled"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "title": "Low and high VAT (2 item IDs)",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "const": true
+                },
+                "lowVatItemId": {
+                  "title": "Item ID (low VAT)",
+                  "description": "Item the low-VAT refund amount is booked on.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "highVatItemId": {
+                  "title": "Item ID (high VAT)",
+                  "description": "Item the high-VAT refund amount is booked on.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "enabled",
+                "lowVatItemId",
+                "highVatItemId"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "DepositValidation": {
+      "title": "Barcode validation",
+      "description": "Checks on the barcode before a deposit is accepted.",
+      "type": "object",
+      "properties": {
+        "expiryCheck": {
+          "title": "Reject expired RVM vouchers",
+          "description": "Reject a deposit when the date in its barcode is older than the expiry period.",
+          "oneOf": [
+            {
+              "title": "Reject expired RVM vouchers",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "const": false
+                }
+              },
+              "required": [
+                "enabled"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "title": "Reject expired RVM vouchers",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "const": true
+                },
+                "expiryPeriodDays": {
+                  "title": "Expiry period (days)",
+                  "description": "How many days a deposit is valid after the date in its barcode.",
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "enabled",
+                "expiryPeriodDays"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "storeIdCheck": {
+          "title": "Reject RVM vouchers from other stores",
+          "description": "Reject a deposit when the store ID in its barcode is not this store.",
+          "oneOf": [
+            {
+              "title": "Reject RVM vouchers from other stores",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "const": false
+                }
+              },
+              "required": [
+                "enabled"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "title": "Reject RVM vouchers from other stores",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "const": true
+                },
+                "storeId": {
+                  "title": "Store ID in barcode",
+                  "description": "Optional. The store ID this store has in deposit barcodes, when it differs from the store ID in Hii Retail.",
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "enabled"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

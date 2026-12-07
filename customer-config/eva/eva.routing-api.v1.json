@@ -1,0 +1,36 @@
+{
+  "$id": "eva.routing-api.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deposit routing",
+  "description": "Which deposit connector handles deposits for this target. Changes apply within 5 minutes.",
+  "oneOf": [
+    {
+      "type": "object",
+      "title": "Tomra",
+      "description": "Deposits go to Tomra. Its settings are under Hii Connect – Deposit – Tomra.",
+      "properties": {
+        "depositConnector": {
+          "const": "TOMRA"
+        }
+      },
+      "required": [
+        "depositConnector"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "title": "RVM deposit SPI",
+      "description": "Deposits go to the RVM deposit SPI. Its settings are under Hii Connect – Deposit – SPI.",
+      "properties": {
+        "depositConnector": {
+          "const": "RVM_DEPOSIT_SPI"
+        }
+      },
+      "required": [
+        "depositConnector"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

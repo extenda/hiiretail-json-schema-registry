@@ -1,49 +1,64 @@
 {
   "$id": "loy.external-api.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Unified SPI connector",
-  "description": "How Hii Retail connects to your loyalty API through the Unified SPI connector. Used when loyalty routing is set to Unified SPI.",
+  "title": "Loyalty SPI",
+  "description": "How Hii Retail connects to your loyalty API. Used when loyalty routing is set to Loyalty SPI.",
+  "properties": {
+    "baseUrl": {
+      "title": "Base URL",
+      "description": "Address of the API, for example https://api.example.com.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://\\S*[^\\s/]$",
+      "x-urlPaths": [
+        "/v1/members:get-one",
+        "/v2/customers:get-one",
+        "/v2/customers",
+        "/v1/transactions",
+        "/v2/customers/{memberId}/balanceAccounts/{balanceAccountId}/redemptions",
+        "/v2/customers/{memberId}/balanceAccounts/{balanceAccountId}/redemptions/{referenceNumber}/reversal"
+      ]
+    }
+  },
+  "required": [
+    "baseUrl"
+  ],
   "oneOf": [
     {
+      "$ref": "#/$defs/NoAuthConnection"
+    },
+    {
+      "$ref": "#/$defs/BasicConnection"
+    },
+    {
+      "$ref": "#/$defs/OAuth2Connection"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "NoAuthConnection": {
       "title": "No authentication",
       "description": "Hii Retail calls your API without credentials.",
       "type": "object",
       "properties": {
-        "baseUrl": {
-          "title": "Base URL",
-          "description": "Address of your loyalty API, for example https://loyalty.example.com/api.",
-          "type": "string",
-          "format": "uri"
-        },
-        "timeout": {
-          "title": "Timeout (ms)",
-          "description": "How long Hii Retail waits for your API to answer, in milliseconds.",
-          "type": "number",
-          "minimum": 0
-        },
-        "authenticationType": { "const": "none" }
+        "authenticationType": {
+          "const": "none",
+          "x-hidden": true
+        }
       },
-      "required": ["baseUrl", "timeout", "authenticationType"],
-      "additionalProperties": false
+      "required": [
+        "authenticationType"
+      ]
     },
-    {
+    "BasicConnection": {
       "title": "Basic authentication",
       "description": "Hii Retail calls your API with a username and password.",
       "type": "object",
       "properties": {
-        "baseUrl": {
-          "title": "Base URL",
-          "description": "Address of your loyalty API, for example https://loyalty.example.com/api.",
-          "type": "string",
-          "format": "uri"
+        "authenticationType": {
+          "const": "basic",
+          "x-hidden": true
         },
-        "timeout": {
-          "title": "Timeout (ms)",
-          "description": "How long Hii Retail waits for your API to answer, in milliseconds.",
-          "type": "number",
-          "minimum": 0
-        },
-        "authenticationType": { "const": "basic" },
         "authenticationConfig": {
           "title": "Authentication",
           "type": "object",
@@ -51,200 +66,94 @@
             "username": {
               "title": "Username",
               "description": "Username Hii Retail uses with your API.",
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[^\\s\\x00-\\x1F\\x7F](?:[^\\x00-\\x1F\\x7F]*[^\\s\\x00-\\x1F\\x7F])?$"
             },
             "password": {
               "title": "Password",
               "description": "Password Hii Retail uses with your API.",
               "type": "string",
-              "format": "password"
+              "format": "password",
+              "minLength": 12,
+              "maxLength": 256,
+              "pattern": "^[^\\s\\x00-\\x1F\\x7F](?:[^\\x00-\\x1F\\x7F]*[^\\s\\x00-\\x1F\\x7F])?$"
             }
           },
-          "required": ["username", "password"],
+          "required": [
+            "username",
+            "password"
+          ],
           "additionalProperties": false
         }
       },
       "required": [
-        "baseUrl",
-        "timeout",
         "authenticationType",
         "authenticationConfig"
-      ],
-      "additionalProperties": false
+      ]
     },
-    {
+    "OAuth2Connection": {
       "title": "OAuth 2.0",
       "description": "Hii Retail calls your API with an OAuth 2.0 token.",
       "type": "object",
       "properties": {
-        "baseUrl": {
-          "title": "Base URL",
-          "description": "Address of your loyalty API, for example https://loyalty.example.com/api.",
-          "type": "string",
-          "format": "uri"
+        "authenticationType": {
+          "const": "oauth2",
+          "x-hidden": true
         },
-        "timeout": {
-          "title": "Timeout (ms)",
-          "description": "How long Hii Retail waits for your API to answer, in milliseconds.",
-          "type": "number",
-          "minimum": 0
-        },
-        "authenticationType": { "const": "oauth2" },
         "authenticationConfig": {
-          "title": "Authentication",
-          "description": "How Hii Retail obtains the OAuth 2.0 token. Use a method your API supports.",
-          "oneOf": [
-            {
-              "title": "Client credentials",
-              "description": "Hii Retail requests a token with a client ID and client secret.",
-              "type": "object",
-              "properties": {
-                "tokenUrl": {
-                  "title": "Token URL",
-                  "description": "Address of your token endpoint.",
-                  "type": "string",
-                  "format": "uri"
-                },
-                "clientId": {
-                  "title": "Client ID",
-                  "description": "Client ID you issued to Hii Retail.",
-                  "type": "string"
-                },
-                "clientSecret": {
-                  "title": "Client secret",
-                  "description": "Client secret you issued to Hii Retail.",
-                  "type": "string",
-                  "format": "password"
-                },
-                "grantType": { "const": "client_credentials" },
-                "scope": {
-                  "title": "Scope",
-                  "description": "Optional. Permissions to request, separated by spaces.",
-                  "type": "string"
-                },
-                "authTimeout": {
-                  "title": "Token timeout (ms)",
-                  "description": "Optional. How long Hii Retail waits for a token, in milliseconds.",
-                  "type": "number",
-                  "minimum": 0
-                }
-              },
-              "required": ["tokenUrl", "clientId", "clientSecret", "grantType"],
-              "additionalProperties": false
+          "title": "Client credentials",
+          "description": "Hii Retail requests a token with a client ID and client secret.",
+          "type": "object",
+          "properties": {
+            "tokenUrl": {
+              "title": "Token URL",
+              "description": "Address of your token endpoint.",
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://\\S+$"
             },
-            {
-              "title": "Access token",
-              "description": "Hii Retail uses a fixed access token that you issue.",
-              "type": "object",
-              "properties": {
-                "tokenUrl": {
-                  "title": "Token URL",
-                  "description": "Address of your token endpoint.",
-                  "type": "string",
-                  "format": "uri"
-                },
-                "clientId": {
-                  "title": "Client ID",
-                  "description": "Client ID you issued to Hii Retail.",
-                  "type": "string"
-                },
-                "accessToken": {
-                  "title": "Access token",
-                  "description": "Access token you issued to Hii Retail.",
-                  "type": "string",
-                  "format": "password"
-                },
-                "tokenType": {
-                  "title": "Token type",
-                  "description": "Type of the access token, usually Bearer.",
-                  "type": "string"
-                },
-                "grantType": { "const": "implicit" },
-                "scope": {
-                  "title": "Scope",
-                  "description": "Optional. Permissions to request, separated by spaces.",
-                  "type": "string"
-                },
-                "authTimeout": {
-                  "title": "Token timeout (ms)",
-                  "description": "Optional. How long Hii Retail waits for a token, in milliseconds.",
-                  "type": "number",
-                  "minimum": 0
-                }
-              },
-              "required": [
-                "tokenUrl",
-                "clientId",
-                "accessToken",
-                "tokenType",
-                "grantType"
-              ],
-              "additionalProperties": false
+            "clientId": {
+              "title": "Client ID",
+              "description": "Client ID you issued to Hii Retail.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[\\x21-\\x7E]+$"
             },
-            {
-              "title": "Username and password",
-              "description": "Hii Retail requests a token with a client ID and a user's credentials.",
-              "type": "object",
-              "properties": {
-                "tokenUrl": {
-                  "title": "Token URL",
-                  "description": "Address of your token endpoint.",
-                  "type": "string",
-                  "format": "uri"
-                },
-                "clientId": {
-                  "title": "Client ID",
-                  "description": "Client ID you issued to Hii Retail.",
-                  "type": "string"
-                },
-                "userName": {
-                  "title": "Username",
-                  "description": "Username Hii Retail uses to request tokens.",
-                  "type": "string"
-                },
-                "password": {
-                  "title": "Password",
-                  "description": "Password Hii Retail uses with your API.",
-                  "type": "string",
-                  "format": "password"
-                },
-                "grantType": { "const": "password" },
-                "scope": {
-                  "title": "Scope",
-                  "description": "Optional. Permissions to request, separated by spaces.",
-                  "type": "string"
-                },
-                "authTimeout": {
-                  "title": "Token timeout (ms)",
-                  "description": "Optional. How long Hii Retail waits for a token, in milliseconds.",
-                  "type": "number",
-                  "minimum": 0
-                }
-              },
-              "required": [
-                "tokenUrl",
-                "clientId",
-                "userName",
-                "password",
-                "grantType"
-              ],
-              "additionalProperties": false
+            "clientSecret": {
+              "title": "Client secret",
+              "description": "Client secret you issued to Hii Retail.",
+              "type": "string",
+              "format": "password",
+              "minLength": 16,
+              "maxLength": 512,
+              "pattern": "^[\\x21-\\x7E](?:[\\x20-\\x7E]*[\\x21-\\x7E])?$"
+            },
+            "grantType": {
+              "const": "client_credentials",
+              "x-hidden": true
+            },
+            "scope": {
+              "title": "Scope",
+              "description": "Optional. Permissions to request, separated by spaces.",
+              "type": "string"
             }
-          ]
+          },
+          "required": [
+            "tokenUrl",
+            "clientId",
+            "clientSecret",
+            "grantType"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
-        "baseUrl",
-        "timeout",
         "authenticationType",
         "authenticationConfig"
-      ],
-      "additionalProperties": false
-    },
-    {
-      "title": "Not configured",
-      "description": "No Unified SPI connection is set for this target.",
-      "type": "null"
+      ]
     }
-  ]
+  }
 }
