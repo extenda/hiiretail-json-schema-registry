@@ -2,60 +2,66 @@
   "$id": "loy.voyado-api.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Voyado connector",
-  "description": "Connection to Voyado through the Voyado connector. Used when loyalty routing is set to Voyado.",
-  "oneOf": [
-    {
-      "title": "Voyado API",
-      "description": "Loyalty requests are sent to the Voyado API with an API key.",
+  "description": "How Hii Retail connects to Voyado. Used when loyalty routing is set to Voyado connector.",
+  "type": [
+    "object",
+    "null"
+  ],
+  "properties": {
+    "baseUrl": {
+      "title": "Base URL",
+      "description": "Address of the API, for example https://api.example.com.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://\\S*[^\\s/]$"
+    },
+    "timeout": {
+      "title": "Timeout (ms)",
+      "description": "Not used. Kept so values saved before it was removed stay valid.",
+      "type": "number",
+      "minimum": 0,
+      "deprecated": true
+    },
+    "authenticationType": {
+      "const": "apiKey",
+      "x-hidden": true
+    },
+    "authenticationConfig": {
+      "title": "Authentication",
       "type": "object",
       "properties": {
-        "baseUrl": {
-          "title": "Base URL",
-          "description": "Address of your Voyado API, for example https://yourcompany.voyado.com/api.",
+        "headerName": {
+          "const": "apiKey",
+          "x-hidden": true
+        },
+        "key": {
+          "title": "API key",
+          "description": "API key created for this integration.",
           "type": "string",
-          "format": "uri"
-        },
-        "timeout": {
-          "title": "Timeout (ms)",
-          "description": "How long to wait for Voyado to answer, in milliseconds.",
-          "type": "number",
-          "minimum": 0
-        },
-        "enabledBalancePoints": {
-          "title": "Show balance points",
-          "description": "Fetch the member's points balance from Voyado.",
-          "type": "boolean"
-        },
-        "authenticationType": { "const": "apiKey", "x-hidden": true },
-        "authenticationConfig": {
-          "title": "Authentication",
-          "type": "object",
-          "properties": {
-            "headerName": { "const": "apiKey", "x-hidden": true },
-            "key": {
-              "title": "API key",
-              "description": "API key created in Voyado for this integration.",
-              "type": "string",
-              "format": "password"
-            }
-          },
-          "required": ["headerName", "key"],
-          "additionalProperties": false
+          "format": "password",
+          "minLength": 16,
+          "maxLength": 512,
+          "pattern": "^\\S+$"
         }
       },
       "required": [
-        "baseUrl",
-        "timeout",
-        "authenticationType",
-        "authenticationConfig",
-        "enabledBalancePoints"
+        "headerName",
+        "key"
       ],
       "additionalProperties": false
     },
-    {
-      "title": "Not configured",
-      "description": "No Voyado connection is set for this target.",
-      "type": "null"
+    "enabledBalancePoints": {
+      "title": "Auto retrieve points",
+      "description": "Fetch the member's points balance from Voyado. Off by default.",
+      "type": "boolean",
+      "default": false
     }
-  ]
+  },
+  "required": [
+    "baseUrl",
+    "authenticationType",
+    "authenticationConfig",
+    "enabledBalancePoints"
+  ],
+  "additionalProperties": false
 }

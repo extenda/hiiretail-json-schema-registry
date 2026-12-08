@@ -1,0 +1,159 @@
+{
+  "$id": "eva.voucher-api.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Voucher SPI",
+  "description": "How Hii Retail connects to your voucher API. Changes apply within 5 minutes.",
+  "properties": {
+    "baseUrl": {
+      "title": "Base URL",
+      "description": "Address of the API, for example https://api.example.com.",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://\\S*[^\\s/]$",
+      "x-urlPaths": [
+        "/v2/voucher"
+      ]
+    }
+  },
+  "required": [
+    "baseUrl"
+  ],
+  "oneOf": [
+    {
+      "$ref": "#/$defs/NoAuthConnection"
+    },
+    {
+      "$ref": "#/$defs/BasicConnection"
+    },
+    {
+      "$ref": "#/$defs/OAuth2Connection"
+    },
+    {
+      "title": "Not configured",
+      "description": "No voucher SPI connection is set for this target.",
+      "type": "null"
+    }
+  ],
+  "unevaluatedProperties": false,
+  "$defs": {
+    "NoAuthConnection": {
+      "title": "No authentication",
+      "description": "Hii Retail calls your API without credentials.",
+      "type": "object",
+      "properties": {
+        "authenticationType": {
+          "const": "none",
+          "x-hidden": true
+        }
+      },
+      "required": [
+        "authenticationType"
+      ]
+    },
+    "BasicConnection": {
+      "title": "Basic authentication",
+      "description": "Hii Retail calls your API with a username and password.",
+      "type": "object",
+      "properties": {
+        "authenticationType": {
+          "const": "basic",
+          "x-hidden": true
+        },
+        "authenticationConfig": {
+          "title": "Authentication",
+          "type": "object",
+          "properties": {
+            "username": {
+              "title": "Username",
+              "description": "Username Hii Retail uses with your API.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[^\\s\\x00-\\x1F\\x7F](?:[^\\x00-\\x1F\\x7F]*[^\\s\\x00-\\x1F\\x7F])?$"
+            },
+            "password": {
+              "title": "Password",
+              "description": "Password Hii Retail uses with your API.",
+              "type": "string",
+              "format": "password",
+              "minLength": 12,
+              "maxLength": 256,
+              "pattern": "^[^\\s\\x00-\\x1F\\x7F](?:[^\\x00-\\x1F\\x7F]*[^\\s\\x00-\\x1F\\x7F])?$"
+            }
+          },
+          "required": [
+            "username",
+            "password"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "authenticationType",
+        "authenticationConfig"
+      ]
+    },
+    "OAuth2Connection": {
+      "title": "OAuth 2.0",
+      "description": "Hii Retail calls your API with an OAuth 2.0 token.",
+      "type": "object",
+      "properties": {
+        "authenticationType": {
+          "const": "oauth2",
+          "x-hidden": true
+        },
+        "authenticationConfig": {
+          "title": "Client credentials",
+          "description": "Hii Retail requests a token with a client ID and client secret.",
+          "type": "object",
+          "properties": {
+            "tokenUrl": {
+              "title": "Token URL",
+              "description": "Address of your token endpoint.",
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://\\S+$"
+            },
+            "clientId": {
+              "title": "Client ID",
+              "description": "Client ID you issued to Hii Retail.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[\\x21-\\x7E]+$"
+            },
+            "clientSecret": {
+              "title": "Client secret",
+              "description": "Client secret you issued to Hii Retail.",
+              "type": "string",
+              "format": "password",
+              "minLength": 16,
+              "maxLength": 512,
+              "pattern": "^[\\x21-\\x7E](?:[\\x20-\\x7E]*[\\x21-\\x7E])?$"
+            },
+            "grantType": {
+              "const": "client_credentials",
+              "x-hidden": true
+            },
+            "scope": {
+              "title": "Scope",
+              "description": "Optional. Permissions to request, separated by spaces.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tokenUrl",
+            "clientId",
+            "clientSecret",
+            "grantType"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "authenticationType",
+        "authenticationConfig"
+      ]
+    }
+  }
+}

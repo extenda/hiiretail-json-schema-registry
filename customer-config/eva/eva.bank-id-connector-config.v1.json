@@ -1,49 +1,107 @@
 {
   "$id": "eva.bank-id-connector-config.v1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "BankId Connector Configuration",
-  "description": "Configuration for BankId Connector. This schema defines the necessary properties for configuring the connection to BankId services, including environment selection and authentication details.",
-  "type": "object",
-  "properties": {
-    "environment": {
-      "description": "Select which BankId environment to send requests to. Use 'SANDBOX' for testing with BankId's test environment. Use 'PRODUCTION' for live transactions requiring your own certificate, key and passphrase",
-      "type": "string",
-      "enum": ["SANDBOX", "PRODUCTION"]
-    },
-    "authenticationConfig": {
+  "title": "BankID connection",
+  "description": "How Hii Retail connects to BankID to verify age and identify customers. Set per tenant. Changes apply within 5 minutes.",
+  "oneOf": [
+    {
+      "title": "Sandbox",
+      "description": "Requests go to the BankID test environment. Use your own test certificate, or leave the certificate empty to use the BankID public test certificate.",
       "type": "object",
       "properties": {
-        "certificate": {
-          "description": "Upload (or paste the contents of) the certificate file received from your bank to authenticate requests to BankID.",
-          "type": "string"
+        "environment": {
+          "const": "SANDBOX",
+          "x-hidden": true
         },
-        "privateKey": {
-          "description": "Upload (or paste the contents of) the private key file received from your bank to authenticate requests to BankID.",
-          "type": "string"
-        },
-        "passphrase": {
-          "type": "string",
-          "description": "Enter or paste your passphrase for the private key",
-          "format": "password"
+        "authenticationConfig": {
+          "title": "Test certificate",
+          "description": "Optional. Your own BankID test certificate.",
+          "type": "object",
+          "properties": {
+            "certificate": {
+              "title": "Certificate",
+              "description": "Certificate in PEM format: upload the .pem file. To get it from the .p12 file: openssl pkcs12 -in bankid.p12 -clcerts -nokeys -out certificate.pem (add -legacy with OpenSSL 3 if the file does not open).",
+              "type": "string",
+              "contentMediaType": "application/x-pem-file",
+              "x-fileExtensions": [".pem", ".crt", ".cer"]
+            },
+            "privateKey": {
+              "title": "Private key",
+              "description": "Private key in PEM format: upload the .pem file. To get it from the .p12 file: openssl pkcs12 -in bankid.p12 -nocerts -out private-key.pem (add -legacy with OpenSSL 3 if the file does not open).",
+              "type": "string",
+              "format": "password",
+              "contentMediaType": "application/x-pem-file",
+              "x-fileExtensions": [".pem", ".key"]
+            },
+            "passphrase": {
+              "title": "Passphrase",
+              "description": "Passphrase of the private key, the one you chose when extracting it from the .p12 file.",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "additionalProperties": false
         }
       },
+      "required": [
+        "environment"
+      ],
       "additionalProperties": false
-    }
-  },
-  "required": ["environment"],
-  "additionalProperties": false,
-  "if": {
-    "properties": {
-      "environment": { "const": "PRODUCTION" }
     },
-    "required": ["environment"]
-  },
-  "then": {
-    "required": ["authenticationConfig"],
-    "properties": {
-      "authenticationConfig": {
-        "required": ["certificate", "privateKey", "passphrase"]
-      }
+    {
+      "title": "Production",
+      "description": "Requests go to the BankID production environment with the certificate your bank issued to you.",
+      "type": "object",
+      "properties": {
+        "environment": {
+          "const": "PRODUCTION",
+          "x-hidden": true
+        },
+        "authenticationConfig": {
+          "title": "Certificate",
+          "description": "The BankID certificate your bank issued to you.",
+          "type": "object",
+          "properties": {
+            "certificate": {
+              "title": "Certificate",
+              "description": "Certificate in PEM format: upload the .pem file. To get it from the .p12 file: openssl pkcs12 -in bankid.p12 -clcerts -nokeys -out certificate.pem (add -legacy with OpenSSL 3 if the file does not open).",
+              "type": "string",
+              "contentMediaType": "application/x-pem-file",
+              "x-fileExtensions": [".pem", ".crt", ".cer"]
+            },
+            "privateKey": {
+              "title": "Private key",
+              "description": "Private key in PEM format: upload the .pem file. To get it from the .p12 file: openssl pkcs12 -in bankid.p12 -nocerts -out private-key.pem (add -legacy with OpenSSL 3 if the file does not open).",
+              "type": "string",
+              "format": "password",
+              "contentMediaType": "application/x-pem-file",
+              "x-fileExtensions": [".pem", ".key"]
+            },
+            "passphrase": {
+              "title": "Passphrase",
+              "description": "Passphrase of the private key, the one you chose when extracting it from the .p12 file.",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "required": [
+            "certificate",
+            "privateKey",
+            "passphrase"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "environment",
+        "authenticationConfig"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "Not configured",
+      "description": "No BankID connection is set for this target.",
+      "type": "null"
     }
-  }
+  ]
 }
