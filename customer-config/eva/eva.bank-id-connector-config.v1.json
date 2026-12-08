@@ -97,6 +97,11 @@
         "authenticationConfig"
       ],
       "additionalProperties": false
+    },
+    {
+      "title": "Not configured",
+      "description": "No BankID connection is set for this target.",
+      "type": "null"
     }
   ]
 }

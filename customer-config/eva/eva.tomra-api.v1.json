@@ -3,7 +3,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Tomra",
   "description": "Which deposit barcodes Tomra handles and, optionally, your own Tomra account. Used when deposit routing is set to Tomra. Changes apply within 5 minutes.",
-  "type": "object",
   "properties": {
     "refundValues": {
       "$ref": "#/$defs/DepositRefundValues",
@@ -23,6 +22,11 @@
       "$ref": "#/$defs/NoAuthConnection",
       "title": "Extenda's Tomra account",
       "description": "Deposits use Extenda's Tomra account."
+    },
+    {
+      "title": "Not configured",
+      "description": "No Tomra account is set for this target.",
+      "type": "null"
     }
   ],
   "unevaluatedProperties": false,

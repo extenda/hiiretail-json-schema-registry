@@ -27,6 +27,11 @@
     },
     {
       "$ref": "#/$defs/OAuth2Connection"
+    },
+    {
+      "title": "Not configured",
+      "description": "No voucher SPI connection is set for this target.",
+      "type": "null"
     }
   ],
   "unevaluatedProperties": false,

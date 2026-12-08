@@ -3,7 +3,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Voyado connector",
   "description": "How Hii Retail connects to Voyado. Used when loyalty routing is set to Voyado connector.",
-  "type": "object",
+  "type": [
+    "object",
+    "null"
+  ],
   "properties": {
     "baseUrl": {
       "title": "Base URL",

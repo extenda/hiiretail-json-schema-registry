@@ -3,7 +3,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "RVM deposit SPI",
   "description": "How Hii Retail connects to your deposit API, and which deposit barcodes it accepts. Used when deposit routing is set to RVM deposit SPI. Changes apply within 5 minutes.",
-  "type": "object",
   "properties": {
     "baseUrl": {
       "title": "Base URL",
@@ -34,6 +33,11 @@
     },
     {
       "$ref": "#/$defs/OAuth2Connection"
+    },
+    {
+      "title": "Not configured",
+      "description": "No RVM deposit SPI connection is set for this target.",
+      "type": "null"
     }
   ],
   "unevaluatedProperties": false,
