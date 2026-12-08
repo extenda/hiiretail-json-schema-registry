@@ -1,0 +1,148 @@
+{
+  "$id": "svi.tms-config.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TMS Connector Configuration",
+  "description": "Store settings and transport provider credentials used by the TMS Connector to price, book and print transports for a tenant or business unit.",
+  "$comment": "Set per tenant, overridden per business unit (max depth business-units/*). tms-ccc-importer writes the settings into tms_config, one row per business unit (a tenant value is copied into every business unit). Properties marked x-secret are stored by CCC as tokens (ccc-secret:v1:<uuid>); tms-ccc-importer resolves each new token once and stores the value KMS-encrypted in provider_credentials (ADR 0017, amended 2026-12-02). Package defaults are added in a later version of this kind together with their table columns. nShift base URLs are not configurable here. The nShift language is the locale's language subtag (nb maps to no); the configuration portal fills the currency list from the tenant's cur.currencies.v1. errorMessage requires ajv-errors. On-screen labels and help texts are set in the UI schema.",
+  "type": "object",
+  "required": [
+    "provider"
+  ],
+  "properties": {
+    "provider": {
+      "type": "string",
+      "title": "Transport provider",
+      "description": "The provider that prices, books and prints shipments for this store.",
+      "enum": [
+        "NSHIFT"
+      ],
+      "default": "NSHIFT",
+      "errorMessage": {
+        "enum": "Select a value from the list."
+      }
+    },
+    "currency": {
+      "type": "string",
+      "title": "Currency",
+      "description": "ISO 4217 code of the currency used for delivery prices, for example SEK.",
+      "pattern": "^[A-Z]{3}$",
+      "examples": [
+        "SEK"
+      ],
+      "errorMessage": {
+        "pattern": "Use a three-letter currency code in upper case, for example SEK."
+      }
+    },
+    "locale": {
+      "type": "string",
+      "title": "Locale",
+      "description": "Language and country used for delivery option texts. The language is taken from it; nShift supports only the languages in the list.",
+      "enum": [
+        "en-GB",
+        "en-US",
+        "sv-SE",
+        "sv-FI",
+        "da-DK",
+        "nb-NO",
+        "nn-NO",
+        "fi-FI",
+        "de-DE",
+        "de-AT",
+        "fr-FR",
+        "fr-BE",
+        "ru-RU",
+        "es-ES",
+        "pl-PL",
+        "cs-CZ",
+        "et-EE",
+        "nl-NL",
+        "nl-BE",
+        "it-IT",
+        "lv-LV",
+        "bg-BG",
+        "pt-PT",
+        "hu-HU",
+        "sk-SK",
+        "el-GR",
+        "tr-TR",
+        "ro-RO"
+      ],
+      "examples": [
+        "sv-SE"
+      ],
+      "errorMessage": {
+        "enum": "Select a locale from the list."
+      }
+    },
+    "nshift": {
+      "type": "object",
+      "title": "nShift",
+      "description": "nShift account used when the provider is NSHIFT.",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "title": "Checkout client ID",
+          "description": "The nShift Checkout client ID.",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^\\S+$",
+          "errorMessage": {
+            "minLength": "This value is required.",
+            "maxLength": "Keep it to 200 characters or fewer.",
+            "pattern": "Remove the spaces. An ID has no spaces."
+          }
+        },
+        "clientSecret": {
+          "type": "string",
+          "title": "Checkout client secret",
+          "x-secret": true
+        },
+        "checkoutConnectionId": {
+          "type": "string",
+          "title": "Checkout connection ID",
+          "description": "The nShift Checkout connection ID.",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^\\S+$",
+          "errorMessage": {
+            "minLength": "This value is required.",
+            "maxLength": "Keep it to 200 characters or fewer.",
+            "pattern": "Remove the spaces. An ID has no spaces."
+          }
+        },
+        "deliveryApiKey": {
+          "type": "string",
+          "title": "Delivery API key",
+          "x-secret": true
+        },
+        "deliveryApiSecret": {
+          "type": "string",
+          "title": "Delivery API secret",
+          "x-secret": true
+        }
+      },
+      "additionalProperties": false,
+      "errorMessage": {
+        "additionalProperties": "Unknown setting. Only the nShift settings defined in this schema are allowed."
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "provider": "NSHIFT",
+      "currency": "SEK",
+      "locale": "sv-SE",
+      "nshift": {
+        "clientId": "example-client-id",
+        "checkoutConnectionId": "example-connection-id"
+      }
+    }
+  ],
+  "errorMessage": {
+    "required": {
+      "provider": "Select a transport provider."
+    },
+    "additionalProperties": "Unknown setting. Only the settings defined in this schema are allowed."
+  }
+}
