@@ -29,15 +29,17 @@
               "title": "Private key",
               "description": "Private key in PEM format: upload the .pem file. To get it from the .p12 file: openssl pkcs12 -in bankid.p12 -nocerts -out private-key.pem (add -legacy with OpenSSL 3 if the file does not open).",
               "type": "string",
-              "format": "password",
               "contentMediaType": "application/x-pem-file",
-              "x-fileExtensions": [".pem", ".key"]
+              "x-fileExtensions": [".pem", ".key"],
+              "writeOnly": true,
+              "x-secret": true
             },
             "passphrase": {
               "title": "Passphrase",
               "description": "Passphrase of the private key, the one you chose when extracting it from the .p12 file.",
               "type": "string",
-              "format": "password"
+              "writeOnly": true,
+              "x-secret": true
             }
           },
           "additionalProperties": false
@@ -73,15 +75,17 @@
               "title": "Private key",
               "description": "Private key in PEM format: upload the .pem file. To get it from the .p12 file: openssl pkcs12 -in bankid.p12 -nocerts -out private-key.pem (add -legacy with OpenSSL 3 if the file does not open).",
               "type": "string",
-              "format": "password",
               "contentMediaType": "application/x-pem-file",
-              "x-fileExtensions": [".pem", ".key"]
+              "x-fileExtensions": [".pem", ".key"],
+              "writeOnly": true,
+              "x-secret": true
             },
             "passphrase": {
               "title": "Passphrase",
               "description": "Passphrase of the private key, the one you chose when extracting it from the .p12 file.",
               "type": "string",
-              "format": "password"
+              "writeOnly": true,
+              "x-secret": true
             }
           },
           "required": [

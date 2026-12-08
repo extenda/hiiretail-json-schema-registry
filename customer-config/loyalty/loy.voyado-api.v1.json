@@ -38,10 +38,8 @@
           "title": "API key",
           "description": "API key created for this integration.",
           "type": "string",
-          "format": "password",
-          "minLength": 16,
-          "maxLength": 512,
-          "pattern": "^\\S+$"
+          "writeOnly": true,
+          "x-secret": true
         }
       },
       "required": [

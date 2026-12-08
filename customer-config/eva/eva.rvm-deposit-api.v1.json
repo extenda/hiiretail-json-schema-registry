@@ -81,10 +81,8 @@
               "title": "Password",
               "description": "Password Hii Retail uses with your API.",
               "type": "string",
-              "format": "password",
-              "minLength": 12,
-              "maxLength": 256,
-              "pattern": "^[^\\s\\x00-\\x1F\\x7F](?:[^\\x00-\\x1F\\x7F]*[^\\s\\x00-\\x1F\\x7F])?$"
+              "writeOnly": true,
+              "x-secret": true
             }
           },
           "required": [
@@ -132,10 +130,8 @@
               "title": "Client secret",
               "description": "Client secret you issued to Hii Retail.",
               "type": "string",
-              "format": "password",
-              "minLength": 16,
-              "maxLength": 512,
-              "pattern": "^[\\x21-\\x7E](?:[\\x20-\\x7E]*[\\x21-\\x7E])?$"
+              "writeOnly": true,
+              "x-secret": true
             },
             "grantType": {
               "const": "client_credentials",
