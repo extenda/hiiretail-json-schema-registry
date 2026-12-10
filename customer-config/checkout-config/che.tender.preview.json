@@ -2247,107 +2247,115 @@
       }
     },
     {
-      "$comment": "Every list needs a default cash tender: the tills pay change and round cash with it, and refuse to complete a payment without it. An enabled cash tender with a cash drawer, not set to No and without No Split Payment can be it; the default tender rules make the choice unambiguous.",
-      "contains": {
-        "allOf": [
-          {
-            "type": "object",
-            "required": [
-              "type"
-            ],
-            "properties": {
-              "type": {
+      "$comment": "Every list needs a default cash tender: the tills pay change and round cash with it, and refuse to complete a payment without it. An enabled cash tender with a cash drawer, not set to No and without No Split Payment can be it; the default tender rules make the choice unambiguous. The empty list is the kind's default value, read for every tenant that has saved no list, so it stays valid.",
+      "anyOf": [
+        {
+          "type": "array",
+          "maxItems": 0
+        },
+        {
+          "contains": {
+            "allOf": [
+              {
                 "type": "object",
                 "required": [
-                  "kind"
+                  "type"
                 ],
                 "properties": {
-                  "kind": {
-                    "const": "cash"
-                  }
-                }
-              }
-            }
-          },
-          {
-            "not": {
-              "type": "object",
-              "required": [
-                "disabled"
-              ],
-              "properties": {
-                "disabled": {
-                  "const": true
-                }
-              }
-            }
-          },
-          {
-            "not": {
-              "type": "object",
-              "required": [
-                "type"
-              ],
-              "properties": {
-                "type": {
-                  "type": "object",
-                  "required": [
-                    "hardware"
-                  ],
-                  "properties": {
-                    "hardware": {
-                      "const": "CASH_CHANGER_MACHINE"
+                  "type": {
+                    "type": "object",
+                    "required": [
+                      "kind"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "cash"
+                      }
                     }
                   }
                 }
-              }
-            }
-          },
-          {
-            "not": {
-              "type": "object",
-              "required": [
-                "behavior"
-              ],
-              "properties": {
-                "behavior": {
+              },
+              {
+                "not": {
                   "type": "object",
                   "required": [
-                    "defaultTender"
+                    "disabled"
                   ],
                   "properties": {
-                    "defaultTender": {
-                      "const": "NO"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          {
-            "not": {
-              "type": "object",
-              "required": [
-                "behavior"
-              ],
-              "properties": {
-                "behavior": {
-                  "type": "object",
-                  "required": [
-                    "exclusive"
-                  ],
-                  "properties": {
-                    "exclusive": {
+                    "disabled": {
                       "const": true
                     }
                   }
                 }
+              },
+              {
+                "not": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "object",
+                      "required": [
+                        "hardware"
+                      ],
+                      "properties": {
+                        "hardware": {
+                          "const": "CASH_CHANGER_MACHINE"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "type": "object",
+                  "required": [
+                    "behavior"
+                  ],
+                  "properties": {
+                    "behavior": {
+                      "type": "object",
+                      "required": [
+                        "defaultTender"
+                      ],
+                      "properties": {
+                        "defaultTender": {
+                          "const": "NO"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "type": "object",
+                  "required": [
+                    "behavior"
+                  ],
+                  "properties": {
+                    "behavior": {
+                      "type": "object",
+                      "required": [
+                        "exclusive"
+                      ],
+                      "properties": {
+                        "exclusive": {
+                          "const": true
+                        }
+                      }
+                    }
+                  }
+                }
               }
-            }
-          }
-        ]
-      },
-      "minContains": 1
+            ]
+          },
+          "minContains": 1
+        }
+      ]
     }
   ],
   "$defs": {

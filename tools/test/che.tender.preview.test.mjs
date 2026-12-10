@@ -405,6 +405,9 @@ describe('che.tender.preview default cash tender', () => {
   const voucher = ofKind('voucher', 'S048', { behavior: { cashDrawer: 'KEEP_CLOSED' } });
   const card = ofKind('creditDebit', 'S137');
 
+  test('the empty list, the default value of the kind, is accepted', () => {
+    assert.deepEqual(errorPaths([]), []);
+  });
   test('a list with only a voucher is refused', () => {
     assert.ok(refusedOnTheList([voucher]));
   });
