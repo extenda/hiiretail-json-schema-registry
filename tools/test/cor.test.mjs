@@ -73,3 +73,54 @@ describe('cor.public.event.store-fulfillments-updates.v2', () => {
     );
   });
 });
+
+const { id: customerOrderUpdatesId, ...customerOrderUpdatesBody } = schemaAt(
+  'external-events/cor/cor.public.event.customer-order-updates.v2.json',
+);
+const customerOrderUpdates = {
+  $id: customerOrderUpdatesId,
+  ...customerOrderUpdatesBody,
+};
+
+describe('cor.public.event.customer-order-updates.v2', () => {
+  const validate = compile(customerOrderUpdates);
+
+  const message = (extra = {}) => ({
+    customerOrder: {
+      customerOrderId: 'co-1',
+      status: { status: 'IN_PROGRESS', changedDateTime: '2026-11-13T08:00:00.000Z' },
+      currencyId: 'SEK',
+      items: [],
+      fulfillments: [],
+      ...extra,
+    },
+  });
+
+  test('an order with createdDateTime validates', () => {
+    assert.equal(
+      validate(message({ createdDateTime: '2026-11-12T09:15:30.123Z' })),
+      true,
+      JSON.stringify(validate.errors),
+    );
+  });
+
+  // Messages published before the producer emits the field carry no key.
+  test('an order without createdDateTime validates', () => {
+    assert.equal(validate(message()), true, JSON.stringify(validate.errors));
+  });
+
+  // additionalProperties: false rejects any unknown key, so rejection alone
+  // proves nothing: the error must be a format error on createdDateTime itself.
+  test('a createdDateTime that is not a date-time is rejected on the property', () => {
+    assert.equal(validate(message({ createdDateTime: '12 Nov 2026' })), false);
+    assert.ok(
+      validate.errors.some(
+        (e) =>
+          e.keyword === 'format' &&
+          e.instancePath.endsWith('/createdDateTime') &&
+          e.params.format === 'date-time',
+      ),
+      JSON.stringify(validate.errors),
+    );
+  });
+});

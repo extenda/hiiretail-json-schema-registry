@@ -443,6 +443,11 @@
           "items": { "$ref": "#/$defs/ExternalId" }
         },
         "status": { "$ref": "#/$defs/OrderStatus" },
+        "createdDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the order was created, UTC."
+        },
         "currencyId": {
           "type": "string",
           "pattern": "^[A-Z]{3}$",
