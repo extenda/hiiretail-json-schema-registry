@@ -117,8 +117,9 @@ describe('che.tender.preview default tender rules', () => {
         }
       });
 
-      // A Yes that is disabled, or on another type, does not settle the default.
-      if (kind !== 'foreignCurrency') {
+      // Only cash needs an unambiguous default: it pays change. A Yes that is disabled, or on
+      // another type, does not settle it.
+      if (kind === 'cash') {
         test('two Automatic ones next to a disabled Yes are refused', () => {
           const disabledYes = candidate(kind, 'C', { defaultTender: 'YES' }, { disabled: true });
           assert.ok(refusedOnTheList(listOf(kind, candidate(kind, 'A'), candidate(kind, 'B'), disabledYes)));
@@ -131,21 +132,26 @@ describe('che.tender.preview default tender rules', () => {
         });
       }
 
-      // With several foreign currencies the till always asks the cashier, so
-      // none has to be Yes.
+      // Cash must name the tender that pays change. For every other type Store Data makes the
+      // tender whose ID sorts first the default, and with several foreign currencies the till
+      // always asks the cashier.
       test(
-        kind === 'foreignCurrency'
-          ? 'two Automatic ones are accepted'
-          : 'two Automatic ones are refused',
+        kind === 'cash' ? 'two Automatic ones are refused' : 'two Automatic ones are accepted',
         () => {
           const list = listOf(kind, candidate(kind, 'A'), candidate(kind, 'B'));
-          if (kind === 'foreignCurrency') {
-            assert.deepEqual(errorPaths(list), []);
-          } else {
+          if (kind === 'cash') {
             assert.ok(refusedOnTheList(list));
+          } else {
+            assert.deepEqual(errorPaths(list), []);
           }
         },
       );
+      if (kind !== 'cash') {
+        test('all set to No is accepted', () => {
+          const no = { defaultTender: 'NO' };
+          assert.deepEqual(errorPaths(listOf(kind, candidate(kind, 'A', no), candidate(kind, 'B', no))), []);
+        });
+      }
     });
   }
 
