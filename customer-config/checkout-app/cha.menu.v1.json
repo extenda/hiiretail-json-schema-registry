@@ -3324,7 +3324,7 @@
           }
         },
         {
-          "$comment": "Transaction menu: flat list of the actions receipt search can run on the selected receipt.",
+          "$comment": "Transaction menu: two items, then an optional item or group, for the actions receipt search can run on the selected receipt.",
           "if": {
             "required": [
               "type"
@@ -3338,30 +3338,25 @@
           "then": {
             "properties": {
               "content": {
-                "items": {
-                  "$ref": "#/$defs/MenuItem",
-                  "properties": {
-                    "action": {
-                      "required": [
-                        "category",
-                        "type"
-                      ],
-                      "properties": {
-                        "category": {
-                          "const": "SaleFunctions"
-                        },
-                        "type": {
-                          "enum": [
-                            "RefundPreviousOrder",
-                            "ComplaintPreviousOrder",
-                            "PrintCopy",
-                            "PrintGiftReceipt"
-                          ]
-                        }
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/MenuItem"
+                  },
+                  {
+                    "$ref": "#/$defs/MenuItem"
+                  },
+                  {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/MenuItem"
+                      },
+                      {
+                        "$ref": "#/$defs/MenuGroup"
                       }
-                    }
+                    ]
                   }
-                }
+                ],
+                "items": false
               }
             }
           }
