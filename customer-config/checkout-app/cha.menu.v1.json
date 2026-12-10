@@ -1,0 +1,3367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/extenda/hiiretail-json-schema-registry/master/customer-config/checkout-app/cha.menu.v1.json",
+  "title": "POS buttons and layout (preview)",
+  "description": "Checkout App POS menu layout. Defines menu trees per application type, mode and function",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "menuTrees"
+  ],
+  "properties": {
+    "menuTrees": {
+      "description": "Menu lists available to the Checkout App. Each list is a hierarchy of groups and items.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/MenuListType"
+      }
+    }
+  },
+  "$defs": {
+    "CheckoutEngineCommandDefinition": {
+      "title": "Command definition",
+      "description": "Defines a Checkout Engine command and the conditions that must be fulfilled for it to be available.",
+      "type": "object",
+      "required": [
+        "command"
+      ],
+      "properties": {
+        "command": {
+          "title": "Command name",
+          "description": "The Checkout Engine command name, for example SuspendOrderCommand.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z][A-Za-z0-9_.]*$",
+          "example": "SuspendOrderCommand"
+        },
+        "conditions": {
+          "title": "Conditions",
+          "description": "List of conditions that should be fulfilled at the client if the choice is selected. A good behaving client prevents selection of choices that doesn't fulfill the conditions.",
+          "example": [
+            {
+              "id": "HAS_TRANSACTION"
+            },
+            {
+              "id": "NO_TENDER"
+            }
+          ],
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/CheckoutEngineCondition"
+          }
+        }
+      }
+    },
+    "CheckoutEngineCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "title": "Checkout Engine condition id",
+          "description": "Undocumented values can be ignored by the client. There is no expectation on clients to handle conditions until they are described in the API.",
+          "oneOf": [
+            {
+              "const": "HAS_TRANSACTION",
+              "title": "Active transaction",
+              "description": "An active transaction must exist."
+            },
+            {
+              "const": "NO_TRANSACTION",
+              "title": "No active transaction",
+              "description": "A transaction should not be active. If a transaction already exists, the operation will fail if invoked."
+            },
+            {
+              "const": "INPUT_SELECTION",
+              "title": "Line selected",
+              "description": "The operation requires an entity to be selected and passed as input. The selected entity should be passed as a parameter. If set, this implies that the HAS_TRANSACTION condition is fulfilled."
+            },
+            {
+              "const": "HAS_LOYALTY",
+              "title": "Loyalty present",
+              "description": "The loyalty information should be present in the transaction. If loyalty is not present, the operation will fail if invoked."
+            },
+            {
+              "const": "NO_LOYALTY",
+              "title": "No loyalty",
+              "description": "No loyalty information should be present in the transaction. If loyalty is present, the operation will fail if invoked."
+            },
+            {
+              "const": "NO_TENDER",
+              "title": "No tender",
+              "description": "No tender (payment) information should be present in the transaction. If the transaction is partially paid, the operation will fail if invoked."
+            },
+            {
+              "const": "HAS_ITEMS",
+              "title": "Has items",
+              "description": "Active (non-voided) items should be present in the transaction. If no items present in the transaction, the operation will fail if invoked."
+            }
+          ]
+        }
+      }
+    },
+    "AppAction": {
+      "title": "Screen",
+      "description": "Opens a Checkout App screen.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "type"
+      ],
+      "properties": {
+        "category": {
+          "title": "Screen category",
+          "const": "Screen"
+        },
+        "type": {
+          "title": "Screen action",
+          "oneOf": [
+            {
+              "const": "ReturnFromReceipt",
+              "title": "Return from a receipt",
+              "description": "Opens receipt search so the cashier can find a past sale and start a return. Not available on unattended self-checkout. Opens the transactionSearch screen."
+            },
+            {
+              "const": "FindReceipt",
+              "title": "Find a receipt",
+              "description": "Opens receipt search so the cashier can look up a past sale. Not available on unattended self-checkout. Opens the transactionSearch screen."
+            },
+            {
+              "const": "B2bCustomer",
+              "title": "Business customer",
+              "description": "Opens business customer search to attach a B2B customer, project and agent to the sale. Not available on unattended self-checkout. Opens the b2bCustomer screen."
+            },
+            {
+              "const": "CustomerOrderSearch",
+              "title": "Find a customer order",
+              "description": "Opens customer order search so the cashier can find and retrieve an order. Not available on unattended self-checkout. Opens the customerOrderSearch screen."
+            },
+            {
+              "const": "FindItem",
+              "title": "Find an item",
+              "description": "Opens advanced item search. Choosing a result adds it to the receipt. Not available on Mobile POS or unattended self-checkout. Opens the itemSearch screen."
+            },
+            {
+              "const": "PluMenu",
+              "title": "PLU menu",
+              "description": "Opens the PLU button menu. Choosing a PLU adds it to the receipt. Opens the plu screen."
+            },
+            {
+              "const": "ExternalLinks",
+              "title": "Web links",
+              "description": "Opens the store's configured web links. Not available on unattended self-checkout. Opens the externalLinks screen."
+            },
+            {
+              "const": "RescanRetrieve",
+              "title": "Rescans",
+              "description": "Opens the list of rescans so the cashier can continue one. Desktop POS and attended self-checkout only. Opens the rescanRetrieve screen."
+            },
+            {
+              "const": "OpenScanner",
+              "title": "Camera scan",
+              "description": "Opens the camera scanner. Tablet only. Opens the scanner screen."
+            }
+          ]
+        }
+      }
+    },
+    "TenderAction": {
+      "title": "Tender",
+      "description": "Payment methods for the current sale.",
+      "type": "object",
+      "required": [
+        "category"
+      ],
+      "properties": {
+        "category": {
+          "title": "Tender category",
+          "const": "Tender"
+        }
+      },
+      "oneOf": [
+        {
+          "title": "Cash",
+          "description": "Accepts cash payment. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "Cash"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderCashCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Card",
+          "description": "Accepts card payment on the integrated payment terminal. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "Card"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderUnifiedPaymentCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Card, external terminal",
+          "description": "Records a card payment taken on a stand-alone terminal. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "CardExternalTerminal"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderStandAloneEftCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Card, local terminal",
+          "description": "Accepts card payment on the local unified payment terminal. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "CardLocalTerminal"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderLocalUnifiedPaymentCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Mobile payment",
+          "description": "Accepts a mobile wallet payment. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "MobilePayment"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderMobilePaymentCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Mobile payment, Vipps",
+          "description": "Accepts Vipps mobile payment. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "MobileVipps"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderMobilePaymentMOVCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Mobile payment, Svea",
+          "description": "Accepts Svea mobile payment. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "MobileSvea"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderMobilePaymentMOACommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Gift card",
+          "description": "Pays with an electronic gift card. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "GiftCard"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderElectronicGiftCardCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Gift certificate",
+          "description": "Pays with a gift certificate. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "GiftCertificate"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderGiftCertificateCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Voucher",
+          "description": "Pays with a voucher. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "Voucher"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderVoucherCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Coupon",
+          "description": "Pays with a coupon as tender, not as a promotion. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "Coupon"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderCouponCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Invoice to organisation",
+          "description": "Charges the sale to the organisation already on the receipt. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "OrganizationCharge"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderOrganizationChargeCommandCust",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Invoice to organisation (standard)",
+          "description": "Charges the sale to an organisation account using the store default type. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "OrganizationChargeStd"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderOrganizationChargeCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Invoice to organisation (external customer)",
+          "description": "Charges the sale to an external organisation customer on the receipt.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "OrganizationChargeExtCust"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderOrganizationChargeCommandExtCust"
+              }
+            }
+          }
+        },
+        {
+          "title": "Invoice to organisation (B2B)",
+          "description": "Charges the sale to the B2B customer on the receipt.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "OrganizationChargeB2b"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderOrganizationChargeCommandB2bCust"
+              }
+            }
+          }
+        },
+        {
+          "title": "Loyalty points",
+          "description": "Pays with loyalty points. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "LoyaltyRedemption"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderLoyaltyRedemptionCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Check",
+          "description": "Pays by check. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "Check"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderCheckCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "House account",
+          "description": "Charges the sale to a house account.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "HouseAccount"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderHouseAccountCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Card, EPS",
+          "description": "Accepts card payment through the classic EPS terminal.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "Eft"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderEftCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Card, EPS (select subtype)",
+          "description": "Accepts card payment through EPS after the cashier chooses the card type.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "EftSelect"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderEftSelectCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "E-gift card UGCP",
+          "description": "Pays with an electronic gift card (UGCP). An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "ElectronicGiftCardUgcp"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderElectronicGiftCardUGCPCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "E-gift card UGCV",
+          "description": "Pays with an electronic gift card (UGCV).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "ElectronicGiftCardUgcv"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderElectronicGiftCardUGCVCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Pseudo tender",
+          "description": "Registers a preconfigured pseudo tender, not a payment of the amount due. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "PseudoTender"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "PreSelectedPseudoTenderCommand1",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Bottle deposit",
+          "description": "Registers a bottle deposit return with a preset deposit item. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "BottleDeposit"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "PreSelectedRedeemBottleDepositCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Food stamp",
+          "description": "Pays with food stamps. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "FoodStamp"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderFoodStampCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Damaged bill",
+          "description": "Accepts cash as a damaged banknote. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "Tender"
+            },
+            "type": {
+              "const": "DamagedBill"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "DamagedBillTenderCashCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CustomCommandAction": {
+      "title": "Custom command",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "command"
+      ],
+      "properties": {
+        "category": {
+          "title": "Command category",
+          "const": "Command"
+        },
+        "command": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+            }
+          ]
+        }
+      }
+    },
+    "SaleFunctionsAction": {
+      "title": "Sale functions",
+      "description": "Sale, refund, price, customer, cash drawer and gift-card functions.",
+      "type": "object",
+      "required": [
+        "category"
+      ],
+      "properties": {
+        "category": {
+          "title": "Sale functions category",
+          "const": "SaleFunctions"
+        }
+      },
+      "oneOf": [
+        {
+          "title": "Suspend order",
+          "description": "Parks the current sale so it can be finished later. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "SuspendOrder"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "SuspendOrderCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  },
+                  {
+                    "id": "NO_TENDER"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Retrieve suspended order",
+          "description": "Brings back a parked sale so the cashier can continue. A transaction should not be active.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "RetrieveOrder"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ResumeOrderCommand",
+                "conditions": [
+                  {
+                    "id": "NO_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Cancel order",
+          "description": "Cancels the current sale. Nothing is kept to resume later. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "CancelOrder"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "CancelOrderCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  },
+                  {
+                    "id": "NO_TENDER"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Void selected line",
+          "description": "Voids the selected receipt line so it no longer counts toward the total. A receipt line must be selected.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "VoidLine"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "VoidModeKeyCommand",
+                "conditions": [
+                  {
+                    "id": "INPUT_SELECTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Change quantity",
+          "description": "Changes the quantity of the selected receipt line. A receipt line must be selected.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "Quantity"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "QuantityKeyCommand",
+                "conditions": [
+                  {
+                    "id": "INPUT_SELECTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Receipt comment",
+          "description": "Adds a comment to the whole receipt. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ReceiptComment"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ReceiptCommentCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Comment on line",
+          "description": "Adds a comment to the selected receipt line. A receipt line must be selected.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "LineComment"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ReceiptCommentLineCommand",
+                "conditions": [
+                  {
+                    "id": "INPUT_SELECTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Return without receipt",
+          "description": "Puts the till into refund mode so the next item is refunded without looking up an original receipt.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ReturnWithoutReceipt"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "RefundModeKeyCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Complaint",
+          "description": "Puts the till into complaint mode so the next item is treated as a complaint without looking up an original receipt.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "Complaint"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ComplaintModeKeyCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Refund previous order",
+          "description": "Looks up a previous receipt and starts a refund against that sale.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "RefundPreviousOrder"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "RefundPreviousOrderCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Complaint previous order",
+          "description": "Looks up a previous receipt and starts a complaint against that sale.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ComplaintPreviousOrder"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ComplaintPreviousOrderCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Exit refund previous order",
+          "description": "Completes a refund of a previous receipt so the cashier can pay it out. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ExitRefundPreviousOrder"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ExitRefundPreviousOrderCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Cancel refund previous order",
+          "description": "Abandons a refund of a previous receipt without completing it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "CancelRefundPreviousOrder"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "CancelRefundPreviousOrderCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Refund selected line",
+          "description": "Refunds the selected line while returning items from a previous receipt. A receipt line must be selected.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "RefundElement"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "RefundElementCommand",
+                "conditions": [
+                  {
+                    "id": "INPUT_SELECTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Print receipt copy",
+          "description": "Prints a copy of a completed receipt.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "PrintCopy"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "PrintCopyCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Print gift receipt",
+          "description": "Requests a gift receipt for the current sale. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "PrintGiftReceipt"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "PrintGiftReceiptCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "VAT invoice",
+          "description": "Marks that the customer wants a VAT invoice when the sale is completed. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "VatInvoice"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "RequestVatInvoiceIssueCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Extended receipt",
+          "description": "Collects extra customer details onto the receipt, such as name or organisation number. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ExtendedReceipt"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ExtendedReceiptCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Toggle refund-only mode",
+          "description": "Switches the till between normal selling and refund-only mode.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ToggleRefundOnly"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ToggleRefundOnlyCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Toggle complaint-only mode",
+          "description": "Switches the till between normal selling and complaint-only mode.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ToggleComplaintOnly"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ToggleComplaintOnlyCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Discount on line, percent",
+          "description": "Applies a percentage discount to the selected receipt line. A receipt line must be selected.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "DiscountLinePercent"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "MarkDownPercentageKeyCommand",
+                "conditions": [
+                  {
+                    "id": "INPUT_SELECTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Discount on line, amount",
+          "description": "Applies an amount discount to the selected receipt line. A receipt line must be selected.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "DiscountLineAmount"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "MarkDownAmountKeyCommand",
+                "conditions": [
+                  {
+                    "id": "INPUT_SELECTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Discount on whole order",
+          "description": "Applies a discount to the whole sale. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "DiscountOrder"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "MarkDownOrderKeyCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Remove discount from line",
+          "description": "Removes a discount from the selected receipt line. A receipt line must be selected.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "RemoveLineDiscount"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "RemoveOfferFromLineItemCommandChooser",
+                "conditions": [
+                  {
+                    "id": "INPUT_SELECTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Change price of line",
+          "description": "Overwrites the price of the selected receipt line. A receipt line must be selected.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ChangePrice"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "PriceKeyCommand",
+                "conditions": [
+                  {
+                    "id": "INPUT_SELECTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Check a price",
+          "description": "Looks up an item's price without selling it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "PriceCheck"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "PriceVerificationModeKeyCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Enter item package",
+          "description": "Starts grouping receipt lines into a package so they can be discounted together. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "EnterItemPackage"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "EnterItemPackageCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Exit item package",
+          "description": "Finishes the item package and applies the chosen package discount. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ExitItemPackage"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ExitItemPackageCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Add item to package",
+          "description": "Marks the selected line as part of the item package being built. A receipt line must be selected.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "AddItemToPackage"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "AddItemToPackageCommand",
+                "conditions": [
+                  {
+                    "id": "INPUT_SELECTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Redeem coupon",
+          "description": "Registers a coupon on the sale so promotions can apply.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "RedeemCoupon"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "RedeemCouponCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Discount code",
+          "description": "Attaches a promotion discount code to the sale. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "DiscountCode"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "DiscountCodeCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Retrieve customer order",
+          "description": "Looks up a customer order and brings it onto the till.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "RetrieveCustomerOrder"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "RetrieveCustomerOrderCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Customer",
+          "description": "Registers a loyalty customer on the sale. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "Customer"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "RegisterLoyaltyCustomerCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Loyalty voucher",
+          "description": "Applies a loyalty voucher already available on the sale. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "LoyaltyVoucher"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "LoyaltyVoucherCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Register external customer",
+          "description": "Registers an external or business customer on the sale. An active transaction must exist.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ExternalCustomer"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ExternalCustomerRegistrationCommand",
+                "conditions": [
+                  {
+                    "id": "HAS_TRANSACTION"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "title": "Redeem loyalty points",
+          "description": "Registers a loyalty points scheme on the sale.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "RedeemLoyaltyPoints"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "RedeemLoyaltyPointsCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Open cash drawer",
+          "description": "Opens the cash drawer with no sale.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "OpenCashDrawer"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "NoSaleCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Paid in",
+          "description": "Records cash paid into the till.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "PaidIn"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "PaidInCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Paid out",
+          "description": "Records cash taken out of the till.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "PaidOut"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "PaidOutCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Tender pickup",
+          "description": "Removes cash from the till (tender pickup).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "TenderPickup"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderPickupCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Tender loan",
+          "description": "Adds cash to the till (tender loan).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "TenderLoan"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "TenderLoanCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Finalize EPS sales period",
+          "description": "Closes the card terminal sales period.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "EpsFinalizeSalesPeriod"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "EpsFinalizeSalesPeriodCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Gift card balance",
+          "description": "Checks the balance of a gift card.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "GiftCardBalance"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "GiftCardBalanceInquryCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Issue gift card",
+          "description": "Issues a new gift card.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "IssueGiftCard"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "IssueGiftCardCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Reload gift card",
+          "description": "Adds value to an existing gift card.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ReloadGiftCard"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ReloadGiftCardCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Gift card cash out",
+          "description": "Withdraws the remaining balance from a gift card.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "GiftCardCashOut"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "GiftCardCashOutCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Session activation",
+          "description": "Runs session start checks after sign-on. Not a typical sale button.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "SessionActivation"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "SessionActivationCommand"
+              }
+            }
+          }
+        },
+        {
+          "title": "Show controlled prompt",
+          "description": "Shows a timed test prompt. Not intended for store use.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "type",
+            "command"
+          ],
+          "properties": {
+            "category": {
+              "const": "SaleFunctions"
+            },
+            "type": {
+              "const": "ShowControlledPrompt"
+            },
+            "command": {
+              "readOnly": true,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CheckoutEngineCommandDefinition"
+                }
+              ],
+              "const": {
+                "command": "ShowControlledPromptCommand"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "MenuItemAction": {
+      "title": "Menu item action",
+      "description": "The action to perform when the Menu item is selected. Sale function and tender actions pick a category and type, which fixes the Checkout Engine command. Custom commands set category command plus the Checkout Engine command name.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SaleFunctionsAction"
+        },
+        {
+          "$ref": "#/$defs/AppAction"
+        },
+        {
+          "$ref": "#/$defs/TenderAction"
+        },
+        {
+          "$ref": "#/$defs/CustomCommandAction"
+        }
+      ]
+    },
+    "Size": {
+      "title": "Size",
+      "description": "Grid span. Wide takes two columns, tall two rows, large both.",
+      "default": "1x1",
+      "oneOf": [
+        {
+          "const": "1x1",
+          "title": "Normal"
+        },
+        {
+          "const": "2x1",
+          "title": "Wide"
+        },
+        {
+          "const": "1x2",
+          "title": "Tall"
+        },
+        {
+          "const": "2x2",
+          "title": "Large"
+        }
+      ]
+    },
+    "Color": {
+      "title": "Color",
+      "description": "Background color of the button as a HEX code: #RRGGBB, or #RRGGBBAA with an alpha channel. Default is the store theme. The till picks black or white text to stay readable. Inapplicable to root groups.",
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "example": "#1E88E5"
+    },
+    "KeyBinding": {
+      "title": "Key binding",
+      "description": "Keyboard shortcut that triggers the action of the Menu item. Same model as the key bindings in Checkout App settings.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keyCode": {
+          "title": "Key",
+          "description": "Key or code property value of the KeyboardEvent that triggers the action. This is the Chromium code value of the KeyboardEvent or its key property. Available codes: https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_code_values. Use the key property for non-standard keyboard layouts.",
+          "type": "string",
+          "minLength": 1,
+          "example": "F5"
+        },
+        "altKey": {
+          "title": "Alt",
+          "description": "The Alt key must be pressed.",
+          "type": "boolean",
+          "default": false
+        },
+        "ctrlKey": {
+          "title": "Ctrl",
+          "description": "The Control key must be pressed.",
+          "type": "boolean",
+          "default": false
+        },
+        "shiftKey": {
+          "title": "Shift",
+          "description": "The Shift key must be pressed.",
+          "type": "boolean",
+          "default": false
+        },
+        "metaKey": {
+          "title": "Meta",
+          "description": "The Meta/Command key must be pressed.",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "TranslationKeys": {
+      "title": "Checkout App translation keys",
+      "description": "Optional Checkout App translation keys for the label and description. Custom keys passed to checkout app internationalization function.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "properties": {
+        "label": {
+          "title": "Label",
+          "description": "Translation key for the label.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "title": "Description",
+          "description": "Translation key for the description.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "MenuItem": {
+      "title": "Menu item",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "action",
+        "connectionModes",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "title": "Menu item id",
+          "description": "A unique identifier for the Menu item.",
+          "type": "string",
+          "minLength": 1,
+          "example": "suspend-order"
+        },
+        "label": {
+          "title": "Menu item label",
+          "description": "The Menu item title",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "description": {
+          "title": "Menu item description",
+          "description": "The Menu item short subtitle",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "translationKeys": {
+          "$ref": "#/$defs/TranslationKeys"
+        },
+        "sequenceNumber": {
+          "title": "Menu item sequence number",
+          "description": "A sequence number to sort items.",
+          "type": "integer"
+        },
+        "icon": {
+          "title": "Menu item icon",
+          "description": "The icon URI.",
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "type": {
+          "title": "Menu item type",
+          "description": "The type of the Menu item.",
+          "const": "ITEM"
+        },
+        "action": {
+          "$ref": "#/$defs/MenuItemAction"
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "$ref": "#/$defs/Size"
+        },
+        "keyBinding": {
+          "$ref": "#/$defs/KeyBinding"
+        },
+        "connectionModes": {
+          "title": "Connection modes",
+          "description": "The connection modes in which the Menu item is enabled. By default, the item is enabled online only.",
+          "type": "object",
+          "required": [
+            "cloud"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cloud": {
+              "title": "Online",
+              "description": "Connected to the cloud Checkout Engine. Enabled unless set to false.",
+              "type": "boolean",
+              "default": true
+            },
+            "edge": {
+              "title": "Edge",
+              "description": "Connected to the Edge host instead of the cloud (pos.edge.host in Checkout App settings).",
+              "type": "boolean",
+              "default": false
+            },
+            "localhost": {
+              "title": "Offline",
+              "description": "Running on the local offline solution after losing connection to the Edge host (pos.edge.offline.enabled in Checkout App settings). Not supported on mobile devices.",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    "PaymentMenuItem": {
+      "$ref": "#/$defs/MenuItem",
+      "properties": {
+        "action": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/TenderAction"
+            },
+            {
+              "$ref": "#/$defs/CustomCommandAction"
+            }
+          ]
+        }
+      }
+    },
+    "MenuGroup": {
+      "title": "Menu group",
+      "description": "This is a Menu - it contains a set of other Menus to form a hierarchy.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "type",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "title": "Menu group id",
+          "description": "A unique identifier for the Menu group.",
+          "type": "string",
+          "minLength": 1,
+          "example": "sale-functions"
+        },
+        "label": {
+          "title": "Menu group label",
+          "description": "The Menu group title",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "description": {
+          "title": "Menu group description",
+          "description": "The Menu group description",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "translationKeys": {
+          "$ref": "#/$defs/TranslationKeys"
+        },
+        "sequenceNumber": {
+          "title": "Menu group sequence number",
+          "description": "A sequence number to sort items.",
+          "type": "integer"
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "icon": {
+          "title": "Menu group icon",
+          "description": "The icon URI. Inapplicable to root groups.",
+          "type": "string",
+          "pattern": "^https://\\S+$"
+        },
+        "type": {
+          "title": "Menu group type",
+          "description": "The GROUP type is for Menu lists.",
+          "const": "GROUP"
+        },
+        "size": {
+          "$ref": "#/$defs/Size"
+        },
+        "content": {
+          "description": "Menu lists can contain other Menu lists and/or items.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MenuContentItem"
+          }
+        }
+      }
+    },
+    "PaymentMenuGroup": {
+      "$ref": "#/$defs/MenuGroup",
+      "properties": {
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PaymentMenuContentItem"
+          }
+        }
+      }
+    },
+    "MenuContentItem": {
+      "title": "Menu content item.",
+      "description": "Each item in a menu list can be a menu item or a menu group.",
+      "type": "object",
+      "oneOf": [
+        {
+          "title": "Menu item",
+          "$ref": "#/$defs/MenuItem"
+        },
+        {
+          "title": "Menu group",
+          "$ref": "#/$defs/MenuGroup"
+        }
+      ]
+    },
+    "PaymentMenuContentItem": {
+      "title": "Menu content item.",
+      "description": "Each item in a menu list can be a menu item or a menu group.",
+      "type": "object",
+      "oneOf": [
+        {
+          "title": "Menu item",
+          "$ref": "#/$defs/PaymentMenuItem"
+        },
+        {
+          "title": "Menu group",
+          "$ref": "#/$defs/PaymentMenuGroup"
+        }
+      ]
+    },
+    "MenuListType": {
+      "allOf": [
+        {
+          "title": "Menu list",
+          "description": "A menu tree. Type defines where in the app the list is displayed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicationTypes",
+            "id",
+            "name",
+            "type",
+            "content"
+          ],
+          "properties": {
+            "id": {
+              "title": "Menu list id",
+              "description": "A unique identifier for the Menu.",
+              "type": "string",
+              "minLength": 1,
+              "example": "POS-defaul-menu-none-mode"
+            },
+            "name": {
+              "title": "Menu list name",
+              "description": "The Menu list title",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "description": {
+              "title": "Menu list description",
+              "description": "The Menu list description",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "numberOfColumns": {
+              "title": "Number of columns",
+              "description": "The number of columns to render the menu list in. If not set, the menu list will be rendered in 2 columns.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            "type": {
+              "title": "List type",
+              "description": "Where in the app the given list is displayed.",
+              "oneOf": [
+                {
+                  "const": "Default",
+                  "title": "Main",
+                  "description": "Rendered in the main view component alongside the receipt."
+                },
+                {
+                  "const": "Payment",
+                  "title": "Payment",
+                  "description": "Payment options menu. Rendered in dedicated payment menu component."
+                },
+                {
+                  "const": "Item",
+                  "title": "Item",
+                  "description": "Item context menu when an item is manually selected. Available for smaller devices only (Mobile POS)."
+                },
+                {
+                  "const": "Shortcuts",
+                  "title": "Shortcuts",
+                  "description": "Shortcuts menu with quick access actions."
+                },
+                {
+                  "const": "Transaction",
+                  "title": "Transaction",
+                  "description": "Actions on a past receipt selected in receipt search: refund, complaint, print copy and print gift receipt. Not available on unattended self-checkout."
+                }
+              ]
+            },
+            "applicationTypes": {
+              "title": "Application types",
+              "description": "The application types that can access the Menu list.",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "DEFAULT": {
+                  "title": "POS",
+                  "description": "Regular POS application. Desktop or Tablet POS",
+                  "type": "boolean"
+                },
+                "MOBILE_POS": {
+                  "title": "Mobile POS",
+                  "description": "Mobile POS application",
+                  "type": "boolean"
+                },
+                "MOBILE_TABLET_POS": {
+                  "title": "Mobile Tablet POS",
+                  "description": "Mobile Tablet POS application",
+                  "type": "boolean"
+                },
+                "SELF_CHECKOUT": {
+                  "title": "Self checkout",
+                  "description": "Self checkout application. Hybrid or dedicated self checkout application",
+                  "type": "boolean"
+                },
+                "SELF_CHECKOUT_ATTENDANT": {
+                  "title": "Attendant Self checkout",
+                  "description": "Self checkout application while attendant is logged in",
+                  "type": "boolean"
+                }
+              }
+            },
+            "mode": {
+              "title": "Mode",
+              "description": "The checkout engine mode required to access the Menu list. This menu is shown when the till is in this mode.",
+              "oneOf": [
+                {
+                  "const": "NONE",
+                  "title": "None (default)",
+                  "description": "Normal checkout. Scans and keys add items to the sale."
+                },
+                {
+                  "const": "ITEM_PACKAGE",
+                  "title": "Item package",
+                  "description": "The cashier is grouping receipt lines into a package to discount them together. Not applicable for Self checkout application type."
+                },
+                {
+                  "const": "REFUND",
+                  "title": "Refund without receipt",
+                  "description": "The next item scanned is treated as a refund, not a sale. Not applicable for Self checkout application type."
+                },
+                {
+                  "const": "REFUND_PREVIOUS_ORDER",
+                  "title": "Refund from receipt",
+                  "description": "The cashier is refunding lines from a previous receipt. Not applicable for Self checkout application type."
+                }
+              ]
+            },
+            "content": {
+              "description": "Menu list content.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/MenuContentItem"
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Self checkout payment menu constraints condition. Self checkout only support single payment menu with 2 columns, no nested groups, no non standard checkout engine modes.",
+          "if": {
+            "required": [
+              "applicationTypes",
+              "type"
+            ],
+            "properties": {
+              "applicationTypes": {
+                "required": [
+                  "SELF_CHECKOUT"
+                ],
+                "properties": {
+                  "SELF_CHECKOUT": {
+                    "const": true
+                  }
+                }
+              },
+              "type": {
+                "const": "Payment"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "numberOfColumns": {
+                "const": 2
+              },
+              "content": {
+                "items": {
+                  "$ref": "#/$defs/MenuItem"
+                }
+              },
+              "mode": {
+                "not": {
+                  "oneOf": [
+                    {
+                      "const": "ITEM_PACKAGE"
+                    },
+                    {
+                      "const": "REFUND_PREVIOUS_ORDER"
+                    },
+                    {
+                      "const": "REFUND"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Self checkout main view menu: flat list of items, no groups.",
+          "if": {
+            "required": [
+              "applicationTypes",
+              "type"
+            ],
+            "properties": {
+              "applicationTypes": {
+                "required": [
+                  "SELF_CHECKOUT"
+                ],
+                "properties": {
+                  "SELF_CHECKOUT": {
+                    "const": true
+                  }
+                }
+              },
+              "type": {
+                "const": "Default"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "items": {
+                  "$ref": "#/$defs/MenuItem"
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Due to the structural limitations, POS payment menu must have maximum 3 items. Root level payment actions considered as primary and secondary payment options depending on the order",
+          "if": {
+            "required": [
+              "applicationTypes",
+              "type"
+            ],
+            "properties": {
+              "applicationTypes": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "MOBILE_TABLET_POS"
+                    ],
+                    "properties": {
+                      "MOBILE_TABLET_POS": {
+                        "const": true
+                      }
+                    }
+                  },
+                  {
+                    "required": [
+                      "DEFAULT"
+                    ],
+                    "properties": {
+                      "DEFAULT": {
+                        "const": true
+                      }
+                    }
+                  },
+                  {
+                    "required": [
+                      "SELF_CHECKOUT_ATTENDANT"
+                    ],
+                    "properties": {
+                      "SELF_CHECKOUT_ATTENDANT": {
+                        "const": true
+                      }
+                    }
+                  }
+                ]
+              },
+              "type": {
+                "const": "Payment"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "numberOfColumns": {
+                "const": 3
+              },
+              "content": {
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/PaymentMenuItem"
+                  },
+                  {
+                    "$ref": "#/$defs/PaymentMenuGroup",
+                    "properties": {
+                      "content": {
+                        "items": {
+                          "$ref": "#/$defs/PaymentMenuItem"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "$ref": "#/$defs/PaymentMenuItem"
+                  }
+                ],
+                "maxItems": 3
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Payment menu: only tender and custom command.",
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "Payment"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "items": {
+                  "$ref": "#/$defs/PaymentMenuContentItem"
+                }
+              }
+            }
+          }
+        },
+        {
+          "$comment": "Transaction menu: two items, then an optional item or group, for the actions receipt search can run on the selected receipt.",
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "Transaction"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/MenuItem"
+                  },
+                  {
+                    "$ref": "#/$defs/MenuItem"
+                  },
+                  {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/MenuItem"
+                      },
+                      {
+                        "$ref": "#/$defs/MenuGroup"
+                      }
+                    ]
+                  }
+                ],
+                "items": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
