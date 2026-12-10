@@ -388,3 +388,46 @@ describe('che.tender.preview payment plugin', () => {
     }
   });
 });
+
+describe('che.tender.preview default cash tender', () => {
+  // The tills pay change and round cash with the default cash tender and cannot complete a
+  // payment without it, so a list without one is refused when it is saved.
+  const refusedOnTheList = (list) => {
+    validate(list);
+    return (validate.errors ?? []).some((e) => e.instancePath === '' && e.keyword === 'contains');
+  };
+  const voucher = ofKind('voucher', 'S048', { behavior: { cashDrawer: 'KEEP_CLOSED' } });
+  const card = ofKind('creditDebit', 'S137');
+
+  test('a list with only a voucher is refused', () => {
+    assert.ok(refusedOnTheList([voucher]));
+  });
+  test('a list with only a card is refused', () => {
+    assert.ok(refusedOnTheList([card]));
+  });
+  test('a cash tender next to them is accepted', () => {
+    assert.deepEqual(errorPaths([cash, voucher, card]), []);
+  });
+  test('a disabled cash tender does not count', () => {
+    assert.ok(refusedOnTheList([tender('CASH', { kind: 'cash' }, { disabled: true }), card]));
+  });
+  test('a cash tender set to No does not count', () => {
+    assert.ok(refusedOnTheList([tender('CASH', { kind: 'cash' }, { behavior: { defaultTender: 'NO' } }), card]));
+  });
+  test('a cash tender with No Split Payment does not count', () => {
+    assert.ok(refusedOnTheList([tender('CASH', { kind: 'cash' }, { behavior: { exclusive: true } }), card]));
+  });
+  test('a cash changer does not count', () => {
+    const changer = tender('CHG', { kind: 'cash', hardware: 'CASH_CHANGER_MACHINE' }, { behavior: { defaultTender: 'NO' } });
+    assert.ok(refusedOnTheList([changer, card]));
+  });
+  test('a cash tender with No Split Payment cannot be Yes', () => {
+    const exclusiveYes = tender('EXCL', { kind: 'cash' }, { behavior: { exclusive: true, defaultTender: 'YES' } });
+    assert.ok(errorPaths([exclusiveYes, cash]).includes('/0/behavior/defaultTender'));
+  });
+  test('a cash tender with No Split Payment next to a default cash tender is accepted', () => {
+    const exclusive = tender('EXCL', { kind: 'cash' }, { behavior: { exclusive: true } });
+    const defaultCash = tender('CASH', { kind: 'cash' }, { behavior: { defaultTender: 'YES' } });
+    assert.deepEqual(errorPaths([exclusive, defaultCash]), []);
+  });
+});
