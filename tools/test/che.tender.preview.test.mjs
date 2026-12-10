@@ -117,8 +117,9 @@ describe('che.tender.preview default tender rules', () => {
         }
       });
 
-      // A Yes that is disabled, or on another type, does not settle the default.
-      if (kind !== 'foreignCurrency') {
+      // Only cash needs an unambiguous default: it pays change. A Yes that is disabled, or on
+      // another type, does not settle it.
+      if (kind === 'cash') {
         test('two Automatic ones next to a disabled Yes are refused', () => {
           const disabledYes = candidate(kind, 'C', { defaultTender: 'YES' }, { disabled: true });
           assert.ok(refusedOnTheList(listOf(kind, candidate(kind, 'A'), candidate(kind, 'B'), disabledYes)));
@@ -131,21 +132,26 @@ describe('che.tender.preview default tender rules', () => {
         });
       }
 
-      // With several foreign currencies the till always asks the cashier, so
-      // none has to be Yes.
+      // Cash must name the tender that pays change. For every other type Store Data makes the
+      // tender whose ID sorts first the default, and with several foreign currencies the till
+      // always asks the cashier.
       test(
-        kind === 'foreignCurrency'
-          ? 'two Automatic ones are accepted'
-          : 'two Automatic ones are refused',
+        kind === 'cash' ? 'two Automatic ones are refused' : 'two Automatic ones are accepted',
         () => {
           const list = listOf(kind, candidate(kind, 'A'), candidate(kind, 'B'));
-          if (kind === 'foreignCurrency') {
-            assert.deepEqual(errorPaths(list), []);
-          } else {
+          if (kind === 'cash') {
             assert.ok(refusedOnTheList(list));
+          } else {
+            assert.deepEqual(errorPaths(list), []);
           }
         },
       );
+      if (kind !== 'cash') {
+        test('all set to No is accepted', () => {
+          const no = { defaultTender: 'NO' };
+          assert.deepEqual(errorPaths(listOf(kind, candidate(kind, 'A', no), candidate(kind, 'B', no))), []);
+        });
+      }
     });
   }
 
@@ -386,5 +392,51 @@ describe('che.tender.preview payment plugin', () => {
       const spaced = ofKind('voucher', 'T', { extraAttributes: [{ id, type: 'BOOL', value: 'false' }] });
       assert.ok(refusedAt([cash, spaced], '/1/extraAttributes/0/id', 'pattern'), JSON.stringify(id));
     }
+  });
+});
+
+describe('che.tender.preview default cash tender', () => {
+  // The tills pay change and round cash with the default cash tender and cannot complete a
+  // payment without it, so a list without one is refused when it is saved.
+  const refusedOnTheList = (list) => {
+    validate(list);
+    return (validate.errors ?? []).some((e) => e.instancePath === '' && e.keyword === 'contains');
+  };
+  const voucher = ofKind('voucher', 'S048', { behavior: { cashDrawer: 'KEEP_CLOSED' } });
+  const card = ofKind('creditDebit', 'S137');
+
+  test('the empty list, the default value of the kind, is accepted', () => {
+    assert.deepEqual(errorPaths([]), []);
+  });
+  test('a list with only a voucher is refused', () => {
+    assert.ok(refusedOnTheList([voucher]));
+  });
+  test('a list with only a card is refused', () => {
+    assert.ok(refusedOnTheList([card]));
+  });
+  test('a cash tender next to them is accepted', () => {
+    assert.deepEqual(errorPaths([cash, voucher, card]), []);
+  });
+  test('a disabled cash tender does not count', () => {
+    assert.ok(refusedOnTheList([tender('CASH', { kind: 'cash' }, { disabled: true }), card]));
+  });
+  test('a cash tender set to No does not count', () => {
+    assert.ok(refusedOnTheList([tender('CASH', { kind: 'cash' }, { behavior: { defaultTender: 'NO' } }), card]));
+  });
+  test('a cash tender with No Split Payment does not count', () => {
+    assert.ok(refusedOnTheList([tender('CASH', { kind: 'cash' }, { behavior: { exclusive: true } }), card]));
+  });
+  test('a cash changer does not count', () => {
+    const changer = tender('CHG', { kind: 'cash', hardware: 'CASH_CHANGER_MACHINE' }, { behavior: { defaultTender: 'NO' } });
+    assert.ok(refusedOnTheList([changer, card]));
+  });
+  test('a cash tender with No Split Payment cannot be Yes', () => {
+    const exclusiveYes = tender('EXCL', { kind: 'cash' }, { behavior: { exclusive: true, defaultTender: 'YES' } });
+    assert.ok(errorPaths([exclusiveYes, cash]).includes('/0/behavior/defaultTender'));
+  });
+  test('a cash tender with No Split Payment next to a default cash tender is accepted', () => {
+    const exclusive = tender('EXCL', { kind: 'cash' }, { behavior: { exclusive: true } });
+    const defaultCash = tender('CASH', { kind: 'cash' }, { behavior: { defaultTender: 'YES' } });
+    assert.deepEqual(errorPaths([exclusive, defaultCash]), []);
   });
 });
