@@ -1608,6 +1608,10 @@
         "enabled": {
           "type": "boolean",
           "description": "Enables the b2b."
+        },
+        "creditRequiresAgent": {
+          "type": "boolean",
+          "description": "Requires an agent for every CREDIT customer and none for CASH customers; the customer's requireAgent flag then only decides whether manual agents are allowed. Defaults to false."
         },        
         "search": {
           "description": "B2B customer search settings.",
