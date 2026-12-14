@@ -483,7 +483,8 @@
         "count": {
           "description": "The number of points held in the scheme.",
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 2147483647
         },
         "sourceReference": {
           "description": "Reference echoed on the resulting discount when these points are used.",
