@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/extenda/hiiretail-json-schema-registry/master/customer-config/promotion-engine/pro.playground-basket.v1.json",
   "title": "Promotion playground baskets",
-  "description": "Named baskets a promotion manager can pick from when simulating a promotion in the playground. Only the parts of the basket a person curates are stored here; the basket id, business unit and simulated date are supplied at run time.",
+  "description": "Named baskets a promotion manager can pick from when simulating a promotion in the playground. A basket holds everything Checkout Engine can send to the promotion engine, so a stored basket reproduces a real one. Left out are the basket id, business unit and simulated date, which are supplied at run time, the tenant, which comes from the request, the deprecated totalAmount, dynamic promotions, and the discounts and benefits the engine calculates.",
   "type": "array",
   "maxItems": 100,
   "items": {
@@ -34,6 +34,64 @@
             }
           ]
         }
+      },
+      {
+        "name": "Loyalty member with coupon",
+        "basket": {
+          "loyalties": [
+            {
+              "active": true,
+              "segments": ["GOLD"]
+            }
+          ],
+          "coupons": [
+            {
+              "couponCode": "SPRING-10",
+              "sourceReference": "coupon-1"
+            }
+          ],
+          "channels": ["POS"],
+          "totalMarkdowns": [
+            {
+              "percent": 5,
+              "name": "Manager discount",
+              "sourceReference": "md-basket-1"
+            }
+          ],
+          "loyaltyPoints": [
+            {
+              "scheme": "coffee-club",
+              "count": 9,
+              "sourceReference": "card-1"
+            }
+          ],
+          "items": [
+            {
+              "lineItemId": "1",
+              "itemId": "COFFEE-BEANS-500G",
+              "itemIdentifier": "7310865004703",
+              "name": "Coffee beans 500 g",
+              "unitPrice": 89.00,
+              "quantity": 1,
+              "markdowns": [
+                {
+                  "amount": 10.00,
+                  "name": "Damaged package",
+                  "sourceReference": "md-line-1"
+                }
+              ]
+            },
+            {
+              "lineItemId": "2",
+              "itemId": "SAND-BULK",
+              "name": "Sand",
+              "unitPrice": 350.00,
+              "quantity": 0.5,
+              "salesUnitOfMeasure": "MTQ",
+              "preventPromotion": true
+            }
+          ]
+        }
       }
     ]
   ],
@@ -56,7 +114,7 @@
       }
     },
     "Basket": {
-      "description": "The stored part of a playground basket.",
+      "description": "The stored part of a playground basket: its lines and the qualifiers that decide which promotions apply.",
       "type": "object",
       "additionalProperties": false,
       "required": ["items"],
@@ -69,6 +127,69 @@
           "items": {
             "$ref": "#/$defs/BasketItem"
           }
+        },
+        "loyalties": {
+          "description": "Loyalty program memberships of the customer of this basket.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/Loyalty"
+          }
+        },
+        "staff": {
+          "$ref": "#/$defs/Staff"
+        },
+        "coupons": {
+          "description": "Coupons presented with this basket.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/Coupon"
+          }
+        },
+        "discountCodes": {
+          "description": "Discount codes presented with this basket.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/DiscountCode"
+          }
+        },
+        "channels": {
+          "description": "Sales channels this basket was created through, for example ECOM or POS.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 250,
+            "examples": ["ECOM", "POS"]
+          }
+        },
+        "businessToBusiness": {
+          "$ref": "#/$defs/BusinessToBusiness"
+        },
+        "totalMarkdowns": {
+          "description": "Basket-level price reductions applied outside the promotion engine, separate from the markdowns on the lines.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/BasketMarkdown"
+          }
+        },
+        "loyaltyPoints": {
+          "description": "Loyalty point balances, one entry per scheme, for example the stamps on a stamp card, as held before the transaction.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/LoyaltyPoints"
+          }
         }
       }
     },
@@ -78,8 +199,20 @@
       "additionalProperties": false,
       "required": ["itemId", "unitPrice", "quantity"],
       "properties": {
+        "lineItemId": {
+          "description": "Identifier of this line within the basket.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
         "itemId": {
           "description": "Identifier of the item or stock keeping unit, as promotions refer to it.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "itemIdentifier": {
+          "description": "GTIN, PLU or other identification of the item, matched by promotions based on product identification.",
           "type": "string",
           "minLength": 1,
           "maxLength": 100
@@ -118,9 +251,9 @@
           "exclusiveMinimum": 0
         },
         "salesUnitOfMeasure": {
-          "description": "The unit the quantity is expressed in: selling units, kilograms, liters, meters or square meters.",
+          "description": "The unit the quantity is expressed in: selling units, kilograms, liters, meters, square meters or cubic meters.",
           "type": "string",
-          "enum": ["EA", "KGR", "LTR", "MTR", "MTK"],
+          "enum": ["EA", "KGR", "LTR", "MTR", "MTK", "MTQ"],
           "default": "EA"
         },
         "brand": {
@@ -146,6 +279,23 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 100
+        },
+        "preventPromotion": {
+          "description": "When true, no discount is applied to this item, typically for legal or regulatory reasons.",
+          "type": "boolean"
+        },
+        "alreadyClaimed": {
+          "description": "When true, the item was previously processed as a claim return, and the engine treats it as still present when activating promotions, so discounts that depended on it stay in effect.",
+          "type": "boolean"
+        },
+        "markdowns": {
+          "description": "Manual markdowns applied to this line outside the promotion engine, such as price overrides by staff.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/Markdown"
+          }
         },
         "gs1Identifier": {
           "$ref": "#/$defs/GS1Identifier"
@@ -205,6 +355,196 @@
           "minLength": 1,
           "maxLength": 250
         }
+      }
+    },
+    "Loyalty": {
+      "description": "A loyalty program membership of the customer of this basket.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "description": "Whether the customer is a loyalty member. Promotions only for loyalty customers require it.",
+          "type": "boolean"
+        },
+        "segments": {
+          "description": "Customer segments assigned by the loyalty system, for targeted promotions.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 250
+          }
+        }
+      }
+    },
+    "Staff": {
+      "description": "Staff membership of the customer of this basket.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "description": "Whether the customer is a staff member. Promotions only for staff require it.",
+          "type": "boolean"
+        },
+        "discountLimit": {
+          "description": "The maximum discount amount that may be applied, in local currency.",
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "Coupon": {
+      "description": "A coupon presented with this basket.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "couponCode": {
+          "description": "The coupon code.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "providerId": {
+          "description": "The coupon provider. Needed when more than one provider is used, to keep coupon codes unique.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "sourceReference": {
+          "description": "Reference echoed on the resulting discount when this coupon is used.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      }
+    },
+    "DiscountCode": {
+      "description": "A discount code presented with this basket.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "discountCode": {
+          "description": "The discount code.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "sourceReference": {
+          "description": "Reference echoed on the resulting discount when this code is used.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      }
+    },
+    "BusinessToBusiness": {
+      "description": "Business customer details for a business-to-business transaction.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customerId": {
+          "description": "Identifier of the business customer.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "agreementId": {
+          "description": "Discount agreements between the business customer and the retailer.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 250
+          }
+        },
+        "projectId": {
+          "description": "The business-to-business project the transaction belongs to.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      }
+    },
+    "LoyaltyPoints": {
+      "description": "The balance the customer holds in one loyalty scheme, for example the stamps on a stamp card.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scheme": {
+          "description": "Identifier of the loyalty scheme, as configured in pro.loyalty-scheme.v1.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "count": {
+          "description": "The number of points held in the scheme.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceReference": {
+          "description": "Reference echoed on the resulting discount when these points are used.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      }
+    },
+    "Markdown": {
+      "description": "A price reduction applied outside the promotion engine. Exactly one of amount, percent or netPrice is set.",
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [
+        { "required": ["amount"] },
+        { "required": ["percent"] },
+        { "required": ["netPrice"] }
+      ],
+      "properties": {
+        "amount": {
+          "description": "Reduction in local currency.",
+          "type": "number",
+          "minimum": 0
+        },
+        "percent": {
+          "description": "Reduction as a percentage, for example 15.5 for 15.5%.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "netPrice": {
+          "description": "The resulting net price in local currency. Only allowed on line markdowns.",
+          "type": "number",
+          "minimum": 0
+        },
+        "name": {
+          "description": "Human-readable name of the markdown.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "sourceReference": {
+          "description": "Reference echoed on the resulting discount when this markdown is used.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "packageId": {
+          "description": "Groups markdowns that form a single package markdown, distributed across the items in the package.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      }
+    },
+    "BasketMarkdown": {
+      "description": "A basket-level markdown: amount or percent. netPrice is only supported on line markdowns.",
+      "type": "object",
+      "$ref": "#/$defs/Markdown",
+      "not": {
+        "required": ["netPrice"]
       }
     }
   }
