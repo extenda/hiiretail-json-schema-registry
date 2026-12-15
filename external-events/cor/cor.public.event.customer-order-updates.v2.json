@@ -264,6 +264,7 @@
           "format": "date-time",
           "description": "Scheduled pickup datetime for the fulfillment."
         },
+        "deliveryWindow": { "$ref": "#/$defs/DeliveryWindow" },
         "orderCode": {
           "type": "string",
           "pattern": "^C[0-9A-HJKMNP-TV-Z]{6}$",
@@ -276,6 +277,29 @@
           "items": {
             "$ref": "#/$defs/FulfillmentParcel"
           }
+        }
+      }
+    },
+
+    "DeliveryWindow": {
+      "title": "DeliveryWindow",
+      "description": "The delivery window the customer chose for this fulfillment. Printed on the packing list and the container labels. Absent when the webshop sent none.",
+      "type": "object",
+      "required": [
+        "startDatetime",
+        "endDatetime"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "startDatetime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start of the delivery window."
+        },
+        "endDatetime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End of the delivery window. Never before startDatetime."
         }
       }
     },
