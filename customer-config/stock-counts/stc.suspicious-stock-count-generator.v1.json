@@ -45,7 +45,7 @@
       "type": "string",
       "default": "Suspicious",
       "minLength": 1,
-      "description": "Not used yet: the created stock count is always named \"suspiciousItems\", whatever is set here."
+      "description": "The name given to each stock count created for suspicious items."
     }
   },
   "additionalProperties": false
