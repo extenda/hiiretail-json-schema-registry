@@ -95,7 +95,7 @@
           "sortOrder": {
             "type": "integer",
             "title": "Position",
-            "description": "Position of the container on the packing sheet, lowest first. Containers with the same position keep their list order."
+            "description": "Position of the container on the packing sheet, lowest first."
           }
         }
       }
