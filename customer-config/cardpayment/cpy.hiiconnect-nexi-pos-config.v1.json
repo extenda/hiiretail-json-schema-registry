@@ -2,20 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "cpy.hiiconnect-nexi-pos-config.v1",
   "title": "Nexi POS connector configuration",
-  "description": "A workstation's Nexi POS settings: the Nexi environment, the terminal and the two halves of the Nexi API key.",
+  "description": "The shared Nexi POS settings: the Nexi environment and the two halves of the Nexi API key. The terminal is set per workstation in cpy.hiiconnect-nexi-pos-config-workstation.v1.",
   "type": "object",
-  "required": ["environment", "terminalId", "apiKeyId", "apiKeySecret"],
+  "required": ["environment", "apiKeyId", "apiKeySecret"],
   "properties": {
     "environment": {
       "type": "string",
-      "enum": ["TEST", "PROD"],
-      "description": "The Nexi environment the workstation pays in: TEST is Nexi's sandbox, PROD its production. Set on each workstation; there is no default."
-    },
-    "terminalId": {
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 63,
-      "description": "The Nexi POS terminal the workstation pays on, sent as Nexi's terminal_id."
+      "default": "PROD",
+      "enum": ["MOCK", "TEST", "PROD"],
+      "description": "The environment payments are sent to: MOCK is Extenda Retail's simulator, TEST is Nexi's sandbox, PROD its production."
     },
     "apiKeyId": {
       "type": "string",
