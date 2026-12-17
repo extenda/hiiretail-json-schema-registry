@@ -8,9 +8,9 @@
   "properties": {
     "environment": {
       "type": "string",
-      "default": "PROD",
-      "enum": ["MOCK", "TEST", "PROD"],
-      "description": "The environment payments are sent to: MOCK is Extenda Retail's simulator, TEST is Nexi's sandbox, PROD its production."
+      "default": "PRODUCTION",
+      "enum": ["MOCK", "SANDBOX", "PRODUCTION"],
+      "description": "The environment payments are sent to: MOCK is Extenda Retail's simulator, SANDBOX is Nexi's test environment, PRODUCTION its live one."
     },
     "apiKeyId": {
       "type": "string",
