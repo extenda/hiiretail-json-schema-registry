@@ -609,11 +609,27 @@
                   "reward": {
                     "type": "object",
                     "not": {
-                      "required": [
-                        "quantityLimit"
+                      "anyOf": [
+                        {
+                          "required": [
+                            "quantityLimit"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "loyaltyPoint",
+                            "totalReducedAmount"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "loyaltyPoint",
+                            "totalReducedPercent"
+                          ]
+                        }
                       ]
                     },
-                    "description": "Reward granted when this offer's conditions are met.\n",
+                    "description": "Reward granted when this offer's conditions are met: one of the unit reward types, the\nincremental tiers, the threshold tiers, or the loyalty point reward (loyaltyPoint), which\nis not one of the unit reward types because tiers do not accept it.\n",
                     "properties": {
                       "maxRepeat": {
                         "description": "Defines allowed number of repetitions the conditions can be fulfilled and result in a reward.\nThis allows for limitations such as \"only 2 per customer\".\nNo limit if not set.\n",
@@ -639,6 +655,43 @@
                           "POSLOG_FRONTEND",
                           "POSLOG_RECEIPT_FRONTEND"
                         ]
+                      },
+                      "loyaltyPoint": {
+                        "description": "An amount off per loyalty point, for example per stamp on a stamp card. The points are\nthose of the scheme of the promotion's loyaltyPoints activator, whose count is 1, so one\npoint is one stamp. The discount is pointValue for every point used, and applies only when\nthe basket holds at least minimumLoyaltyPoints points. The contract has no card concept:\nfull stamp cards are handled in the UIs.\n\nThere is no maximum number of points: the value of the targeted items caps the discount, and\nmaxRepeat does not apply to this reward. The discount is spread over the targeted items in\nproportion to their value, so contributorDistribution does not apply either.\nTiers and total offers do not accept this reward.\n",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "pointValue",
+                          "minimumLoyaltyPoints",
+                          "targetItemSets"
+                        ],
+                        "properties": {
+                          "pointValue": {
+                            "description": "The amount off per point.\n",
+                            "type": "number",
+                            "format": "double",
+                            "exclusiveMinimum": 0,
+                            "example": 5
+                          },
+                          "minimumLoyaltyPoints": {
+                            "description": "The minimum number of points in the basket below which no discount applies.\n",
+                            "type": "integer",
+                            "format": "int32",
+                            "minimum": 1,
+                            "example": 20
+                          },
+                          "targetItemSets": {
+                            "description": "The item sets whose items the discount applies to.\n",
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 250
+                            },
+                            "minItems": 1,
+                            "maxItems": 100
+                          }
+                        }
                       }
                     },
                     "oneOf": [
@@ -954,11 +1007,20 @@
                             "items": {
                               "type": "object",
                               "not": {
-                                "required": [
-                                  "quantityLimit"
+                                "anyOf": [
+                                  {
+                                    "required": [
+                                      "quantityLimit"
+                                    ]
+                                  },
+                                  {
+                                    "required": [
+                                      "loyaltyPoint"
+                                    ]
+                                  }
                                 ]
                               },
-                              "description": "Represents a single level within a tiered reward structure.\nEach tier combines a mandatory qualification threshold — either a minimum item quantity (thresholdQuantity)\nor a monetary spend (thresholdAmount) — with a specific resulting reward.\n\nIf the reward (TotalReward or UnitReward) contains a quantityLimit, it should only be (optionally)\nset on the last tier to provide a total cap on the tiers.\n\nTiered Total Offers:\nFor total-based rewards, the threshold is typically based on total spend (thresholdAmount)\nto trigger a total discount.\nExample: Buy for 100€ and get 10€ total discount.\n\nTiered Item Offers:\nFor item-based rewards, the tier must be associated with an item set (via targetItemSets in the reward).\nThe threshold can be either quantity-based (thresholdQuantity) or amount-based (thresholdAmount).\nExample: Buy more than 5 from itemSet X and get 10% discount.\n\nRecursive declarations of tiered rewards are not allowed.\n",
+                              "description": "Represents a single level within a tiered reward structure.\nEach tier combines a mandatory qualification threshold — either a minimum item quantity (thresholdQuantity)\nor a monetary spend (thresholdAmount) — with a specific resulting reward.\n\nIf the reward (TotalReward or UnitReward) contains a quantityLimit, it should only be (optionally)\nset on the last tier to provide a total cap on the tiers.\n\nTiered Total Offers:\nFor total-based rewards, the threshold is typically based on total spend (thresholdAmount)\nto trigger a total discount.\nExample: Buy for 100€ and get 10€ total discount.\n\nTiered Item Offers:\nFor item-based rewards, the tier must be associated with an item set (via targetItemSets in the reward).\nThe threshold can be either quantity-based (thresholdQuantity) or amount-based (thresholdAmount).\nExample: Buy more than 5 from itemSet X and get 10% discount.\n\nRecursive declarations of tiered rewards are not allowed. A tier does not accept the\nloyalty point reward (loyaltyPoint).\n",
                               "allOf": [
                                 {
                                   "type": "object",
@@ -1374,11 +1436,20 @@
                             "items": {
                               "type": "object",
                               "not": {
-                                "required": [
-                                  "quantityLimit"
+                                "anyOf": [
+                                  {
+                                    "required": [
+                                      "quantityLimit"
+                                    ]
+                                  },
+                                  {
+                                    "required": [
+                                      "loyaltyPoint"
+                                    ]
+                                  }
                                 ]
                               },
-                              "description": "Represents a single level within a tiered reward structure.\nEach tier combines a mandatory qualification threshold — either a minimum item quantity (thresholdQuantity)\nor a monetary spend (thresholdAmount) — with a specific resulting reward.\n\nIf the reward (TotalReward or UnitReward) contains a quantityLimit, it should only be (optionally)\nset on the last tier to provide a total cap on the tiers.\n\nTiered Total Offers:\nFor total-based rewards, the threshold is typically based on total spend (thresholdAmount)\nto trigger a total discount.\nExample: Buy for 100€ and get 10€ total discount.\n\nTiered Item Offers:\nFor item-based rewards, the tier must be associated with an item set (via targetItemSets in the reward).\nThe threshold can be either quantity-based (thresholdQuantity) or amount-based (thresholdAmount).\nExample: Buy more than 5 from itemSet X and get 10% discount.\n\nRecursive declarations of tiered rewards are not allowed.\n",
+                              "description": "Represents a single level within a tiered reward structure.\nEach tier combines a mandatory qualification threshold — either a minimum item quantity (thresholdQuantity)\nor a monetary spend (thresholdAmount) — with a specific resulting reward.\n\nIf the reward (TotalReward or UnitReward) contains a quantityLimit, it should only be (optionally)\nset on the last tier to provide a total cap on the tiers.\n\nTiered Total Offers:\nFor total-based rewards, the threshold is typically based on total spend (thresholdAmount)\nto trigger a total discount.\nExample: Buy for 100€ and get 10€ total discount.\n\nTiered Item Offers:\nFor item-based rewards, the tier must be associated with an item set (via targetItemSets in the reward).\nThe threshold can be either quantity-based (thresholdQuantity) or amount-based (thresholdAmount).\nExample: Buy more than 5 from itemSet X and get 10% discount.\n\nRecursive declarations of tiered rewards are not allowed. A tier does not accept the\nloyalty point reward (loyaltyPoint).\n",
                               "allOf": [
                                 {
                                   "type": "object",
@@ -1783,6 +1854,52 @@
                         "required": [
                           "thresholdTiers"
                         ]
+                      },
+                      {
+                        "title": "Loyalty Point",
+                        "type": "object",
+                        "properties": {
+                          "loyaltyPoint": {
+                            "description": "An amount off per loyalty point, for example per stamp on a stamp card. The points are\nthose of the scheme of the promotion's loyaltyPoints activator, whose count is 1, so one\npoint is one stamp. The discount is pointValue for every point used, and applies only when\nthe basket holds at least minimumLoyaltyPoints points. The contract has no card concept:\nfull stamp cards are handled in the UIs.\n\nThere is no maximum number of points: the value of the targeted items caps the discount, and\nmaxRepeat does not apply to this reward. The discount is spread over the targeted items in\nproportion to their value, so contributorDistribution does not apply either.\nTiers and total offers do not accept this reward.\n",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "pointValue",
+                              "minimumLoyaltyPoints",
+                              "targetItemSets"
+                            ],
+                            "properties": {
+                              "pointValue": {
+                                "description": "The amount off per point.\n",
+                                "type": "number",
+                                "format": "double",
+                                "exclusiveMinimum": 0,
+                                "example": 5
+                              },
+                              "minimumLoyaltyPoints": {
+                                "description": "The minimum number of points in the basket below which no discount applies.\n",
+                                "type": "integer",
+                                "format": "int32",
+                                "minimum": 1,
+                                "example": 20
+                              },
+                              "targetItemSets": {
+                                "description": "The item sets whose items the discount applies to.\n",
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 250
+                                },
+                                "minItems": 1,
+                                "maxItems": 100
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "loyaltyPoint"
+                        ]
                       }
                     ]
                   }
@@ -2052,8 +2169,17 @@
                   "reward": {
                     "type": "object",
                     "not": {
-                      "required": [
-                        "quantityLimit"
+                      "anyOf": [
+                        {
+                          "required": [
+                            "quantityLimit"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "loyaltyPoint"
+                          ]
+                        }
                       ]
                     },
                     "description": "Reward granted when this offer's conditions are met.\n",
