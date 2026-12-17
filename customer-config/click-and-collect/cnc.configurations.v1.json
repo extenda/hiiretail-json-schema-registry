@@ -56,6 +56,49 @@
       "default": false,
       "title": "Book home deliveries through TMS",
       "description": "When true, Click & Collect books the shipment and prints the labels through TMS for home-delivery-from-store fulfillments that carry a TMS delivery choice. For those fulfillments this implies parcel capture: the parcel step is shown even when doCaptureParcels is false. Fulfillments without a TMS delivery choice are not booked and get a parcel step only when doCaptureParcels is true."
+    },
+    "containerCatalogue": {
+      "type": "array",
+      "title": "Container catalogue",
+      "description": "Containers the picking app lists on the packing sheet for this store, each with the storage area it is used for. The picker sets how many of each were used. Set it for the tenant and override, add or remove single containers per store by id. A store that leaves it unset uses the tenant's list. When the resulting list is unset or empty, the packing sheet stays as today and the picker adds containers one by one. To get that in a store whose tenant has a list, remove every container for that store.",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "storageArea", "sortOrder"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Code",
+            "description": "Code that identifies the container. It is stored on the order when the container is used. Use capital letters, digits and underscores, at most 64 characters. NOT_SET is reserved.",
+            "pattern": "^[A-Z0-9_]{1,64}$",
+            "not": { "const": "NOT_SET" }
+          },
+          "label": {
+            "type": "string",
+            "title": "Name",
+            "description": "Name the picker sees on the packing sheet, for example Crate or Cool bag.",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "storageArea": {
+            "type": "string",
+            "title": "Storage area",
+            "description": "Storage area the container is used for: dry goods, refrigerated or frozen.",
+            "enum": ["DRY_GOODS", "REFRIGERATOR", "FREEZER"]
+          },
+          "itemId": {
+            "type": ["string", "null"],
+            "title": "Item",
+            "description": "Item that charges for the container, for example a crate deposit. Recorded only: Click & Collect does not charge for it yet."
+          },
+          "sortOrder": {
+            "type": "integer",
+            "title": "Position",
+            "description": "Position of the container on the packing sheet, lowest first."
+          }
+        }
+      }
     }
   },
   "additionalProperties": false
