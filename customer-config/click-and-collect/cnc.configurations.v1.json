@@ -60,7 +60,7 @@
     "containerCatalogue": {
       "type": "array",
       "title": "Container catalogue",
-      "description": "Containers the picking app lists on the packing sheet for this store, each with the storage area it is used for. The picker sets how many of each were used. Set it for the tenant and override, add or remove single containers per store by id. Leave it unset, or empty, to keep the packing sheet where the picker adds containers one by one.",
+      "description": "Containers the picking app lists on the packing sheet for this store, each with the storage area it is used for. The picker sets how many of each were used. Set it for the tenant and override, add or remove single containers per store by id. A store that leaves it unset uses the tenant's list. When the resulting list is unset or empty, the packing sheet stays as today and the picker adds containers one by one. To get that in a store whose tenant has a list, remove every container for that store.",
       "maxItems": 50,
       "items": {
         "type": "object",
