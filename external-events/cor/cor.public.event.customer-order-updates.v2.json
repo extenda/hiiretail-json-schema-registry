@@ -260,9 +260,13 @@
         },
         "deliveryAddress": { "$ref": "#/$defs/Address" },
         "pickupDatetime": {
-          "type": "string",
+          "type": ["string", "null"],
           "format": "date-time",
-          "description": "Scheduled pickup datetime for the fulfillment."
+          "description": "Scheduled pickup datetime for the fulfillment. Sent as null when a sync removes a stored value, so the consumer clears it; absent when none was ever set."
+        },
+        "deliveryWindow": {
+          "description": "The delivery window the customer chose for this fulfillment. Sent as null when a sync removes a stored window, so the consumer clears it; absent when none was ever set.",
+          "oneOf": [{ "$ref": "#/$defs/DeliveryWindow" }, { "type": "null" }]
         },
         "orderCode": {
           "type": "string",
@@ -276,6 +280,29 @@
           "items": {
             "$ref": "#/$defs/FulfillmentParcel"
           }
+        }
+      }
+    },
+
+    "DeliveryWindow": {
+      "title": "DeliveryWindow",
+      "description": "The delivery window the customer chose for this fulfillment. Printed on the packing list and the container labels.",
+      "type": "object",
+      "required": [
+        "startDatetime",
+        "endDatetime"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "startDatetime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start of the delivery window."
+        },
+        "endDatetime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End of the delivery window. Never before startDatetime."
         }
       }
     },
