@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cpy.hiiconnect-nexi-pos-config-workstation.v1",
+  "title": "Nexi POS connector configuration for workstation",
+  "description": "A workstation's Nexi POS settings: the terminal it pays on.",
+  "type": "object",
+  "required": ["terminalId"],
+  "properties": {
+    "terminalId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "description": "The Nexi POS terminal the workstation pays on, sent as Nexi's terminal_id."
+    }
+  }
+}
