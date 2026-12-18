@@ -20,6 +20,7 @@
     },
     "apiKeySecret": {
       "type": "string",
+      "minLength": 1,
       "description": "The secret of the Nexi API key, the password of HTTP Basic auth. Encrypted at rest.",
       "x-secret": true
     }
