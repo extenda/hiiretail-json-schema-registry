@@ -8,7 +8,7 @@
   "properties": {
     "environment": {
       "type": "string",
-      "default": "PRODUCTION",
+      "default": "SANDBOX",
       "enum": ["MOCK", "SANDBOX", "PRODUCTION"],
       "description": "The environment payments are sent to: MOCK is Extenda Retail's simulator, SANDBOX is Nexi's test environment, PRODUCTION its live one."
     },
