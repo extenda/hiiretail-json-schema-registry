@@ -3011,6 +3011,7 @@
             "id",
             "name",
             "type",
+            "mode",
             "content"
           ],
           "properties": {
@@ -3112,7 +3113,7 @@
               "oneOf": [
                 {
                   "const": "NONE",
-                  "title": "None (default)",
+                  "title": "None",
                   "description": "Normal checkout. Scans and keys add items to the sale."
                 },
                 {
@@ -3123,7 +3124,22 @@
                 {
                   "const": "REFUND",
                   "title": "Refund without receipt",
-                  "description": "The next item scanned is treated as a refund, not a sale. Not applicable for Self checkout application type."
+                  "description": "The next item scanned is treated as a refund, not a sale. Also shown in refund-only, complaint-only and refund-only order mode when no menu list is set for that mode. Not applicable for Self checkout application type."
+                },
+                {
+                  "const": "REFUND_ONLY",
+                  "title": "Refund only",
+                  "description": "The till only takes refunds until the cashier leaves the mode. Not applicable for Self checkout application type."
+                },
+                {
+                  "const": "COMPLAINT_ONLY",
+                  "title": "Complaint only",
+                  "description": "The till only takes complaints until the cashier leaves the mode. Not applicable for Self checkout application type."
+                },
+                {
+                  "const": "REFUND_ONLY_ORDER",
+                  "title": "Refund-only order",
+                  "description": "The open receipt only takes refunds until it ends, for example after a refund of a receipt with a VAT invoice. Not applicable for Self checkout application type."
                 },
                 {
                   "const": "REFUND_PREVIOUS_ORDER",
@@ -3185,6 +3201,15 @@
                     },
                     {
                       "const": "REFUND"
+                    },
+                    {
+                      "const": "REFUND_ONLY"
+                    },
+                    {
+                      "const": "COMPLAINT_ONLY"
+                    },
+                    {
+                      "const": "REFUND_ONLY_ORDER"
                     }
                   ]
                 }
