@@ -1132,9 +1132,6 @@
                 "conditions": [
                   {
                     "id": "HAS_TRANSACTION"
-                  },
-                  {
-                    "id": "NO_TENDER"
                   }
                 ]
               }
@@ -1205,9 +1202,6 @@
                 "conditions": [
                   {
                     "id": "HAS_TRANSACTION"
-                  },
-                  {
-                    "id": "NO_TENDER"
                   }
                 ]
               }
@@ -2835,6 +2829,15 @@
         },
         "action": {
           "$ref": "#/$defs/MenuItemAction"
+        },
+        "additionalConditions": {
+          "title": "Additional conditions",
+          "description": "Conditions on top of the ones the action already has. The Menu item is enabled only when all of them are fulfilled, for example No active transaction to keep cash-office functions outside a sale.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/CheckoutEngineCondition"
+          }
         },
         "color": {
           "$ref": "#/$defs/Color"
