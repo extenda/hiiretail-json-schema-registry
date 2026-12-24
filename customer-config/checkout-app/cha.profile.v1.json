@@ -280,7 +280,12 @@
           "type": "object",
           "$ref": "#/$defs/ItabLightTowerType"
         }
-      }
+      },
+      "required": [
+        "model",
+        "host",
+        "port"
+      ]
     },
     "ItabLossPreventionType": {
       "description": "Settings for ITAB loss prevention.",
@@ -312,7 +317,11 @@
           "description": "Port which commands will be sent to.",
           "type": "integer"
         }
-      }
+      },
+      "required": [
+        "host",
+        "port"
+      ]
     },
     "ItabLightTowerType": {
       "description": "Settings for ITAB light tower.",
@@ -328,7 +337,10 @@
           "description": "Serial port for the light tower.",
           "type": "string"
         }
-      }
+      },
+      "required": [
+        "serialPort"
+      ]
     },
     "IcdType": {
       "description": "Settings for integration with ICD.",
@@ -618,7 +630,11 @@
             "pl-PL"
           ]
         }
-      }
+      },
+      "required": [
+        "availableLanguages",
+        "defaultLanguage"
+      ]
     },
     "ZoomFactorType": {
       "description": "The zoom factor for the application.",
