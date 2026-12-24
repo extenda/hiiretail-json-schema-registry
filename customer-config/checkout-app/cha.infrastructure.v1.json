@@ -52,7 +52,10 @@
           "type": "object",
           "$ref": "#/$defs/AutoUpdateType"
         }
-      }
+      },
+      "required": [
+        "server"
+      ]
     },
     "sco": {
       "title": "Self-checkout",
@@ -126,7 +129,10 @@
           "type": "object",
           "$ref": "#/$defs/MposAutoUpdateType"
         }
-      }
+      },
+      "required": [
+        "server"
+      ]
     }
   },
   "$defs": {
@@ -145,7 +151,10 @@
           "type": "number",
           "default": 30000
         }
-      }
+      },
+      "required": [
+        "host"
+      ]
     },
     "OfflineType": {
       "description": "This is a definition of the offline settings.",
@@ -234,7 +243,11 @@
                 "5"
               ]
             }
-          }
+          },
+          "required": [
+            "start",
+            "duration"
+          ]
         },
         "maintenanceWindow": {
           "title": "Maintenance window",
@@ -288,9 +301,18 @@
                 "23:59:00"
               ]
             }
-          }
+          },
+          "required": [
+            "days",
+            "start",
+            "end"
+          ]
         }
-      }
+      },
+      "required": [
+        "channel",
+        "maintenanceWindow"
+      ]
     },
     "MposAutoUpdateType": {
       "description": "This is a definition of the app auto update.",
