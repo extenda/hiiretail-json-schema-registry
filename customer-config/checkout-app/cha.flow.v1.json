@@ -465,11 +465,6 @@
           "description": "Enables the decimal monetary input mode, allowing interactive character-by-character editing of monetary values with a fixed decimal point. Defaults to false.",
           "type": "boolean"
         },
-        "integerMonetary": {
-          "title": "Integer-Only Monetary Input",
-          "description": "Indicates if the monetary input should accept decimals or not.",
-          "type": "boolean"
-        },
         "keyboardOverrides": {
           "title": "Keyboard overrides",
           "$ref": "#/$defs/KeyboardOverridesType"
@@ -667,7 +662,9 @@
         }
       },
       "required": [
-        "id"
+        "id",
+        "ean",
+        "title"
       ]
     },
     "ScoLoyaltyType": {
@@ -733,7 +730,11 @@
               "description": "The direct source URL of the media file (.jpg/.png for images, .mp4 for video).",
               "type": "string"
             }
-          }
+          },
+          "required": [
+            "type",
+            "sourceUrl"
+          ]
         },
         "qrCode": {
           "title": "QR code",
@@ -813,7 +814,9 @@
               }
             },
             "required": [
-              "id"
+              "id",
+              "start",
+              "end"
             ]
           }
         }
@@ -901,7 +904,10 @@
               "minLength": 1
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "required": [
+            "pattern"
+          ]
         }
       },
       "additionalProperties": false
