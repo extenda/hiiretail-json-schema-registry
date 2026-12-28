@@ -20,7 +20,7 @@
               "itemCategory": "FRUIT",
               "unitPrice": 24.90,
               "quantity": 1.248,
-              "salesUnitOfMeasure": "KGR",
+              "salesUnitOfMeasure": "KGM",
               "gs1Identifier": {
                 "bestBeforeDate": "260815",
                 "batchNumber": "B-4417"
@@ -251,9 +251,9 @@
           "exclusiveMinimum": 0
         },
         "salesUnitOfMeasure": {
-          "description": "The unit the quantity is expressed in: selling units, kilograms, liters, meters, square meters or cubic meters.",
+          "description": "The unit the quantity is expressed in: selling units, kilograms, liters, meters, square meters or cubic meters. KGR is a deprecated alias of KGM.",
           "type": "string",
-          "enum": ["EA", "KGR", "LTR", "MTR", "MTK", "MTQ"],
+          "enum": ["EA", "KGM", "KGR", "LTR", "MTR", "MTK", "MTQ"],
           "default": "EA"
         },
         "brand": {
