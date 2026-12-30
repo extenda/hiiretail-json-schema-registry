@@ -75,7 +75,21 @@
             "isNegativeAmountAllowed": {
                 "type": ["null", "boolean"],
                 "description": "If this is set to true reconciliation will allow negative amount for processing"
-              }
+              },
+            "doCountDenominations": {
+              "type": ["null", "boolean"],
+              "description": "If this is set to false no denominations are offered when counting the tender, otherwise the denominations of its currency are offered"
+            },
+            "quantityPerPackage": {
+              "type": ["null", "integer"],
+              "minimum": 1,
+              "description": "Number of pieces in one package of the tender, e.g. stamps in a roll"
+            },
+            "packageName": {
+              "type": ["null", "string"],
+              "maxLength": 40,
+              "description": "The name of a package of the tender shown on the count screen, e.g. Roll"
+            }
           }
         }
       }
