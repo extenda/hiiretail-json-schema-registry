@@ -2,7 +2,7 @@
   "$id": "gle.tender-rules.v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Tender rules",
-  "description": "Chooses the general ledger account each payment and each rounding amount is posted to. A rule that matches the payment's method name wins over one that matches its provider, which wins over one that matches its tender. The default rule covers every other payment. For paid-in and paid-out (expense and income transactions) only the Tender and Default rules are used to find the cash account.",
+  "description": "Chooses the general ledger account each payment, each rounding amount and each cashback amount is posted to. A rule that matches the payment's method name wins over one that matches its provider, which wins over one that matches its tender. The default rule covers every other payment. For paid-in and paid-out (expense and income transactions) only the Tender and Default rules are used to find the cash account.",
   "type": "array",
   "x-primary-key": "id",
   "enforceArrayItemUniquenessById": true,
@@ -48,11 +48,15 @@
                 "title": "Rounding"
               },
               {
+                "const": "CASHBACK",
+                "title": "Cashback"
+              },
+              {
                 "const": "DEFAULT",
                 "title": "Default (all other transactions)"
               }
             ],
-            "description": "Which payments the rule applies to. Rounding covers the rounding amount of a transaction. Default covers every payment no other rule matches."
+            "description": "Which payments the rule applies to. Rounding covers the rounding amount of a transaction. Cashback covers the cash handed back on a payment when the transaction has no separate line for it; without this rule it is posted to the account of that payment. Default covers every payment no other rule matches."
           },
           "accountId": {
             "title": "Account",
@@ -66,7 +70,7 @@
               "string",
               "null"
             ],
-            "description": "For Payment method name, Payment provider and Tender: the method name, provider id or tender id a payment must have for this rule to apply. It must match exactly, including upper and lower case. For Rounding: optional, the reference shown on every rounding line in the export. Not used for Default."
+            "description": "For Payment method name, Payment provider and Tender: the method name, provider id or tender id a payment must have for this rule to apply. It must match exactly, including upper and lower case. For Rounding and Cashback: optional, the reference shown on every rounding or cashback line in the export. Not used for Default."
           }
         },
         "if": {
@@ -77,7 +81,8 @@
             "type": {
               "enum": [
                 "DEFAULT",
-                "ROUNDING"
+                "ROUNDING",
+                "CASHBACK"
               ]
             }
           }
@@ -135,6 +140,29 @@
             "properties": {
               "type": {
                 "const": "ROUNDING"
+              }
+            }
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 1
+    },
+    {
+      "contains": {
+        "type": "object",
+        "required": [
+          "config"
+        ],
+        "properties": {
+          "config": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "CASHBACK"
               }
             }
           }
